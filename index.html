@@ -142,9 +142,9 @@ html[lang=ar] .hero h1 b{color:var(--gold2)}
   <div class="girih"></div>
   <div class="w">
     <div>
-      <span class="lbl"><svg><use href="#star8"/></svg><span class="en">From inside Gaza · Winter</span><span class="ar">من داخل غزة · الشتاء</span></span>
+      <span class="lbl" id="wx"><svg><use href="#star8"/></svg><span class="en">From inside Gaza · Winter</span><span class="ar">من داخل غزة · الشتاء</span></span>
       <h1 id="h1"><span class="en">Somewhere in Gaza tonight, a mother is deciding <b>which child eats first.</b></span><span class="ar">في مكانٍ ما في غزة الليلة، أمٌّ تقرّر <b>أيّ أطفالها يأكل أولًا.</b></span></h1>
-      <p class="lead"><span class="en">We are from here. Our homes are gone too, and we live in the same camps as the families we help. Every morning, as we walk between the tents, someone stops us to ask if anything came today. Most days we have to say not yet. Send something tonight, and tomorrow we can say yes.</span><span class="ar">نحن من هنا. بيوتنا ذهبت أيضًا، ونعيش في المخيمات نفسها مع الأسر التي نُعينها. كل صباح، ونحن نمشي بين الخيام، يوقفنا أحدهم ليسأل: هل وصل شيءٌ اليوم؟ وفي أغلب الأيام نقول: ليس بعد. أرسل شيئًا الليلة، لنقول غدًا: نعم.</span></p>
+      <p class="lead"><span class="en">Some of us were born in Gaza. Others came to help and stayed until Gaza called us her own. We sleep in the same tents and stand in the same lines as the families we serve, so when your gift arrives, we know exactly whose hands to put it in.</span><span class="ar">بعضنا وُلد في غزة. وبعضنا جاءها ليُعين، فبقي حتى صارت غزة تناديه ابنها. ننام في الخيام نفسها، ونقف في الطوابير نفسها مع الأسر التي نخدمها، فحين يصل عطاؤك، نعرف تمامًا في أيّ يدٍ نضعه.</span></p>
       <div class="amt" role="group" aria-label="Quick amount">
         <a class="chip" href="#give" data-pick="5">$5</a><a class="chip" href="#give" data-pick="10">$10</a><a class="chip" href="#give" data-pick="25">$25</a><a class="chip" href="#give" data-pick="50">$50</a><a class="chip" href="#give" data-pick="100">$100</a><a class="chip" href="#give" data-pick="250">$250</a>
       </div>
@@ -165,7 +165,7 @@ html[lang=ar] .hero h1 b{color:var(--gold2)}
 
 <!-- ═════════ Engraved marquee ═════════ -->
 <style>
-.wall{position:relative;overflow:hidden;background:#072A1F;border-block:1px solid rgba(200,164,86,.35);padding:9px 0}
+.wall{direction:ltr;position:relative;overflow:hidden;background:#072A1F;border-block:1px solid rgba(200,164,86,.35);padding:9px 0}
 .wall::before{content:"";position:absolute;inset:0;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E")}
 .track{display:flex;gap:34px;width:max-content;direction:rtl;will-change:transform;backface-visibility:hidden}
 
@@ -205,8 +205,8 @@ html[lang=ar] .stat b{font-weight:700;font-size:46px}
   <div class="w">
     <div class="stick" data-r>
       <span class="lbl"><svg><use href="#star8"/></svg><span class="en">What we see</span><span class="ar">ما نراه</span></span>
-      <h2 class="t" id="see-h"><span class="en">We walk these camps <b>every day.</b></span><span class="ar">نمشي بين هذه الخيام <b>كل يوم.</b></span></h2>
-      <p class="lead"><span class="en">The cameras come and go. We don't. This is what the morning looks like here.</span><span class="ar">الكاميرات تأتي وتذهب. أما نحن فباقون. هكذا يبدو الصباح هنا.</span></p>
+      <h2 class="t" id="see-h"><span class="en">This is not the news. <b>This is our street.</b></span><span class="ar">هذه ليست نشرة أخبار. <b>هذا شارعنا.</b></span></h2>
+      <p class="lead"><span class="en">You have watched Gaza on a screen for three years. We see it every morning when we lift the flap of the tent. These are those mornings, and the people in them.</span><span class="ar">تشاهد غزة على الشاشة منذ ثلاث سنوات. ونحن نراها كل صباح حين نرفع باب الخيمة. هذه صباحاتنا، وهؤلاء أهلها.</span></p>
       <div class="stats">
         <div class="stat"><b data-count="4"><span class="en">4th</span><span class="ar">٤</span></b><p><span class="en">winter for Gaza's children in makeshift shelters.</span><span class="ar">شتاءٌ رابع لأطفال غزة في ملاجئ مؤقتة.</span></p><a href="https://www.unicef.org/media/186586/file/State-of-Palestine-Humanitarian-Situation-Update-(Gaza-Strip-and-West-Bank-Winterization)-27-November-2026.pdf.pdf" rel="noopener">UNICEF, Nov 2026 ↗</a></div>
         <div class="stat"><b><span data-count="1.9">1.9</span>M</b><p><span class="en">people could face acute food insecurity by the end of 2026 if aid is not sustained.</span><span class="ar">إنسانٍ قد يواجهون انعدامًا حادًّا في الأمن الغذائي مع نهاية ٢٠٢٦ إن لم تستمر المساعدات.</span></p><a href="https://www.wfp.org/news/winter-hits-gaza-hard-food-and-shelter-aid-runs-short-iom-and-wfp-warn" rel="noopener">WFP ↗</a></div>
@@ -412,8 +412,8 @@ html[lang=ar] .sw-amt input{font-weight:700;font-size:40px}
 .toasts{border-radius:24px;border:1px solid var(--line);background:radial-gradient(120% 80% at 50% 0%,var(--g700),var(--g950));padding:26px;display:flex;flex-direction:column;overflow:hidden}
 .tcap{margin:0;font-size:var(--s2);font-weight:700}
 .tnote{margin:auto 0 0;font-size:12px;color:var(--mute)}
-.stack{position:relative;flex:1;min-height:340px;margin:18px 0 6px}
-.toast{position:absolute;inset-inline:0;bottom:12px;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:14px 16px;border-radius:20px;background:var(--paper);color:var(--ink);box-shadow:0 12px 30px -10px rgba(0,0,0,.6);transition:transform .55s cubic-bezier(.34,1.3,.64,1),opacity .4s;transform-origin:50% 100%}
+.stack{position:relative;flex:1;min-height:340px;margin:14px 0 0;cursor:pointer}
+.toast{position:absolute;inset-inline:0;top:0;height:74px;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:14px 16px;border-radius:20px;background:var(--paper);color:var(--ink);box-shadow:0 12px 30px -10px rgba(0,0,0,.6);transition:transform .55s cubic-bezier(.34,1.3,.64,1),opacity .4s;transform-origin:50% 100%}
 .toast svg{width:36px;height:36px;color:#7A5C1E}
 .toast b{display:block;font-size:15px;line-height:1.25}
 .toast small{display:block;font-size:12px;color:#5C6A60;margin-top:2px}
@@ -448,7 +448,7 @@ html[lang=ar] .sw-amt input{font-weight:700;font-size:40px}
       <div class="toasts" data-r>
         <p class="tcap"><span class="en">What gifts like yours become</span><span class="ar">ماذا يصير عطاءٌ مثل عطائك</span></p>
         <div class="stack" id="stack" aria-live="off"></div>
-        <p class="tnote"><span class="en">Illustrations at this week's prices, not live donations.</span><span class="ar">أمثلة بأسعار هذا الأسبوع، وليست تبرعات حيّة.</span></p>
+        <p class="tnote"><span class="en">Hover to see more</span><span class="ar">مرّر لترى المزيد</span></p>
       </div>
     </div>
     <div class="items" id="items"></div>
@@ -623,6 +623,34 @@ html[lang=ar] .clock b{font-weight:700}
       <p class="lead"><span class="en">Rewards multiply in these months. So does hunger in the camps. Dates follow the moon and may shift by a day.</span><span class="ar">في هذه الأشهر يتضاعف الأجر. ويتضاعف الجوع في المخيمات. المواعيد تتبع رؤية الهلال وقد تتغير يومًا.</span></p>
     </div>
     <div class="days" id="daysList"></div>
+  </div>
+</section>
+
+<!-- ═════════ Share ═════════ -->
+<style>
+.share{border-block:1px solid var(--line);background:linear-gradient(90deg,rgba(200,164,86,.07),rgba(200,164,86,0) 60%)}
+.share .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center;padding-top:44px;padding-bottom:44px}
+.share .q{font-size:clamp(26px,3vw,38px);color:var(--gold2);margin:0;text-align:start;line-height:1.7}
+html[lang=en] .share .q{text-align:left;direction:rtl}
+.share h3{margin:6px 0 0;font-size:var(--s5);font-weight:700;line-height:1.2}
+.share p{margin:8px 0 0;color:var(--ivory2);font-size:var(--s2)}
+.share .row{justify-content:flex-start}
+.share .btn{height:44px;font-size:14px}
+@media (max-width:860px){.share .w{grid-template-columns:1fr}}
+</style>
+<section class="share" aria-labelledby="sh-h">
+  <div class="w">
+    <div data-r>
+      <p class="q" lang="ar">الدَّالُّ عَلَى الْخَيْرِ كَفَاعِلِهِ</p>
+      <h3 id="sh-h"><span class="en">Can't give tonight? Send this to one person who can.</span><span class="ar">لا تستطيع العطاء الليلة؟ أرسلها لشخصٍ واحد يستطيع.</span></h3>
+      <p><span class="en">“The one who points to good is like the one who does it.” · Tirmidhi. Your share earns the same reward as their gift.</span><span class="ar">رواه الترمذي. لك من الأجر مثل أجر عطائه.</span></p>
+    </div>
+    <div class="row" data-r>
+      <a class="btn give" id="shWa" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn ghost" id="shTg" target="_blank" rel="noopener">Telegram</a>
+      <a class="btn ghost" id="shX" target="_blank" rel="noopener">X</a>
+      <button type="button" class="btn ghost" id="shCp"><span class="en">Copy link</span><span class="ar">نسخ الرابط</span></button>
+    </div>
   </div>
 </section>
 
@@ -835,11 +863,11 @@ const wallHtml = WALL.map((t) => `<span lang="ar">${esc(t)}</span>`).join(star) 
   let anim;
   const build = () => {
     const one = tr.firstElementChild, w = one.getBoundingClientRect().width; if (!w) return;
-    const n = Math.max(2, Math.ceil((innerWidth * 2) / w) + 1);
+    const n = Math.max(3, Math.ceil(innerWidth / w) + 2);
     tr.innerHTML = one.outerHTML.repeat(n);
     anim?.cancel();
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    anim = tr.animate([{ transform: 'translate3d(0,0,0)' }, { transform: `translate3d(${w}px,0,0)` }], { duration: (w / 38) * 1000, iterations: Infinity });
+    anim = tr.animate([{ transform: `translate3d(${-w}px,0,0)` }, { transform: 'translate3d(0,0,0)' }], { duration: (w / 38) * 1000, iterations: Infinity });
     const wall = tr.parentElement; wall.onmouseenter = () => anim.pause(); wall.onmouseleave = () => anim.play();
   };
   (document.fonts?.ready || Promise.resolve()).then(build);
@@ -1015,6 +1043,18 @@ pn.addEventListener('touchend', (e) => { if (y0 == null) return; const dy = e.ch
 /* on mobile, page "Donate" links open the sheet instead of scrolling */
 document.addEventListener('click', (e) => { const a = e.target.closest('a[href="#give"]'); if (a && matchMedia('(max-width:900px)').matches && !onGive) { e.preventDefault(); openSheet(); } });
 
+/* tonight in Gaza: live weather (open-meteo, free, no key) */
+fetch('https://api.open-meteo.com/v1/forecast?latitude=31.5&longitude=34.47&hourly=temperature_2m,precipitation_probability&timezone=Asia%2FGaza&forecast_days=2')
+  .then((r) => r.json()).then((j) => {
+    const nowLocal = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Gaza', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date()).replace(' ', 'T');
+    const hrs = j.hourly.time.map((t, k) => ({ t, h: +t.slice(11, 13), c: j.hourly.temperature_2m[k], p: j.hourly.precipitation_probability[k] }));
+    const upcoming = hrs.filter((x) => x.t >= nowLocal.slice(0, 13)).slice(0, 18);
+    const night = upcoming.filter((x) => x.h >= 19 || x.h <= 6);
+    if (!night.length) return;
+    const lo = Math.round(Math.min(...night.map((x) => x.c))), rain = Math.max(...night.map((x) => x.p));
+    $('#wx').innerHTML = `<svg viewBox="0 0 24 24"><path d="M10 14.5V4a2 2 0 1 1 4 0v10.5a4 4 0 1 1-4 0z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>` + both(`Tonight in Gaza: ${lo}°C${rain >= 30 ? `, ${rain}% chance of rain` : ''}. Most families are in tents.`, `الليلة في غزة: ${arN(lo)}°م${rain >= 30 ? `، واحتمال المطر ${arN(rain)}٪` : ''}. ومعظم الأسر في خيام.`);
+  }).catch(() => {});
+
 /* hero slides */
 {
   const box = $('#slides'), cap = $('#slideCap'), dots = $('#dots');
@@ -1121,39 +1161,41 @@ document.addEventListener('click', (e) => { const a = e.target.closest('a[href="
     ['coat', 25, 'Winter clothes', 'ملابس شتوية', 'For one child', 'لطفلٍ واحد'],
     ['mattress', 35, 'A mattress', 'فرشة', 'Off the wet sand', 'بعيدًا عن الرمل المبلول'],
   ];
-  const st = $('#stack'); let i = 0, hover = false; const live = [];
-  const layout = () => live.forEach((el, k) => { const d = live.length - 1 - k; el.style.zIndex = 10 + k; el.style.opacity = d > 4 ? 0 : 1; el.querySelector('.sp').style.opacity = d === 0 ? 1 : 0; el.style.transform = `translateY(${-d * 62}px) scale(${1 - d * .015})`; el.style.filter = d ? `brightness(${1 - d * .06})` : ''; });
+  const st = $('#stack'); let i = 0, open = false; const live = []; const H = 74, GAP = 10, MAX = 4;
+  const layout = () => {
+    const box = st.clientHeight, fan = MAX * H + (MAX - 1) * GAP, top0 = (box - fan) / 2, stTop = (box - H) / 2 - 10;
+    live.forEach((el, k) => {
+      const d = live.length - 1 - k; el.style.zIndex = 10 + k;
+      el.style.opacity = d >= MAX ? 0 : 1;
+      el.querySelector('.sp').style.opacity = d === 0 ? 1 : 0;
+      el.style.transform = open ? `translateY(${top0 + d * (H + GAP)}px)` : `translateY(${stTop + d * 12}px) scale(${1 - d * .05})`;
+      el.style.filter = !open && d ? `brightness(${1 - d * .07})` : '';
+    });
+  };
   function push() {
     const t = T[i++ % T.length], el = document.createElement('div'); el.className = 'toast';
     el.innerHTML = `${icon(t[0])}<div><b>${both(t[2], t[3])}</b><small>${both(t[4], t[5])}</small></div><span class="amt3">$${t[1]}</span><span class="sp">${both('WHAT $' + t[1] + ' BECOMES', 'ما تصيره ' + arN(t[1]) + '$')}</span>`;
-    el.style.transform = 'translateY(60px)'; el.style.opacity = 0; st.appendChild(el); live.push(el);
-    if (live.length > 6) live.shift().remove();
+    el.style.transform = `translateY(${(st.clientHeight - H) / 2 - 70}px)`; el.style.opacity = 0; st.appendChild(el); live.push(el);
+    if (live.length > MAX + 1) live.shift().remove();
     requestAnimationFrame(() => requestAnimationFrame(layout));
   }
-  st.addEventListener('mouseenter', () => { hover = true; layout(); }); st.addEventListener('mouseleave', () => { hover = false; layout(); });
-  push(); push(); push(); push(); push();
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (!hover && !document.hidden) push(); }, 2800);
+  st.addEventListener('mouseenter', () => { open = true; layout(); });
+  st.addEventListener('mouseleave', () => { open = false; layout(); });
+  st.addEventListener('click', () => { open = !open; layout(); });
+  for (let k = 0; k < MAX; k++) push();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (!open && !document.hidden) push(); }, 3200);
+  addEventListener('resize', layout);
 }
 
-/* thank-you */
-{
-  const ty = $('#ty');
-  const sparks = () => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; for (let i = 0; i < 26; i++) { const s = document.createElement('i'); s.className = 'spark'; s.innerHTML = '<svg viewBox="0 0 24 24" width="100%" height="100%"><use href="#star8"/></svg>'; s.style.left = Math.random() * 100 + 'vw'; s.style.animationDuration = 2.6 + Math.random() * 2.6 + 's'; s.style.animationDelay = Math.random() * .8 + 's'; const z = 6 + Math.random() * 10; s.style.width = s.style.height = z + 'px'; ty.appendChild(s); setTimeout(() => s.remove(), 6500); } };
-  let prev = null;
-  window.openThanks = () => {
-    prev = document.activeElement; closeSheet?.();
-    const intent = INTENTS.find((i) => i[0] === state.intent)?.[1] || 'sadaqah';
-    $('#tyWa').href = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(`Assalamu alaykum. I sent ${state.amount ? '$' + state.amount : 'a gift'} as ${intent}.`)}`;
-    ty.classList.add('open'); ty.setAttribute('aria-hidden', 'false'); sparks(); setTimeout(() => $('.x', ty).focus(), 80);
-  };
-  const close = () => { ty.classList.remove('open'); ty.setAttribute('aria-hidden', 'true'); if (location.hash === '#thanks') history.replaceState(null, '', location.pathname + location.search); prev?.focus?.(); };
-  $$('[data-tyclose]', ty).forEach((b) => b.addEventListener('click', close));
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && ty.classList.contains('open')) close(); });
-  document.addEventListener('click', (e) => { if (e.target.closest('[data-sent]')) openThanks(); });
-  $('#tyShare').addEventListener('click', async () => { const url = location.origin + location.pathname; try { if (navigator.share) await navigator.share({ title: 'Joud · Gaza', url }); else { await navigator.clipboard.writeText(url); $('#tyShare').innerHTML = both('Link copied', 'نُسخ الرابط'); } } catch (e) {} });
-  if (location.hash === '#thanks') setTimeout(openThanks, 600);
-  addEventListener('hashchange', () => { if (location.hash === '#thanks') openThanks(); });
+/* share links */
+function shareLinks() {
+  const url = location.origin + location.pathname;
+  const txt = lang === 'ar' ? 'في مكانٍ ما في غزة الليلة، أمٌّ تقرّر أيّ أطفالها يأكل أولًا. أصدقاؤنا هناك يشترون الطعام والبطاطين بكل عطاء، ونقبل الزكاة:' : 'Somewhere in Gaza tonight, a mother is deciding which child eats first. Our friends there buy food and blankets with every gift, zakat accepted:';
+  $('#shWa').href = 'https://wa.me/?text=' + encodeURIComponent(txt + ' ' + url);
+  $('#shTg').href = 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(txt);
+  $('#shX').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(txt) + '&url=' + encodeURIComponent(url);
 }
+$('#shCp').addEventListener('click', async () => { try { await navigator.clipboard.writeText(location.origin + location.pathname); $('#shCp').innerHTML = both('Copied', 'نُسخ'); } catch (e) {} });
 
 /* language */
 function setLang(l) {
@@ -1161,7 +1203,7 @@ function setLang(l) {
   $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === l));
   $$('[data-g=amount] input').forEach((i) => (i.placeholder = l === 'ar' ? 'آخر' : 'Other'));
   try { localStorage.setItem('joud-lang', l); } catch (e) {}
-  renderAll();
+  renderAll(); shareLinks();
 }
 $$('[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
 setLang(lang);
