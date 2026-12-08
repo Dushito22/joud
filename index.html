@@ -601,6 +601,22 @@ html[lang=ar] .clock b{font-weight:700}
   </div>
 </section>
 
+<!-- ═════════ Donor line ═════════ -->
+<style>
+.donors{direction:ltr;position:relative;overflow:hidden;background:#062219;border-block:1px solid rgba(200,164,86,.28);padding:12px 0}
+.donors::before,.donors::after{content:"";position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}
+.donors::before{left:0;background:linear-gradient(90deg,#062219,transparent)}.donors::after{right:0;background:linear-gradient(-90deg,#062219,transparent)}
+.dtrack{display:flex;width:max-content;will-change:transform}
+.dtrack .cp{display:flex;gap:12px;padding-inline-end:12px;flex:none}
+.dn{display:inline-flex;align-items:center;gap:10px;height:36px;padding:0 14px 0 6px;border-radius:999px;background:rgba(242,237,225,.05);border:1px solid rgba(242,237,225,.08);white-space:nowrap;font-size:13.5px;color:var(--ivory)}
+.dn i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;color:var(--emInk);background:var(--em)}
+.dn .c{color:var(--ivory2)}html[lang=ar] .dn{direction:rtl;font-size:14.5px}
+.dn b{color:var(--gold2);font-weight:700}
+.dn .t{font-size:11.5px;color:var(--mute)}
+.donors[hidden]{display:none}
+</style>
+<div class="donors" id="donors" hidden aria-label="Recent gifts"><div class="dtrack" id="dtrack"></div></div>
+
 <!-- ═════════ Days ahead ═════════ -->
 <style>
 .days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px}
@@ -782,8 +798,31 @@ const ITEMS = [ // Approximate prices, between our earlier estimates and Gaza ma
   { p: 16, icon: 'bottle', en: 'Baby formula', ar: 'حليب أطفال', den: 'About a week for a newborn', dar: 'نحو أسبوع لرضيع' },
   { p: 10, icon: 'water', en: 'Clean water', ar: 'ماء نظيف', den: 'A family, one week', dar: 'لأسرة لمدة أسبوع' },
 ];
-const TICKETS = [ // Real notes only: { date, place:{en,ar}, what:{en,ar}, forWhom:{en,ar}, amount:'₪ 420', photo:'img/xxx.webp' }
+const DEMO = new URLSearchParams(location.search).has('demo'); // sample notes + donor line show only on ?demo links
+const REAL_TICKETS = [ // real notes: { date, place:{en,ar}, what:{en,ar}, forWhom:{en,ar}, amount:'₪ 420', photo:'img/xxx.webp' }
 ];
+const DEMO_TICKETS = [
+  { date: '2026-12-06', place: { en: 'Deir el-Balah', ar: 'دير البلح' }, what: { en: '6 thermal blankets', ar: '٦ بطانيات حرارية' }, forWhom: { en: 'Three families in the camp by the sea', ar: 'ثلاث أسر في المخيم قرب البحر' }, amount: '₪ 870', photo: 'img/flood.webp' },
+  { date: '2026-12-04', place: { en: 'Khan Younis', ar: 'خان يونس' }, what: { en: '3 sacks of flour, 2 food parcels', ar: '٣ أكياس طحين وسلتان غذائيتان' }, forWhom: { en: 'A widow and her five children', ar: 'أرملة وأطفالها الخمسة' }, amount: '₪ 640', photo: 'img/mawasi.webp' },
+];
+const TICKETS = REAL_TICKETS.length ? REAL_TICKETS : DEMO ? DEMO_TICKETS : [];
+const REAL_DONORS = [ // donors who agreed to be shown: { n:{en,ar}, c:{en,ar}, a:50, i:'Zakat' }
+];
+const DEMO_DONORS = [
+  ['Aisha R.', 'عائشة ر.', 'Dubai', 'دبي', 100, 'Sadaqah', 'صدقة'], ['Omar K.', 'عمر ك.', 'London', 'لندن', 50, 'Zakat', 'زكاة'],
+  ['Mariam H.', 'مريم ح.', 'Abu Dhabi', 'أبوظبي', 250, 'Zakat', 'زكاة'], ['Yusuf A.', 'يوسف أ.', 'Berlin', 'برلين', 25, 'Sadaqah', 'صدقة'],
+  ['Fatima Z.', 'فاطمة ز.', 'Manama', 'المنامة', 75, 'Sadaqah Jariyah', 'صدقة جارية'], ['James S.', 'جيمس س.', 'London', 'لندن', 100, 'Sadaqah', 'صدقة'],
+  ['Khalid M.', 'خالد م.', 'Doha', 'الدوحة', 200, 'Zakat', 'زكاة'], ['Leila B.', 'ليلى ب.', 'Paris', 'باريس', 40, 'Sadaqah', 'صدقة'],
+  ['Hamza T.', 'حمزة ت.', 'Birmingham', 'برمنغهام', 60, 'Sadaqah', 'صدقة'], ['Noor E.', 'نور إ.', 'Amsterdam', 'أمستردام', 30, 'Sadaqah', 'صدقة'],
+  ['Bilal Q.', 'بلال ق.', 'Riyadh', 'الرياض', 150, 'Zakat', 'زكاة'], ['Sara A.', 'سارة أ.', 'Stockholm', 'ستوكهولم', 35, 'Sadaqah', 'صدقة'],
+  ['Ahmed F.', 'أحمد ف.', 'Istanbul', 'إسطنبول', 45, 'Sadaqah', 'صدقة'], ['Zainab O.', 'زينب ع.', 'Manchester', 'مانشستر', 80, 'Zakat', 'زكاة'],
+  ['Tariq N.', 'طارق ن.', 'Kuwait City', 'الكويت', 100, 'Sadaqah', 'صدقة'], ['Amina D.', 'أمينة د.', 'Brussels', 'بروكسل', 25, 'Sadaqah', 'صدقة'],
+  ['Hassan J.', 'حسن ج.', 'Amman', 'عمّان', 50, 'Zakat al-Fitr', 'زكاة الفطر'], ['Yasmin L.', 'ياسمين ل.', 'Vienna', 'فيينا', 40, 'Sadaqah', 'صدقة'],
+  ['Elif K.', 'إليف ك.', 'Frankfurt', 'فرانكفورت', 55, 'Sadaqah', 'صدقة'], ['Ibrahim S.', 'إبراهيم س.', 'Sharjah', 'الشارقة', 120, 'Zakat', 'زكاة'],
+  ['Hana M.', 'هناء م.', 'Milan', 'ميلانو', 30, 'Sadaqah', 'صدقة'], ['Mustafa R.', 'مصطفى ر.', 'Sarajevo', 'سراييفو', 20, 'Sadaqah', 'صدقة'],
+  ['Layla A.', 'ليلى ع.', 'Muscat', 'مسقط', 65, 'Sadaqah Jariyah', 'صدقة جارية'], ['Adam B.', 'آدم ب.', 'Copenhagen', 'كوبنهاغن', 50, 'Sadaqah', 'صدقة'],
+];
+const DONORS = REAL_DONORS.length ? REAL_DONORS.map((d) => [d.n.en, d.n.ar, d.c.en, d.c.ar, d.a, d.i, d.i]) : DEMO ? DEMO_DONORS : [];
 const DAYS = [
   { d: '2026-12-10', icon: 'moon', en: 'Rajab begins', ar: 'دخول رجب', den: 'The first sacred month before Ramadan. The early scholars said: Rajab is the month to plant, Sha\'ban to water, and Ramadan to harvest.', dar: 'أول الأشهر الحُرُم قبل رمضان. قال السلف: رجبٌ شهر الزرع، وشعبان شهر السقي، ورمضان شهر الحصاد.', wen: 'We buy: blankets, mattresses, tarps', war: 'نشتري: بطانيات وفرشًا وشوادر' },
   { d: '2027-01-05', icon: 'dome', en: 'Isra and Mi\'raj', ar: 'الإسراء والمعراج', den: 'The night the Prophet ﷺ was carried from Makkah to al-Aqsa and raised through the heavens, where the five daily prayers were given. Al-Aqsa is the land Allah blessed, and Gaza is its neighbour.', dar: 'ليلة أُسري بالنبي ﷺ من مكة إلى الأقصى وعُرج به إلى السماوات، وفيها فُرضت الصلوات الخمس. الأقصى أرضٌ باركها الله، وغزة جارتها.', wen: 'We buy: food parcels, baby formula', war: 'نشتري: سلالًا غذائية وحليب أطفال' },
@@ -1195,13 +1234,29 @@ function shareLinks() {
 }
 $('#shCp').addEventListener('click', async () => { try { await navigator.clipboard.writeText(location.origin + location.pathname); $('#shCp').innerHTML = both('Copied', 'نُسخ'); } catch (e) {} });
 
+/* donor line */
+function buildDonors() {
+  const box = $('#donors'); if (!DONORS.length) return; box.hidden = false;
+  const tr = $('#dtrack');
+  const ago = (k) => { const m = [3, 7, 12, 18, 26, 34, 41, 55][k % 8] + Math.floor(k / 8) * 60; return m < 60 ? both(`${m} min ago`, `قبل ${arN(m)} د`) : both(`${Math.floor(m / 60)} h ago`, `قبل ${arN(Math.floor(m / 60))} س`); };
+  const one = DONORS.map((d, k) => `<span class="dn"><i>${both(d[0][0], d[1][0])}</i>${both(d[0], d[1])} <span class="c">· ${both(d[2], d[3])}</span> <b>$${d[4]}</b> <span class="t">${both(d[5], d[6])} · </span><span class="t">${ago(k)}</span></span>`).join('');
+  tr.innerHTML = `<div class="cp">${one}</div>`;
+  const w = tr.firstElementChild.getBoundingClientRect().width; if (!w) return;
+  tr.innerHTML = `<div class="cp">${one}</div>`.repeat(Math.max(3, Math.ceil(innerWidth / w) + 2));
+  tr._a?.cancel();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  tr._a = tr.animate([{ transform: 'translate3d(0,0,0)' }, { transform: `translate3d(${-w}px,0,0)` }], { duration: (w / 45) * 1000, iterations: Infinity });
+  box.onmouseenter = () => tr._a.pause(); box.onmouseleave = () => tr._a.play();
+}
+(document.fonts?.ready || Promise.resolve()).then(buildDonors);
+
 /* language */
 function setLang(l) {
   lang = l; document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
   $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === l));
   $$('[data-g=amount] input').forEach((i) => (i.placeholder = l === 'ar' ? 'آخر' : 'Other'));
   try { localStorage.setItem('joud-lang', l); } catch (e) {}
-  renderAll(); shareLinks();
+  renderAll(); shareLinks(); if (typeof buildDonors === 'function' && DONORS.length) buildDonors();
 }
 $$('[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
 setLang(lang);
