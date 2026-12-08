@@ -1,0 +1,23 @@
+name: Fetch and style photos
+on:
+  workflow_dispatch:
+  push:
+    paths: ["scripts/photos.json", "scripts/fetch_photos.py"]
+permissions:
+  contents: write
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pillow numpy
+      - run: python scripts/fetch_photos.py
+      - name: Commit photos
+        run: |
+          git config user.name "joud-bot"
+          git config user.email "joud-bot@users.noreply.github.com"
+          git add img
+          git diff --cached --quiet || git commit -m "Update photos"
+          git push
