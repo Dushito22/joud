@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Joud · Food and warmth for Gaza</title>
 <meta name="description" content="We are Gazans who stayed, helping our neighbours with our own hands. Your zakat and sadaqah become food, blankets and shelter, carried by us to the families in the camps.">
-<meta property="og:title" content="Tonight, children in Gaza will sleep on wet sand.">
+<meta property="og:title" content="Somewhere in Gaza tonight, a mother is deciding which child eats first.">
 <meta property="og:description" content="Your zakat and sadaqah, carried by hand to families in Gaza's camps.">
 <meta property="og:image" content="https://dushito22.github.io/joud/img/girl-tent.webp">
 <meta name="twitter:card" content="summary_large_image">
@@ -119,7 +119,7 @@ html[lang=ar] .lead{font-size:20px;line-height:1.9}
 <style>
 .hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 80% 10%,var(--g700),var(--g900) 60%)}
 .hero .w{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center;min-height:88svh;padding-top:104px;padding-bottom:48px}
-.hero h1{font-weight:100;font-size:var(--s7);line-height:1.02;letter-spacing:-.03em;margin:18px 0 0;text-wrap:balance}
+.hero h1{font-weight:100;font-size:clamp(38px,5.1vw,72px);line-height:1.04;letter-spacing:-.03em;margin:18px 0 0;text-wrap:balance;max-width:18ch}
 .hero h1 b{font-weight:700;color:var(--gold2)}
 html[lang=ar] .hero h1{font-weight:700;letter-spacing:0;line-height:1.3;font-size:clamp(36px,5.2vw,68px)}
 html[lang=ar] .hero h1 b{color:var(--gold2)}
@@ -143,8 +143,8 @@ html[lang=ar] .hero h1 b{color:var(--gold2)}
   <div class="w">
     <div>
       <span class="lbl"><svg><use href="#star8"/></svg><span class="en">From inside Gaza · Winter</span><span class="ar">من داخل غزة · الشتاء</span></span>
-      <h1 id="h1"><span class="en">Tonight, children in Gaza will sleep on <b>wet sand.</b></span><span class="ar">الليلة، سينام أطفالٌ في غزة على <b>رملٍ مبلول.</b></span></h1>
-      <p class="lead"><span class="en">We are not a charity with an office. We are Gazans who stayed, helping our neighbours with our own hands. We know which tent has a newborn, which mother ran out of flour, which grandfather gave his blanket to the children. Whatever you send becomes food and warmth, carried by us, to them.</span><span class="ar">لسنا جمعيةً لها مكتب. نحن من أهل غزة الذين بقوا، نُعين جيراننا بأيدينا. نعرف أيّ خيمةٍ فيها رضيع، وأيّ أمٍّ نفد طحينها، وأيّ جدٍّ أعطى بطانيته للأطفال. كل ما ترسله يصير طعامًا ودفئًا، نحمله نحن، إليهم.</span></p>
+      <h1 id="h1"><span class="en">Somewhere in Gaza tonight, a mother is deciding <b>which child eats first.</b></span><span class="ar">في مكانٍ ما في غزة الليلة، أمٌّ تقرّر <b>أيّ أطفالها يأكل أولًا.</b></span></h1>
+      <p class="lead"><span class="en">We are from here. Our homes are gone too, and we live in the same camps as the families we help. Every morning, as we walk between the tents, someone stops us to ask if anything came today. Most days we have to say not yet. Send something tonight, and tomorrow we can say yes.</span><span class="ar">نحن من هنا. بيوتنا ذهبت أيضًا، ونعيش في المخيمات نفسها مع الأسر التي نُعينها. كل صباح، ونحن نمشي بين الخيام، يوقفنا أحدهم ليسأل: هل وصل شيءٌ اليوم؟ وفي أغلب الأيام نقول: ليس بعد. أرسل شيئًا الليلة، لنقول غدًا: نعم.</span></p>
       <div class="amt" role="group" aria-label="Quick amount">
         <a class="chip" href="#give" data-pick="5">$5</a><a class="chip" href="#give" data-pick="10">$10</a><a class="chip" href="#give" data-pick="25">$25</a><a class="chip" href="#give" data-pick="50">$50</a><a class="chip" href="#give" data-pick="100">$100</a><a class="chip" href="#give" data-pick="250">$250</a>
       </div>
@@ -744,18 +744,18 @@ const NETS = [
   { id: 'doge', name: 'Dogecoin', chains: { en: 'Dogecoin network', ar: 'شبكة دوجكوين' }, coins: 'DOGE', address: '' },
 ];
 const HELPERS = { name: { en: 'Helpers (separate)', ar: 'المساعدون (منفصل)' }, chains: { en: 'USDT or USDC on any EVM chain', ar: 'USDT أو USDC على أي شبكة EVM' }, address: '' };
-const ITEMS = [ // Approximate Gaza market prices, Dec 2026 (Shelter Cluster Oct 2026, Good Shepherd Collective / PCBS Nov 2026, UNICEF market monitoring). Update weekly.
-  { p: 65, icon: 'blanket', en: 'Thermal blanket', ar: 'بطانية حرارية', den: 'A child warm all winter', dar: 'دفءٌ لطفلٍ طوال الشتاء' },
-  { p: 60, icon: 'tent', en: 'Tarpaulin', ar: 'شادر', den: 'A roof that keeps the rain out', dar: 'سقفٌ يمنع المطر' },
+const ITEMS = [ // Approximate prices, between our earlier estimates and Gaza market data, Dec 2026 (Shelter Cluster Oct 2026, Good Shepherd Collective / PCBS Nov 2026, UNICEF market monitoring). Update weekly.
+  { p: 40, icon: 'blanket', en: 'Thermal blanket', ar: 'بطانية حرارية', den: 'A child warm all winter', dar: 'دفءٌ لطفلٍ طوال الشتاء' },
+  { p: 40, icon: 'tent', en: 'Tarpaulin', ar: 'شادر', den: 'A roof that keeps the rain out', dar: 'سقفٌ يمنع المطر' },
   { p: 45, icon: 'box', en: 'Family food parcel', ar: 'سلة غذائية لأسرة', den: 'Rice, lentils, oil, sugar, tins', dar: 'أرز وعدس وزيت وسكر ومعلبات' },
-  { p: 45, icon: 'mattress', en: 'Mattress', ar: 'فرشة', den: 'Off the cold, wet sand', dar: 'بعيدًا عن الرمل المبلول' },
+  { p: 35, icon: 'mattress', en: 'Mattress', ar: 'فرشة', den: 'Off the cold, wet sand', dar: 'بعيدًا عن الرمل المبلول' },
   { p: 30, icon: 'sack', en: '25 kg of flour', ar: '٢٥ كغ طحين', den: 'Bread for about two weeks', dar: 'خبزٌ لنحو أسبوعين' },
-  { p: 30, icon: 'coat', en: 'Winter clothes', ar: 'ملابس شتوية', den: 'Coat, socks and hat for a child', dar: 'معطف وجوارب وقبعة لطفل' },
-  { p: 20, icon: 'bottle', en: 'Baby formula', ar: 'حليب أطفال', den: 'About a week for a newborn', dar: 'نحو أسبوع لرضيع' },
+  { p: 25, icon: 'coat', en: 'Winter clothes', ar: 'ملابس شتوية', den: 'Coat, socks and hat for a child', dar: 'معطف وجوارب وقبعة لطفل' },
+  { p: 16, icon: 'bottle', en: 'Baby formula', ar: 'حليب أطفال', den: 'About a week for a newborn', dar: 'نحو أسبوع لرضيع' },
   { p: 10, icon: 'water', en: 'Clean water', ar: 'ماء نظيف', den: 'A family, one week', dar: 'لأسرة لمدة أسبوع' },
 ];
 const TICKETS = [ // Example notes. Replace with real ones: { date, place:{en,ar}, what:{en,ar}, forWhom:{en,ar}, amount:'₪ 420', photo:'img/xxx.webp' }
-  { example: true, date: '2026-12-06', place: { en: 'Deir el-Balah', ar: 'دير البلح' }, what: { en: '6 thermal blankets', ar: '٦ بطانيات حرارية' }, forWhom: { en: 'Three families in the camp by the sea', ar: 'ثلاث أسر في المخيم قرب البحر' }, amount: '₪ 1,420', photo: 'img/flood.webp' },
+  { example: true, date: '2026-12-06', place: { en: 'Deir el-Balah', ar: 'دير البلح' }, what: { en: '6 thermal blankets', ar: '٦ بطانيات حرارية' }, forWhom: { en: 'Three families in the camp by the sea', ar: 'ثلاث أسر في المخيم قرب البحر' }, amount: '₪ 870', photo: 'img/flood.webp' },
   { example: true, date: '2026-12-04', place: { en: 'Khan Younis', ar: 'خان يونس' }, what: { en: '3 sacks of flour, 2 food parcels', ar: '٣ أكياس طحين وسلتان غذائيتان' }, forWhom: { en: 'A widow and her five children', ar: 'أرملة وأطفالها الخمسة' }, amount: '₪ 640', photo: 'img/mawasi.webp' },
 ];
 const DAYS = [
@@ -1113,13 +1113,13 @@ document.addEventListener('click', (e) => { const a = e.target.closest('a[href="
 {
   const T = [
     ['water', 10, 'A week of clean water', 'ماء نظيف لأسبوع', 'For a family of six', 'لأسرة من ستة'],
-    ['blanket', 65, 'A thermal blanket', 'بطانية حرارية', 'Warm for the whole winter', 'دفءٌ طوال الشتاء'],
+    ['blanket', 40, 'A thermal blanket', 'بطانية حرارية', 'Warm for the whole winter', 'دفءٌ طوال الشتاء'],
     ['box', 45, 'A family food parcel', 'سلة غذائية لأسرة', 'Rice, lentils, oil, tins', 'أرز وعدس وزيت ومعلبات'],
-    ['bottle', 20, 'Baby formula', 'حليب أطفال', 'About a week for a newborn', 'نحو أسبوع لرضيع'],
+    ['bottle', 16, 'Baby formula', 'حليب أطفال', 'About a week for a newborn', 'نحو أسبوع لرضيع'],
     ['sack', 30, '25 kg of flour', '٢٥ كغ طحين', 'Bread for two weeks', 'خبزٌ لأسبوعين'],
-    ['tent', 60, 'A tarp for the roof', 'شادر للسقف', 'Keeps the rain out', 'يمنع المطر'],
-    ['coat', 30, 'Winter clothes', 'ملابس شتوية', 'For one child', 'لطفلٍ واحد'],
-    ['mattress', 45, 'A mattress', 'فرشة', 'Off the wet sand', 'بعيدًا عن الرمل المبلول'],
+    ['tent', 40, 'A tarp for the roof', 'شادر للسقف', 'Keeps the rain out', 'يمنع المطر'],
+    ['coat', 25, 'Winter clothes', 'ملابس شتوية', 'For one child', 'لطفلٍ واحد'],
+    ['mattress', 35, 'A mattress', 'فرشة', 'Off the wet sand', 'بعيدًا عن الرمل المبلول'],
   ];
   const st = $('#stack'); let i = 0, hover = false; const live = [];
   const layout = () => live.forEach((el, k) => { const d = live.length - 1 - k; el.style.zIndex = 10 + k; el.style.opacity = d > 4 ? 0 : 1; el.querySelector('.sp').style.opacity = d === 0 ? 1 : 0; el.style.transform = `translateY(${-d * 62}px) scale(${1 - d * .015})`; el.style.filter = d ? `brightness(${1 - d * .06})` : ''; });
