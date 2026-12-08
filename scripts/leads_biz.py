@@ -12,7 +12,7 @@ def overpass(q):
         ep = EPS[i % len(EPS)]
         try:
             req = urllib.request.Request(ep, data=urllib.parse.urlencode({'data': q}).encode(), headers=UA)
-            with urllib.request.urlopen(req, timeout=150) as r: return json.loads(r.read())
+            with urllib.request.urlopen(req, timeout=200) as r: return json.loads(r.read())
         except Exception as e:
             print('retry', ep, e); time.sleep(10 * (i + 1))
     return {'elements': []}
@@ -28,13 +28,16 @@ def kind(t):
     return (s or a or o or 'business').replace('_',' ').title(),'share'
 rows = []
 for cc in COUNTRIES:
-    q = f'''[out:json][timeout:140];area["ISO3166-1"="{cc}"][admin_level=2]->.a;
-    (nwr["diet:halal"~"only|yes"]["name"](area.a);
-     nwr["shop"="butcher"]["name"~"{NAME}",i](area.a);
-     nwr["shop"]["name"~"{NAME}",i](area.a);
-     nwr["amenity"~"restaurant|fast_food|cafe|doctors|dentist|clinic|pharmacy"]["name"~"{NAME}",i](area.a);
-     nwr["office"~"travel_agent|company"]["name"~"hajj|umrah|umra|islamic|halal",i](area.a););out tags center;'''
-    data = overpass(q); n0 = len(rows)
+    subs = [f'nwr["diet:halal"~"only|yes"]["name"](area.a);',
+            f'nwr["shop"="butcher"]["name"](area.a);',
+            f'nwr["shop"]["name"~"{NAME}",i](area.a);',
+            f'nwr["amenity"~"restaurant|fast_food|cafe"]["name"~"{NAME}",i](area.a);',
+            f'nwr["office"]["name"~"hajj|umrah|umra|islamic|halal",i](area.a);nwr["shop"="travel_agency"]["name"~"hajj|umrah|umra|islam|madina|makkah",i](area.a);']
+    data = {'elements': []}
+    for sq in subs:
+        d = overpass(f'[out:json][timeout:170];area["ISO3166-1"="{cc}"][admin_level=2]->.a;({sq});out tags center;')
+        data['elements'] += d.get('elements', []); time.sleep(4)
+    n0 = len(rows)
     for el in data.get('elements', []):
         t = el.get('tags', {})
         email = t.get('email') or t.get('contact:email') or ''
