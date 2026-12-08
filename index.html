@@ -144,7 +144,7 @@ html[lang=ar] .hero h1 b{color:var(--gold2)}
     <div>
       <span class="lbl" id="wx"><svg><use href="#star8"/></svg><span class="en">From inside Gaza · Winter</span><span class="ar">من داخل غزة · الشتاء</span></span>
       <h1 id="h1"><span class="en">Somewhere in Gaza tonight, a mother is deciding <b>which child eats first.</b></span><span class="ar">في مكانٍ ما في غزة الليلة، أمٌّ تقرّر <b>أيّ أطفالها يأكل أولًا.</b></span></h1>
-      <p class="lead"><span class="en">Some of us were born in Gaza. Others came to help and stayed until Gaza called us her own. We sleep in the same tents and stand in the same lines as the families we serve, so when your gift arrives, we know exactly whose hands to put it in.</span><span class="ar">بعضنا وُلد في غزة. وبعضنا جاءها ليُعين، فبقي حتى صارت غزة تناديه ابنها. ننام في الخيام نفسها، ونقف في الطوابير نفسها مع الأسر التي نخدمها، فحين يصل عطاؤك، نعرف تمامًا في أيّ يدٍ نضعه.</span></p>
+      <p class="lead"><span class="en">Some of us were born in Gaza. Others came to help and stayed until Gaza called us her own. We know the camps, the markets, and the families every list has missed. Your gift reaches them by our hands, and we write to tell you what it became.</span><span class="ar">بعضنا وُلد في غزة. وبعضنا جاءها ليُعين، فبقي حتى صارت غزة تناديه ابنها. نعرف المخيمات والأسواق، ونعرف الأسر التي سقطت من كل القوائم. عطاؤك يصل إليهم بأيدينا، ونكتب لك بما صار إليه.</span></p>
       <div class="amt" role="group" aria-label="Quick amount">
         <a class="chip" href="#give" data-pick="5">$5</a><a class="chip" href="#give" data-pick="10">$10</a><a class="chip" href="#give" data-pick="25">$25</a><a class="chip" href="#give" data-pick="50">$50</a><a class="chip" href="#give" data-pick="100">$100</a><a class="chip" href="#give" data-pick="250">$250</a>
       </div>
@@ -205,8 +205,8 @@ html[lang=ar] .stat b{font-weight:700;font-size:46px}
   <div class="w">
     <div class="stick" data-r>
       <span class="lbl"><svg><use href="#star8"/></svg><span class="en">What we see</span><span class="ar">ما نراه</span></span>
-      <h2 class="t" id="see-h"><span class="en">This is not the news. <b>This is our street.</b></span><span class="ar">هذه ليست نشرة أخبار. <b>هذا شارعنا.</b></span></h2>
-      <p class="lead"><span class="en">You have watched Gaza on a screen for three years. We see it every morning when we lift the flap of the tent. These are those mornings, and the people in them.</span><span class="ar">تشاهد غزة على الشاشة منذ ثلاث سنوات. ونحن نراها كل صباح حين نرفع باب الخيمة. هذه صباحاتنا، وهؤلاء أهلها.</span></p>
+      <h2 class="t" id="see-h"><span class="en">Behind every number, <b>a family.</b></span><span class="ar">خلف كل رقم، <b>أسرة.</b></span></h2>
+      <p class="lead"><span class="en">You have seen the numbers on the news. These are some of the faces behind them, in Deir el-Balah, Jabalia and Gaza City.</span><span class="ar">رأيت الأرقام في الأخبار. وهذه بعض الوجوه خلفها، في دير البلح وجباليا ومدينة غزة.</span></p>
       <div class="stats">
         <div class="stat"><b data-count="4"><span class="en">4th</span><span class="ar">٤</span></b><p><span class="en">winter for Gaza's children in makeshift shelters.</span><span class="ar">شتاءٌ رابع لأطفال غزة في ملاجئ مؤقتة.</span></p><a href="https://www.unicef.org/media/186586/file/State-of-Palestine-Humanitarian-Situation-Update-(Gaza-Strip-and-West-Bank-Winterization)-27-November-2026.pdf.pdf" rel="noopener">UNICEF, Nov 2026 ↗</a></div>
         <div class="stat"><b><span data-count="1.9">1.9</span>M</b><p><span class="en">people could face acute food insecurity by the end of 2026 if aid is not sustained.</span><span class="ar">إنسانٍ قد يواجهون انعدامًا حادًّا في الأمن الغذائي مع نهاية ٢٠٢٦ إن لم تستمر المساعدات.</span></p><a href="https://www.wfp.org/news/winter-hits-gaza-hard-food-and-shelter-aid-runs-short-iom-and-wfp-warn" rel="noopener">WFP ↗</a></div>
@@ -515,7 +515,7 @@ html[lang=ar] .sw-amt input{font-weight:700;font-size:40px}
 <!-- ═════════ Notes from the ground (tickets) ═════════ -->
 <style>
 .notes{background:var(--g950)}
-.tix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.tix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}.tix:has(> .letter:only-child){grid-template-columns:minmax(0,520px);justify-content:center}
 .tk{position:relative;background:var(--paper);color:var(--ink);border-radius:16px;overflow:hidden;--n:radial-gradient(circle at 0 50%,transparent 11px,#000 12px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 11px,#000 12px) right/51% 100% no-repeat;-webkit-mask:var(--n);mask:var(--n);transform:rotate(var(--rot,0deg))}
 .tk .ph{height:170px;position:relative}
 .tk .ph img{width:100%;height:100%;object-fit:cover;filter:sepia(.15)}
@@ -782,9 +782,7 @@ const ITEMS = [ // Approximate prices, between our earlier estimates and Gaza ma
   { p: 16, icon: 'bottle', en: 'Baby formula', ar: 'حليب أطفال', den: 'About a week for a newborn', dar: 'نحو أسبوع لرضيع' },
   { p: 10, icon: 'water', en: 'Clean water', ar: 'ماء نظيف', den: 'A family, one week', dar: 'لأسرة لمدة أسبوع' },
 ];
-const TICKETS = [ // Example notes. Replace with real ones: { date, place:{en,ar}, what:{en,ar}, forWhom:{en,ar}, amount:'₪ 420', photo:'img/xxx.webp' }
-  { example: true, date: '2026-12-06', place: { en: 'Deir el-Balah', ar: 'دير البلح' }, what: { en: '6 thermal blankets', ar: '٦ بطانيات حرارية' }, forWhom: { en: 'Three families in the camp by the sea', ar: 'ثلاث أسر في المخيم قرب البحر' }, amount: '₪ 870', photo: 'img/flood.webp' },
-  { example: true, date: '2026-12-04', place: { en: 'Khan Younis', ar: 'خان يونس' }, what: { en: '3 sacks of flour, 2 food parcels', ar: '٣ أكياس طحين وسلتان غذائيتان' }, forWhom: { en: 'A widow and her five children', ar: 'أرملة وأطفالها الخمسة' }, amount: '₪ 640', photo: 'img/mawasi.webp' },
+const TICKETS = [ // Real notes only: { date, place:{en,ar}, what:{en,ar}, forWhom:{en,ar}, amount:'₪ 420', photo:'img/xxx.webp' }
 ];
 const DAYS = [
   { d: '2026-12-10', icon: 'moon', en: 'Rajab begins', ar: 'دخول رجب', den: 'The first sacred month before Ramadan. The early scholars said: Rajab is the month to plant, Sha\'ban to water, and Ramadan to harvest.', dar: 'أول الأشهر الحُرُم قبل رمضان. قال السلف: رجبٌ شهر الزرع، وشعبان شهر السقي، ورمضان شهر الحصاد.', wen: 'We buy: blankets, mattresses, tarps', war: 'نشتري: بطانيات وفرشًا وشوادر' },
