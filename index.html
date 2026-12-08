@@ -12,9 +12,12 @@
 <meta name="theme-color" content="#06251C">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A3326'/%3E%3Cg fill='none' stroke='%23C8A456' stroke-width='3'%3E%3Crect x='17' y='17' width='30' height='30'/%3E%3Crect x='17' y='17' width='30' height='30' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Caveat:wght@500;600&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
 <link rel="preload" href="fonts/nma-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/amiri-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Amiri";src:url(fonts/amiri-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Amiri";src:url(fonts/amiri-700.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"NMA";src:url(fonts/nma-100.woff2) format("woff2");font-weight:100 300;font-display:swap}
 @font-face{font-family:"NMA";src:url(fonts/nma-400.woff2) format("woff2");font-weight:400 500;font-display:swap}
 @font-face{font-family:"NMA";src:url(fonts/nma-700.woff2) format("woff2");font-weight:600 800;font-display:swap}
@@ -46,7 +49,7 @@ html[lang=ar] h2.t{font-weight:700;letter-spacing:0;line-height:1.35}
 html[lang=ar] .lead{font-size:20px;line-height:1.9}
 .sec{position:relative;padding:clamp(60px,7.5vw,100px) 0}
 /* buttons: one system */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:var(--hb);padding:0 24px;border-radius:999px;border:1px solid transparent;font-size:var(--s2);font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .15s,background .15s,border-color .15s}
+.btn{background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:var(--hb);padding:0 24px;border-radius:999px;border:1px solid transparent;font-size:var(--s2);font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .15s,background .15s,border-color .15s}
 .btn:active{transform:scale(.98)}
 .btn.give{background:var(--em);color:var(--emInk);box-shadow:0 0 0 1px rgba(56,204,123,.4),0 10px 30px -10px rgba(45,180,106,.7)}
 .btn.give:hover{background:var(--em2)}
@@ -164,11 +167,11 @@ html[lang=ar] .hero h1 b{color:var(--gold2)}
 <style>
 .wall{position:relative;overflow:hidden;background:#072A1F;border-block:1px solid rgba(200,164,86,.35);padding:9px 0}
 .wall::before{content:"";position:absolute;inset:0;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E")}
-.track{display:flex;gap:34px;width:max-content;animation:mq 70s linear infinite;direction:rtl}
-.wall:hover .track{animation-play-state:paused}
-.track span{font-family:var(--q);font-weight:700;font-size:clamp(17px,1.6vw,22px);line-height:1.7;white-space:nowrap;background:linear-gradient(180deg,#F6E3A8 0%,#DDB866 42%,#B08A3A 70%,#E6C982 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.6))}
+.track{display:flex;gap:34px;width:max-content;direction:rtl;will-change:transform;backface-visibility:hidden}
+
+.track span{font-family:var(--q);font-weight:700;font-size:clamp(17px,1.6vw,22px);line-height:1.7;white-space:nowrap;color:#E2C27A;background:linear-gradient(180deg,#F6E3A8 10%,#DDB866 50%,#B8913F 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .track i{align-self:center;width:9px;height:9px;color:var(--gold);opacity:.8;flex:none}.track i svg{width:9px;height:9px}
-@keyframes mq{to{transform:translateX(50%)}}
+
 </style>
 <div class="wall" aria-label="Sayings of the Prophet and verses on charity">
   <div class="track" id="track"></div>
@@ -304,11 +307,11 @@ html[lang=ar] .stat b{font-weight:700;font-size:46px}
 .zk .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:44px}
 .card{position:relative;border-radius:var(--r);border:1px solid var(--line2);background:var(--g900);padding:26px;display:flex;flex-direction:column;min-height:330px;overflow:hidden}
 .card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.6}
-.card .k{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card .k{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px 10px}
 .card h3{margin:0;font-size:var(--s5);font-weight:700;line-height:1.1}
 .card h3 small{display:block;font-family:var(--q);font-size:20px;font-weight:700;color:var(--gold2);margin-top:4px}
 html[lang=ar] .card h3 small{display:none}
-.card .badge{font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(200,164,86,.14);color:var(--gold2);white-space:nowrap}
+.card .badge{flex:none;max-width:100%;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(200,164,86,.14);color:var(--gold2);white-space:nowrap}
 .card p{font-size:var(--s2);color:var(--ivory2);line-height:1.65;margin:14px 0 0}
 html[lang=ar] .card p{font-size:16px;line-height:1.9}
 .card .q{font-size:20px;line-height:1.8;color:var(--ivory);margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line2);text-align:right}
@@ -409,9 +412,9 @@ html[lang=ar] .sw-amt input{font-weight:700;font-size:40px}
 .toasts{border-radius:24px;border:1px solid var(--line);background:radial-gradient(120% 80% at 50% 0%,var(--g700),var(--g950));padding:26px;display:flex;flex-direction:column;overflow:hidden}
 .tcap{margin:0;font-size:var(--s2);font-weight:700}
 .tnote{margin:auto 0 0;font-size:12px;color:var(--mute)}
-.stack{position:relative;flex:1;min-height:220px;margin:14px 0 10px}
-.toast{position:absolute;inset-inline:0;bottom:22px;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:14px 16px;border-radius:20px;background:var(--paper);color:var(--ink);box-shadow:0 12px 30px -10px rgba(0,0,0,.6);transition:transform .55s cubic-bezier(.34,1.3,.64,1),opacity .4s;transform-origin:50% 100%}
-.toast svg{width:40px;height:40px;color:#7A5C1E}
+.stack{position:relative;flex:1;min-height:340px;margin:18px 0 6px}
+.toast{position:absolute;inset-inline:0;bottom:12px;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:14px 16px;border-radius:20px;background:var(--paper);color:var(--ink);box-shadow:0 12px 30px -10px rgba(0,0,0,.6);transition:transform .55s cubic-bezier(.34,1.3,.64,1),opacity .4s;transform-origin:50% 100%}
+.toast svg{width:36px;height:36px;color:#7A5C1E}
 .toast b{display:block;font-size:15px;line-height:1.25}
 .toast small{display:block;font-size:12px;color:#5C6A60;margin-top:2px}
 .toast .amt3{font-weight:700;font-size:18px;direction:ltr}
@@ -433,7 +436,7 @@ html[lang=ar] .sw-amt input{font-weight:700;font-size:40px}
     <div data-r>
       <span class="lbl"><svg><use href="#star8"/></svg><span class="en">What your gift becomes</span><span class="ar">ماذا يصير عطاؤك</span></span>
       <h2 class="t" id="buy-h"><span class="en">Small amounts. <b>Whole nights of warmth.</b></span><span class="ar">مبالغ صغيرة. <b>وليالٍ كاملة من الدفء.</b></span></h2>
-      <p class="lead"><span class="en">We buy in the local markets and carry it ourselves. Prices change every week, so these are close, not exact.</span><span class="ar">نشتري من الأسواق المحلية ونحمله بأنفسنا. الأسعار تتغير كل أسبوع، فهذه تقريبية لا دقيقة.</span></p>
+      <p class="lead" style="max-width:none"><span class="en">We buy in the local markets and carry it ourselves. Prices change every week, so these are close, not exact.</span><span class="ar">نشتري من الأسواق المحلية ونحمله بأنفسنا. الأسعار تتغير كل أسبوع، فهذه تقريبية لا دقيقة.</span></p>
     </div>
     <div class="gx">
       <div class="swap" data-r>
@@ -550,31 +553,31 @@ html[lang=ar] .sw-amt input{font-weight:700;font-size:40px}
 <!-- ═════════ Gaza right now ═════════ -->
 <style>
 .now{background:var(--g950)}
-.nowg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px;margin-top:36px}
-.pn2{border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(180deg,var(--g800),var(--g900));padding:28px;position:relative;overflow:hidden}
-.moonw{display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:center}
-.moonw svg{width:150px;height:150px;filter:drop-shadow(0 0 30px rgba(230,205,143,.25))}
-.hij b{display:block;font-family:var(--q);font-size:clamp(22px,2.6vw,34px);line-height:1.3;color:var(--gold2);font-weight:700}
-.hij span.h2{display:block;font-size:var(--s3);margin-top:2px}
+.nowg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;margin-top:26px}
+.pn2{border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(180deg,var(--g800),var(--g900));padding:20px 22px;position:relative;overflow:hidden}
+.moonw{display:grid;grid-template-columns:104px 1fr;gap:20px;align-items:center}
+.moonw svg{width:104px;height:104px}
+.hij b{display:block;font-family:var(--q);font-size:clamp(20px,2vw,26px);line-height:1.3;color:var(--gold2);font-weight:700}
+.hij span.h2{display:block;font-size:var(--s2);margin-top:0}
 .hij small{display:block;font-size:var(--s1);color:var(--ivory2);margin-top:8px}
-.clock{margin-top:22px;padding-top:18px;border-top:1px solid var(--line2);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.clock b{font-size:34px;font-weight:100;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.clock{margin-top:14px;padding-top:12px;border-top:1px solid var(--line2);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.clock b{font-size:26px;font-weight:100;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 html[lang=ar] .clock b{font-weight:700}
 .clock span{font-size:var(--s1);color:var(--ivory2)}
 .pt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-.pt div{border-radius:14px;border:1px solid var(--line2);padding:14px 10px;text-align:center;background:rgba(242,237,225,.02)}
+.pt div{border-radius:12px;border:1px solid var(--line2);padding:9px 6px;text-align:center;background:rgba(242,237,225,.02)}
 .pt small{display:block;font-size:12px;color:var(--ivory2)}
-.pt small i{display:block;font-family:var(--q);font-style:normal;font-size:17px;color:var(--gold2);line-height:1.4}
-.pt b{display:block;font-size:var(--s4);font-weight:500;margin-top:6px;font-variant-numeric:tabular-nums;direction:ltr}
+.pt small i{display:block;font-family:var(--q);font-style:normal;font-size:15px;color:var(--gold2);line-height:1.4}
+.pt b{display:block;font-size:var(--s3);font-weight:500;margin-top:3px;font-variant-numeric:tabular-nums;direction:ltr}
 .pt .nx{border-color:var(--em);background:rgba(45,180,106,.1)}
 .pt .nx small{color:var(--ivory)}
-.nxt{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 0;font-size:var(--s2);color:var(--ivory2)}
+.nxt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;margin:12px 0 0;font-size:var(--s2);color:var(--ivory2)}
 .nxt b{color:var(--em2)}
-.dua{margin-top:18px;padding-top:18px;border-top:1px solid var(--line2)}
-.dua .q{font-size:24px;color:var(--ivory);margin:0;text-align:center}
+.dua{margin-top:12px;padding-top:12px;border-top:1px solid var(--line2)}
+.dua .q{font-size:20px;line-height:1.8;color:var(--ivory);margin:0;text-align:center}
 .dua p.t2{font-size:var(--s2);color:var(--ivory2);text-align:center;margin:6px 0 0}
 @media (max-width:980px){.nowg{grid-template-columns:1fr}.pt{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:420px){.moonw{grid-template-columns:110px 1fr}.moonw svg{width:110px;height:110px}}
+@media (max-width:420px){.moonw{grid-template-columns:84px 1fr}.moonw svg{width:84px;height:84px}}
 </style>
 <section class="sec now" id="now" aria-labelledby="now-h">
   <div class="w">
@@ -683,8 +686,46 @@ footer li{margin-bottom:4px;break-inside:avoid}
 .sheet .dw{border:0;padding:0;background:none;box-shadow:none}
 @media (max-width:900px){.mbar{display:flex}}
 </style>
-<div class="mbar hide" id="mbar"><p><span class="en">$15 keeps a child warm tonight</span><span class="ar">١٥$ تُدفئ طفلًا الليلة</span><small><span class="en">Zakat and sadaqah accepted</span><span class="ar">نقبل الزكاة والصدقة</span></small></p><button type="button" class="btn give" id="openSheet"><svg><use href="#heart"/></svg><span class="en">Donate</span><span class="ar">تبرّع</span></button></div>
+<div class="mbar hide" id="mbar"><p><span class="en">$10 gives a family clean water for a week</span><span class="ar">١٠$ ماءٌ نظيف لأسرة لأسبوع</span><small><span class="en">Zakat and sadaqah accepted</span><span class="ar">نقبل الزكاة والصدقة</span></small></p><button type="button" class="btn give" id="openSheet"><svg><use href="#heart"/></svg><span class="en">Donate</span><span class="ar">تبرّع</span></button></div>
 <div class="sheet" id="sheet" aria-hidden="true"><div class="bg" data-close></div><div class="pn" role="dialog" aria-modal="true" aria-label="Donate"><div class="grab"></div><button type="button" class="x" data-close aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M1 1l12 12M13 1 1 13" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="dw" id="dw2"></div></div></div>
+
+<!-- ═════════ Thank-you ═════════ -->
+<style>
+.ty{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;visibility:hidden}
+.ty .bg{position:absolute;inset:0;background:rgba(2,14,10,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .4s}
+.ty .card2{position:relative;width:min(100%,460px);text-align:center;padding:64px 28px 26px;color:var(--ivory);transform:translateY(24px) scale(.96);opacity:0;transition:transform .6s cubic-bezier(.2,.9,.2,1.1),opacity .4s}
+.ty .card2::before{content:"";position:absolute;inset:0;z-index:-1;clip-path:url(#arch);background:radial-gradient(120% 70% at 50% 0%,#145740,#06251C 70%)}
+.ty svg.rim{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.ty.open{visibility:visible}.ty.open .bg{opacity:1}.ty.open .card2{transform:none;opacity:1}
+.ty .seal{width:74px;height:74px;margin:0 auto;color:var(--gold);animation:spin 26s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ty .jz{font-family:var(--q);font-weight:700;font-size:44px;line-height:1.5;margin:10px 0 0;background:linear-gradient(180deg,#F6E3A8,#D8B062 60%,#B08A3A);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ty .tq{font-family:var(--q);font-size:22px;color:var(--ivory);margin:2px 0 0}
+.ty h3{font-size:var(--s4);font-weight:700;margin:16px 0 0;line-height:1.35}
+.ty p{font-size:var(--s2);color:var(--ivory2);margin:10px auto 0;max-width:28em;line-height:1.6}
+.ty .vq{font-family:var(--q);font-size:20px;color:var(--gold2);margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.ty .vs{font-size:12px;color:var(--mute);margin-top:2px}
+.ty .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+.ty .acts .btn{height:44px;font-size:14px}
+.ty .x{position:absolute;top:14px;inset-inline-end:10px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);background:rgba(4,26,19,.6);display:grid;place-items:center;color:var(--ivory)}
+.spark{position:absolute;top:-10px;width:8px;height:8px;color:var(--gold2);pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:0}}
+</style>
+<div class="ty" id="ty" aria-hidden="true">
+  <div class="bg" data-tyclose></div>
+  <div class="card2" role="dialog" aria-modal="true" aria-labelledby="ty-h">
+    <svg class="rim" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5,99.5 L0.5,36 C0.5,17 20,6 50,0.6 C80,6 99.5,17 99.5,36 L99.5,99.5 Z" fill="none" stroke="#C8A456" stroke-opacity=".7" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+    <button type="button" class="x" data-tyclose aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M1 1l12 12M13 1 1 13" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    <svg class="seal" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".9"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="3.2"/></g></svg>
+    <p class="jz" lang="ar">جَزَاكَ اللَّهُ خَيْرًا</p>
+    <p class="tq" lang="ar">تَقَبَّلَ اللَّهُ مِنْكَ</p>
+    <h3 id="ty-h"><span class="en">May Allah accept it from you, and multiply it seven hundred times.</span><span class="ar">تقبّل الله منك، وضاعفه لك سبعمئة ضعف.</span></h3>
+    <p><span class="en">Tonight your gift becomes warmth in a tent in Gaza. Send us the amount and your intention, and we'll write you a note of what it became, insha'Allah.</span><span class="ar">الليلة يصير عطاؤك دفئًا في خيمةٍ في غزة. أرسل لنا المبلغ ونيّتك، ونكتب لك ورقةً بما صار إليه، إن شاء الله.</span></p>
+    <p class="vq" lang="ar">وَمَا تُنفِقُوا مِنْ خَيْرٍ فَلِأَنفُسِكُمْ</p>
+    <p class="vs"><span class="en">“Whatever good you give is for your own souls.” · Al-Baqarah 2:272</span><span class="ar">البقرة ٢٧٢</span></p>
+    <div class="acts"><a class="btn give" id="tyWa" target="_blank" rel="noopener"><span class="en">Tell us on WhatsApp</span><span class="ar">أخبرنا على واتساب</span></a><button type="button" class="btn ghost" id="tyShare"><span class="en">Share with a friend</span><span class="ar">شاركها مع صديق</span></button></div>
+  </div>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
@@ -703,19 +744,19 @@ const NETS = [
   { id: 'doge', name: 'Dogecoin', chains: { en: 'Dogecoin network', ar: 'شبكة دوجكوين' }, coins: 'DOGE', address: '' },
 ];
 const HELPERS = { name: { en: 'Helpers (separate)', ar: 'المساعدون (منفصل)' }, chains: { en: 'USDT or USDC on any EVM chain', ar: 'USDT أو USDC على أي شبكة EVM' }, address: '' };
-const ITEMS = [
-  { p: 15, icon: 'blanket', en: 'Thermal blanket', ar: 'بطانية حرارية', den: 'A child warm all winter', dar: 'دفءٌ لطفلٍ طوال الشتاء' },
-  { p: 40, icon: 'box', en: 'Family food parcel', ar: 'سلة غذائية لأسرة', den: 'Rice, lentils, oil, tins', dar: 'أرز وعدس وزيت ومعلبات' },
+const ITEMS = [ // Approximate Gaza market prices, Dec 2026 (Shelter Cluster Oct 2026, Good Shepherd Collective / PCBS Nov 2026, UNICEF market monitoring). Update weekly.
+  { p: 65, icon: 'blanket', en: 'Thermal blanket', ar: 'بطانية حرارية', den: 'A child warm all winter', dar: 'دفءٌ لطفلٍ طوال الشتاء' },
+  { p: 60, icon: 'tent', en: 'Tarpaulin', ar: 'شادر', den: 'A roof that keeps the rain out', dar: 'سقفٌ يمنع المطر' },
+  { p: 45, icon: 'box', en: 'Family food parcel', ar: 'سلة غذائية لأسرة', den: 'Rice, lentils, oil, sugar, tins', dar: 'أرز وعدس وزيت وسكر ومعلبات' },
+  { p: 45, icon: 'mattress', en: 'Mattress', ar: 'فرشة', den: 'Off the cold, wet sand', dar: 'بعيدًا عن الرمل المبلول' },
   { p: 30, icon: 'sack', en: '25 kg of flour', ar: '٢٥ كغ طحين', den: 'Bread for about two weeks', dar: 'خبزٌ لنحو أسبوعين' },
-  { p: 25, icon: 'mattress', en: 'Mattress', ar: 'فرشة', den: 'Off the cold, wet sand', dar: 'بعيدًا عن الرمل المبلول' },
-  { p: 20, icon: 'tent', en: 'Tarp for a tent', ar: 'شادر لخيمة', den: 'A roof that keeps rain out', dar: 'سقفٌ يمنع المطر' },
-  { p: 20, icon: 'coat', en: 'Winter clothes', ar: 'ملابس شتوية', den: 'Coat, socks and hat for a child', dar: 'معطف وجوارب وقبعة لطفل' },
-  { p: 12, icon: 'bottle', en: 'Baby formula', ar: 'حليب أطفال', den: 'A week for a newborn', dar: 'أسبوعٌ لرضيع' },
-  { p: 8,  icon: 'water', en: 'Clean water', ar: 'ماء نظيف', den: 'A family, one week', dar: 'لأسرة لمدة أسبوع' },
+  { p: 30, icon: 'coat', en: 'Winter clothes', ar: 'ملابس شتوية', den: 'Coat, socks and hat for a child', dar: 'معطف وجوارب وقبعة لطفل' },
+  { p: 20, icon: 'bottle', en: 'Baby formula', ar: 'حليب أطفال', den: 'About a week for a newborn', dar: 'نحو أسبوع لرضيع' },
+  { p: 10, icon: 'water', en: 'Clean water', ar: 'ماء نظيف', den: 'A family, one week', dar: 'لأسرة لمدة أسبوع' },
 ];
 const TICKETS = [ // Example notes. Replace with real ones: { date, place:{en,ar}, what:{en,ar}, forWhom:{en,ar}, amount:'₪ 420', photo:'img/xxx.webp' }
-  { example: true, date: '2026-12-06', place: { en: 'Deir el-Balah', ar: 'دير البلح' }, what: { en: '14 thermal blankets', ar: '١٤ بطانية حرارية' }, forWhom: { en: 'Six families in the camp by the sea', ar: 'ستّ أسر في المخيم قرب البحر' }, amount: '₪ 760', photo: 'img/flood.webp' },
-  { example: true, date: '2026-12-04', place: { en: 'Khan Younis', ar: 'خان يونس' }, what: { en: '3 sacks of flour, 2 food parcels', ar: '٣ أكياس طحين وسلتان غذائيتان' }, forWhom: { en: 'A widow and her five children', ar: 'أرملة وأطفالها الخمسة' }, amount: '₪ 540', photo: 'img/mawasi.webp' },
+  { example: true, date: '2026-12-06', place: { en: 'Deir el-Balah', ar: 'دير البلح' }, what: { en: '6 thermal blankets', ar: '٦ بطانيات حرارية' }, forWhom: { en: 'Three families in the camp by the sea', ar: 'ثلاث أسر في المخيم قرب البحر' }, amount: '₪ 1,420', photo: 'img/flood.webp' },
+  { example: true, date: '2026-12-04', place: { en: 'Khan Younis', ar: 'خان يونس' }, what: { en: '3 sacks of flour, 2 food parcels', ar: '٣ أكياس طحين وسلتان غذائيتان' }, forWhom: { en: 'A widow and her five children', ar: 'أرملة وأطفالها الخمسة' }, amount: '₪ 640', photo: 'img/mawasi.webp' },
 ];
 const DAYS = [
   { d: '2026-12-10', icon: 'moon', en: 'Rajab begins', ar: 'دخول رجب', den: 'The first sacred month before Ramadan. The early scholars said: Rajab is the month to plant, Sha\'ban to water, and Ramadan to harvest.', dar: 'أول الأشهر الحُرُم قبل رمضان. قال السلف: رجبٌ شهر الزرع، وشعبان شهر السقي، ورمضان شهر الحصاد.', wen: 'We buy: blankets, mattresses, tarps', war: 'نشتري: بطانيات وفرشًا وشوادر' },
@@ -788,7 +829,22 @@ const icon = (k) => `<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" 
 /* engraved wall */
 const star = '<i><svg viewBox="0 0 24 24" width="16" height="16"><use href="#star8"/></svg></i>';
 const wallHtml = WALL.map((t) => `<span lang="ar">${esc(t)}</span>`).join(star) + star;
-$('#track').innerHTML = wallHtml + wallHtml;
+{
+  /* seamless ticker: enough copies to cover the screen twice, moves one copy-width, never shows a gap */
+  const tr = $('#track'); tr.innerHTML = `<div class="cp" style="display:flex;gap:34px;flex:none;padding-inline-end:34px">${wallHtml}</div>`;
+  let anim;
+  const build = () => {
+    const one = tr.firstElementChild, w = one.getBoundingClientRect().width; if (!w) return;
+    const n = Math.max(2, Math.ceil((innerWidth * 2) / w) + 1);
+    tr.innerHTML = one.outerHTML.repeat(n);
+    anim?.cancel();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    anim = tr.animate([{ transform: 'translate3d(0,0,0)' }, { transform: `translate3d(${w}px,0,0)` }], { duration: (w / 38) * 1000, iterations: Infinity });
+    const wall = tr.parentElement; wall.onmouseenter = () => anim.pause(); wall.onmouseleave = () => anim.play();
+  };
+  (document.fonts?.ready || Promise.resolve()).then(build);
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(build, 250); });
+}
 
 /* items */
 $('#items').innerHTML = ITEMS.map((i) => `<div class="it" data-r>${icon(i.icon)}<div><b>${both(i.en, i.ar)}</b><small>${both(i.den, i.dar)}</small></div><div class="p"><i>~</i>$${i.p}</div></div>`).join('');
@@ -853,7 +909,7 @@ function mountWidget(root) {
   <div class="blk"><p class="step"><i>3</i>${both('Network', 'الشبكة')}</p><div class="nets" data-g="net">${NETS.map((n) => `<button type="button" class="net" data-v="${n.id}"><b>${esc(n.name)}</b><small>${esc(n.coins)}</small></button>`).join('')}</div>
     <div class="pay"><div class="qr" aria-hidden="true"></div><div class="addr"></div></div></div>
   <div class="blk"><div class="helpers"><button type="button" class="hbtn" data-helpers>${both('Help the helpers', 'ساعد المساعدين')}</button><span>${both('Kept apart from your gift. Only if you want to cover our fuel, phone data and transport, so nothing is ever taken from the families.', 'منفصلٌ تمامًا عن عطائك. فقط إن أردت أن تغطّي وقودنا واتصالاتنا وتنقّلنا، حتى لا يُؤخذ شيءٌ من الأسر أبدًا.')}</span></div></div>
-  <div class="blk"><p class="after">${both('After sending, message us the amount and your intention (zakat, sadaqah…). If you wish, add the name of someone you are giving on behalf of, and we will make du\'a for them.', 'بعد الإرسال، راسلنا بالمبلغ ونيّتك (زكاة، صدقة…). وإن شئت، أضِف اسم من تتصدّق عنه، وندعو له.')}</p><div class="row" style="margin-top:12px"><a class="btn ghost" data-wa style="height:42px;font-size:14px">WhatsApp</a><a class="btn ghost" data-mail style="height:42px;font-size:14px">Email</a></div></div>`;
+  <div class="blk"><p class="after">${both('After sending, message us the amount and your intention (zakat, sadaqah…). If you wish, add the name of someone you are giving on behalf of, and we will make du\'a for them.', 'بعد الإرسال، راسلنا بالمبلغ ونيّتك (زكاة، صدقة…). وإن شئت، أضِف اسم من تتصدّق عنه، وندعو له.')}</p><div class="row" style="margin-top:12px"><button type="button" class="btn gold" data-sent style="height:42px;font-size:14px">${both('I\'ve sent it', 'أرسلتُه')}</button><a class="btn ghost" data-wa style="height:42px;font-size:14px">WhatsApp</a><a class="btn ghost" data-mail style="height:42px;font-size:14px">Email</a></div></div>`;
   root.addEventListener('click', (e) => {
     const b = e.target.closest('[data-v]'); if (!b) return;
     const g = b.parentElement.dataset.g; if (!g) return;
@@ -883,7 +939,7 @@ function renderWidget(root, keepInput) {
     h += `<div class="empty">${both('This address is being set up. Please choose another network for now.', 'يجري تجهيز هذا العنوان. اختر شبكة أخرى حاليًا.')}</div>`;
     qr.innerHTML = '<svg viewBox="0 0 10 10"><rect width="10" height="10" fill="#E3DDCF"/></svg>';
   } else {
-    h += `<code>${esc(n.address)}</code>${n.memo ? `<div class="warn">${both('Memo / tag: ', 'المذكرة: ')}${esc(n.memo)}</div>` : ''}<div class="acts"><button type="button" class="btn give cp">${both('Copy address', 'نسخ العنوان')}</button></div><div class="warn">${both('Send only on the network named above.', 'أرسل فقط على الشبكة المذكورة أعلاه.')}</div>`;
+    h += `<code>${esc(n.address)}</code>${n.memo ? `<div class="warn">${both('Memo / tag: ', 'المذكرة: ')}${esc(n.memo)}</div>` : ''}<div class="acts"><button type="button" class="btn give cp">${both('Copy address', 'نسخ العنوان')}</button><button type="button" class="btn gold" data-sent>${both('I\'ve sent it', 'أرسلتُه')}</button></div><div class="warn">${both('Send only on the network named above.', 'أرسل فقط على الشبكة المذكورة أعلاه.')}</div>`;
     if (window.qrcode) { const q = qrcode(0, 'M'); q.addData(n.address); q.make(); qr.innerHTML = q.createSvgTag({ cellSize: 3, margin: 0, scalable: true }); }
   }
   addr.innerHTML = h;
@@ -1010,10 +1066,15 @@ document.addEventListener('click', (e) => { const a = e.target.closest('a[href="
     const r = 44, c = 50, waxing = ph < .5, k = Math.cos(2 * Math.PI * ph);
     const sweepOuter = waxing ? 1 : 0, rx = Math.abs(k * r), sweepInner = (k > 0) === waxing ? 0 : 1;
     const lit = `M${c} ${c - r} A${r} ${r} 0 0 ${sweepOuter} ${c} ${c + r} A${rx} ${r} 0 0 ${sweepInner} ${c} ${c - r}Z`;
-    $('#moon').innerHTML = `<defs><radialGradient id="mg" cx="40%" cy="35%"><stop offset="0" stop-color="#FBF1D2"/><stop offset="1" stop-color="#D8B867"/></radialGradient></defs><circle cx="50" cy="50" r="44" fill="#0B3226" stroke="rgba(230,205,143,.25)"/><path d="${lit}" fill="url(#mg)"/>`;
+    $('#moon').innerHTML = `<defs><radialGradient id="mg" cx="40%" cy="35%"><stop offset="0" stop-color="#FFF6DA"/><stop offset="1" stop-color="#E0BE6A"/></radialGradient><radialGradient id="dk" cx="45%" cy="40%"><stop offset="0" stop-color="#2F3E4A"/><stop offset="1" stop-color="#151D25"/></radialGradient><radialGradient id="halo"><stop offset=".6" stop-color="rgba(230,205,143,.22)"/><stop offset="1" stop-color="rgba(230,205,143,0)"/></radialGradient></defs><circle cx="50" cy="50" r="50" fill="url(#halo)"/><circle cx="50" cy="50" r="44" fill="url(#dk)" stroke="#E6CD8F" stroke-opacity=".7" stroke-width="1.2"/><path d="${lit}" fill="url(#mg)"/>`;
     const names = [['New moon', 'محاق'], ['Waxing crescent', 'هلال متزايد'], ['First quarter', 'تربيع أول'], ['Waxing gibbous', 'أحدب متزايد'], ['Full moon', 'بدر'], ['Waning gibbous', 'أحدب متناقص'], ['Last quarter', 'تربيع أخير'], ['Waning crescent', 'هلال متناقص']];
     const n = names[Math.round(ph * 8) % 8];
-    $('#moonTxt').innerHTML = both(`${n[0]} · ${Math.round(illum * 100)}% lit`, `${n[1]} · ${arN(Math.round(illum * 100))}٪ مضاء`);
+    let watch = '';
+    try {
+      const day = +new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', timeZone: TZ }).format(now);
+      if (day >= 28) { const nx = new Date(now.getTime() + 3 * 864e5); watch = both(` · watching for the crescent of ${new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { month: 'long', timeZone: TZ }).format(nx)}`, ` · ترقّب هلال ${new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { month: 'long', timeZone: TZ }).format(nx)}`); }
+    } catch (e) {}
+    $('#moonTxt').innerHTML = both(`${n[0]} · ${Math.round(illum * 100)}% lit`, `${n[1]} · ${arN(Math.round(illum * 100))}٪ مضاء`) + watch;
     try {
       $('#hijAr').textContent = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric', timeZone: TZ }).format(now);
       $('#hijEn').textContent = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric', timeZone: TZ }).format(now);
@@ -1051,26 +1112,47 @@ document.addEventListener('click', (e) => { const a = e.target.closest('a[href="
 /* toast stack: illustrations of what gifts become */
 {
   const T = [
-    ['water', 8, 'A week of clean water', 'ماء نظيف لأسبوع', 'For a family of six', 'لأسرة من ستة'],
-    ['blanket', 15, 'A thermal blanket', 'بطانية حرارية', 'Warm for the whole winter', 'دفءٌ طوال الشتاء'],
-    ['box', 40, 'A family food parcel', 'سلة غذائية لأسرة', 'Rice, lentils, oil, tins', 'أرز وعدس وزيت ومعلبات'],
-    ['bottle', 12, 'Baby formula', 'حليب أطفال', 'A week for a newborn', 'أسبوعٌ لرضيع'],
+    ['water', 10, 'A week of clean water', 'ماء نظيف لأسبوع', 'For a family of six', 'لأسرة من ستة'],
+    ['blanket', 65, 'A thermal blanket', 'بطانية حرارية', 'Warm for the whole winter', 'دفءٌ طوال الشتاء'],
+    ['box', 45, 'A family food parcel', 'سلة غذائية لأسرة', 'Rice, lentils, oil, tins', 'أرز وعدس وزيت ومعلبات'],
+    ['bottle', 20, 'Baby formula', 'حليب أطفال', 'About a week for a newborn', 'نحو أسبوع لرضيع'],
     ['sack', 30, '25 kg of flour', '٢٥ كغ طحين', 'Bread for two weeks', 'خبزٌ لأسبوعين'],
-    ['tent', 20, 'A tarp for the roof', 'شادر للسقف', 'Keeps the rain out', 'يمنع المطر'],
-    ['coat', 20, 'Winter clothes', 'ملابس شتوية', 'For one child', 'لطفلٍ واحد'],
+    ['tent', 60, 'A tarp for the roof', 'شادر للسقف', 'Keeps the rain out', 'يمنع المطر'],
+    ['coat', 30, 'Winter clothes', 'ملابس شتوية', 'For one child', 'لطفلٍ واحد'],
+    ['mattress', 45, 'A mattress', 'فرشة', 'Off the wet sand', 'بعيدًا عن الرمل المبلول'],
   ];
   const st = $('#stack'); let i = 0, hover = false; const live = [];
-  const layout = () => live.forEach((el, k) => { const d = live.length - 1 - k; el.style.zIndex = 10 + k; el.style.opacity = d > 2 ? 0 : 1; el.querySelector('.sp').style.opacity = d === 0 || hover ? 1 : 0; el.style.transform = hover ? `translateY(${-d * 76}px)` : `translateY(${-d * 14}px) scale(${1 - d * .05})`; });
+  const layout = () => live.forEach((el, k) => { const d = live.length - 1 - k; el.style.zIndex = 10 + k; el.style.opacity = d > 4 ? 0 : 1; el.querySelector('.sp').style.opacity = d === 0 ? 1 : 0; el.style.transform = `translateY(${-d * 62}px) scale(${1 - d * .015})`; el.style.filter = d ? `brightness(${1 - d * .06})` : ''; });
   function push() {
     const t = T[i++ % T.length], el = document.createElement('div'); el.className = 'toast';
     el.innerHTML = `${icon(t[0])}<div><b>${both(t[2], t[3])}</b><small>${both(t[4], t[5])}</small></div><span class="amt3">$${t[1]}</span><span class="sp">${both('WHAT $' + t[1] + ' BECOMES', 'ما تصيره ' + arN(t[1]) + '$')}</span>`;
     el.style.transform = 'translateY(60px)'; el.style.opacity = 0; st.appendChild(el); live.push(el);
-    if (live.length > 4) live.shift().remove();
+    if (live.length > 6) live.shift().remove();
     requestAnimationFrame(() => requestAnimationFrame(layout));
   }
   st.addEventListener('mouseenter', () => { hover = true; layout(); }); st.addEventListener('mouseleave', () => { hover = false; layout(); });
-  push(); push(); push();
+  push(); push(); push(); push(); push();
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (!hover && !document.hidden) push(); }, 2800);
+}
+
+/* thank-you */
+{
+  const ty = $('#ty');
+  const sparks = () => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; for (let i = 0; i < 26; i++) { const s = document.createElement('i'); s.className = 'spark'; s.innerHTML = '<svg viewBox="0 0 24 24" width="100%" height="100%"><use href="#star8"/></svg>'; s.style.left = Math.random() * 100 + 'vw'; s.style.animationDuration = 2.6 + Math.random() * 2.6 + 's'; s.style.animationDelay = Math.random() * .8 + 's'; const z = 6 + Math.random() * 10; s.style.width = s.style.height = z + 'px'; ty.appendChild(s); setTimeout(() => s.remove(), 6500); } };
+  let prev = null;
+  window.openThanks = () => {
+    prev = document.activeElement; closeSheet?.();
+    const intent = INTENTS.find((i) => i[0] === state.intent)?.[1] || 'sadaqah';
+    $('#tyWa').href = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(`Assalamu alaykum. I sent ${state.amount ? '$' + state.amount : 'a gift'} as ${intent}.`)}`;
+    ty.classList.add('open'); ty.setAttribute('aria-hidden', 'false'); sparks(); setTimeout(() => $('.x', ty).focus(), 80);
+  };
+  const close = () => { ty.classList.remove('open'); ty.setAttribute('aria-hidden', 'true'); if (location.hash === '#thanks') history.replaceState(null, '', location.pathname + location.search); prev?.focus?.(); };
+  $$('[data-tyclose]', ty).forEach((b) => b.addEventListener('click', close));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && ty.classList.contains('open')) close(); });
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-sent]')) openThanks(); });
+  $('#tyShare').addEventListener('click', async () => { const url = location.origin + location.pathname; try { if (navigator.share) await navigator.share({ title: 'Joud · Gaza', url }); else { await navigator.clipboard.writeText(url); $('#tyShare').innerHTML = both('Link copied', 'نُسخ الرابط'); } } catch (e) {} });
+  if (location.hash === '#thanks') setTimeout(openThanks, 600);
+  addEventListener('hashchange', () => { if (location.hash === '#thanks') openThanks(); });
 }
 
 /* language */
