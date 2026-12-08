@@ -2,17 +2,19 @@
 import csv, json, time, urllib.parse, urllib.request, pathlib
 OUT = pathlib.Path('leads'); OUT.mkdir(exist_ok=True)
 UA = {'User-Agent': 'JoudOutreach/1.0 (github.com/Dushito22/joud)'}
-COUNTRIES = ['GB','IE','DE','FR','BE','NL','LU','SE','NO','DK','AT','CH','IT','ES','AE','QA','BH','KW','OM','SA','MY','SG','ID','BN','US','CA','AU','ZA']
+import os
+COUNTRIES_ALL = ['GB','IE','DE','FR','BE','NL','LU','SE','NO','DK','AT','CH','IT','ES','AE','QA','BH','KW','OM','SA','MY','SG','ID','BN','US','CA','AU','ZA']
+COUNTRIES = os.environ.get('CC','').split(',') if os.environ.get('CC') else COUNTRIES_ALL
 EPS = ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter']
 NAME = 'hajj|umrah|umra|halal|islamic|islam|muslim|masjid|quran|abaya|hijab|modest|attar|madina|medina|makkah|mecca|zamzam|حلال|حج|عمرة|إسلام'
 def overpass(q):
-    for i in range(6):
+    for i in range(4):
         ep = EPS[i % len(EPS)]
         try:
             req = urllib.request.Request(ep, data=urllib.parse.urlencode({'data': q}).encode(), headers=UA)
-            with urllib.request.urlopen(req, timeout=300) as r: return json.loads(r.read())
+            with urllib.request.urlopen(req, timeout=150) as r: return json.loads(r.read())
         except Exception as e:
-            print('retry', ep, e); time.sleep(20 * (i + 1))
+            print('retry', ep, e); time.sleep(10 * (i + 1))
     return {'elements': []}
 def kind(t):
     n = (t.get('name') or '').lower(); s = t.get('shop',''); a = t.get('amenity',''); o = t.get('office','')
@@ -26,7 +28,7 @@ def kind(t):
     return (s or a or o or 'business').replace('_',' ').title(),'share'
 rows = []
 for cc in COUNTRIES:
-    q = f'''[out:json][timeout:280];area["ISO3166-1"="{cc}"][admin_level=2]->.a;
+    q = f'''[out:json][timeout:140];area["ISO3166-1"="{cc}"][admin_level=2]->.a;
     (nwr["diet:halal"~"only|yes"]["name"](area.a);
      nwr["shop"="butcher"]["name"~"{NAME}",i](area.a);
      nwr["shop"]["name"~"{NAME}",i](area.a);
@@ -52,6 +54,6 @@ for r in rows:
     key = r['email'].lower() or r['phone'] or (r['name'].lower() + r['city'])
     if key in seen: continue
     seen.add(key); out.append(r)
-with open(OUT / 'joud_business_leads.csv', 'w', newline='', encoding='utf-8') as f:
-    w = csv.DictWriter(f, fieldnames=list(out[0].keys())); w.writeheader(); w.writerows(out)
+with open(OUT / f"biz_{os.environ.get('CC','all').replace(',','-')}.csv", 'w', newline='', encoding='utf-8') as f:
+    w = csv.DictWriter(f, fieldnames=list(out[0].keys()) if out else ['empty']); w.writeheader(); w.writerows(out)
 print('TOTAL', len(out))

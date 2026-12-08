@@ -1,0 +1,33 @@
+name: Build all leads
+on: workflow_dispatch
+jobs:
+  orgs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        cc: ["GB","IE,LU,BE,NL","DE,AT,CH","FR,IT,ES,PT","SE,NO,DK,FI,BA","AE,QA,BH,KW,OM","SA,JO","MY,SG,ID,BN","US","CA,AU,NZ,ZA"]
+        kind: [orgs, biz]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: CC="${{ matrix.cc }}" python scripts/${{ matrix.kind == 'orgs' && 'leads.py' || 'leads_biz.py' }}
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "${{ matrix.kind }}-${{ strategy.job-index }}", path: leads/, if-no-files-found: ignore }
+  charity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: CC=NONE CHARITY=1 python scripts/leads.py
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: charity, path: leads/, if-no-files-found: ignore }
