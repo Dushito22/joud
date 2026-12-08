@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#06251C">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A3326'/%3E%3Cg fill='none' stroke='%23C8A456' stroke-width='3'%3E%3Crect x='17' y='17' width='30' height='30'/%3E%3Crect x='17' y='17' width='30' height='30' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Caveat:wght@500;600&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
 <link rel="preload" href="fonts/nma-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"NMA";src:url(fonts/nma-100.woff2) format("woff2");font-weight:100 300;font-display:swap}
@@ -44,7 +44,7 @@ h2.t b{font-weight:700}
 html[lang=ar] h2.t{font-weight:700;letter-spacing:0;line-height:1.35}
 .lead{font-size:var(--s4);line-height:1.55;color:var(--ivory2);max-width:34em;margin:18px 0 0}
 html[lang=ar] .lead{font-size:20px;line-height:1.9}
-.sec{position:relative;padding:clamp(80px,11vw,140px) 0}
+.sec{position:relative;padding:clamp(60px,7.5vw,100px) 0}
 /* buttons: one system */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:var(--hb);padding:0 24px;border-radius:999px;border:1px solid transparent;font-size:var(--s2);font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .15s,background .15s,border-color .15s}
 .btn:active{transform:scale(.98)}
@@ -104,6 +104,7 @@ html[lang=ar] .lead{font-size:20px;line-height:1.9}
       <a href="#see"><span class="en">What we see</span><span class="ar">ما نراه</span></a>
       <a href="#then"><span class="en">Then and now</span><span class="ar">قبل وبعد</span></a>
       <a href="#zakat"><span class="en">Zakat</span><span class="ar">الزكاة</span></a>
+      <a href="#now"><span class="en">Prayer times</span><span class="ar">مواقيت الصلاة</span></a>
       <a href="#days"><span class="en">Ramadan</span><span class="ar">رمضان</span></a>
     </nav>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ar" aria-pressed="false">ع</button></div>
@@ -114,7 +115,7 @@ html[lang=ar] .lead{font-size:20px;line-height:1.9}
 <!-- ═════════ Hero ═════════ -->
 <style>
 .hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 80% 10%,var(--g700),var(--g900) 60%)}
-.hero .w{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center;min-height:92svh;padding-top:110px;padding-bottom:56px}
+.hero .w{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center;min-height:88svh;padding-top:104px;padding-bottom:48px}
 .hero h1{font-weight:100;font-size:var(--s7);line-height:1.02;letter-spacing:-.03em;margin:18px 0 0;text-wrap:balance}
 .hero h1 b{font-weight:700;color:var(--gold2)}
 html[lang=ar] .hero h1{font-weight:700;letter-spacing:0;line-height:1.3;font-size:clamp(36px,5.2vw,68px)}
@@ -127,7 +128,8 @@ html[lang=ar] .hero h1 b{color:var(--gold2)}
 .arch .frame2{position:absolute;inset:-14px;clip-path:url(#arch);background:linear-gradient(transparent 0 0)}
 .arch svg.outline{position:absolute;inset:-16px;width:calc(100% + 32px);height:calc(100% + 32px);overflow:visible}
 .arch .ph{position:absolute;inset:0;clip-path:url(#arch);overflow:hidden}
-.arch .ph img{width:100%;height:100%;object-fit:cover;object-position:28% 40%;transform:scale(1.25);transform-origin:28% 45%}
+.arch .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease,transform 7s ease;transform:scale(1.04)}.arch .ph img.on{opacity:1;transform:scale(1)}.arch .ph img.girl{transform:scale(1.3);transform-origin:28% 45%}.arch .ph img.girl.on{transform:scale(1.25)}
+.dots{position:absolute;z-index:3;bottom:-28px;left:50%;transform:translateX(-50%);display:flex;gap:6px}.dots button{width:7px;height:7px;padding:0;border-radius:50%;border:0;background:rgba(242,237,225,.3)}.dots button[aria-current=true]{background:var(--gold2);width:20px;border-radius:999px}
 .arch .ph::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 55%,rgba(4,26,19,.75))}
 .arch figcaption{position:absolute;z-index:2;inset-inline:28px;bottom:22px;font-size:var(--s1);color:var(--ivory2);line-height:1.5}
 .lamp{position:absolute;top:-8px;left:50%;width:34px;transform:translateX(-50%);color:var(--gold)}
@@ -141,7 +143,7 @@ html[lang=ar] .hero h1 b{color:var(--gold2)}
       <h1 id="h1"><span class="en">Tonight, children in Gaza will sleep on <b>wet sand.</b></span><span class="ar">الليلة، سينام أطفالٌ في غزة على <b>رملٍ مبلول.</b></span></h1>
       <p class="lead"><span class="en">We are not a charity with an office. We are Gazans who stayed, helping our neighbours with our own hands. We know which tent has a newborn, which mother ran out of flour, which grandfather gave his blanket to the children. Whatever you send becomes food and warmth, carried by us, to them.</span><span class="ar">لسنا جمعيةً لها مكتب. نحن من أهل غزة الذين بقوا، نُعين جيراننا بأيدينا. نعرف أيّ خيمةٍ فيها رضيع، وأيّ أمٍّ نفد طحينها، وأيّ جدٍّ أعطى بطانيته للأطفال. كل ما ترسله يصير طعامًا ودفئًا، نحمله نحن، إليهم.</span></p>
       <div class="amt" role="group" aria-label="Quick amount">
-        <a class="chip" href="#give" data-pick="10">$10</a><a class="chip" href="#give" data-pick="25">$25</a><a class="chip" href="#give" data-pick="50">$50</a><a class="chip" href="#give" data-pick="100">$100</a><a class="chip" href="#give" data-pick="250">$250</a>
+        <a class="chip" href="#give" data-pick="5">$5</a><a class="chip" href="#give" data-pick="10">$10</a><a class="chip" href="#give" data-pick="25">$25</a><a class="chip" href="#give" data-pick="50">$50</a><a class="chip" href="#give" data-pick="100">$100</a><a class="chip" href="#give" data-pick="250">$250</a>
       </div>
       <div class="cta">
         <a class="btn give" href="#give"><svg><use href="#heart"/></svg><span class="en">Donate now</span><span class="ar">تبرّع الآن</span></a>
@@ -151,20 +153,21 @@ html[lang=ar] .hero h1 b{color:var(--gold2)}
     <figure class="arch" style="margin:0">
       <svg class="outline" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true"><path d="M1,124 L1,45 C1,21 25,8 50,1 C75,8 99,21 99,45 L99,124" fill="none" stroke="#C8A456" stroke-width=".35" vector-effect="non-scaling-stroke"/></svg>
       <svg class="lamp" viewBox="0 0 40 60" aria-hidden="true"><path d="M20 0v8M14 8h12l3 6H11zM10 14h20l-3 26H13zM13 40h14l-2 8H15zM20 48v6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15 20h10M14 27h12M15 34h10" stroke="currentColor" stroke-width="1"/><circle cx="20" cy="56" r="2" fill="currentColor"/></svg>
-      <div class="ph grain"><img src="img/girl-tent.webp" alt="A displaced girl stands at the entrance of her family's tent in Deir el-Balah" fetchpriority="high"></div>
-      <figcaption><span class="en">Deir el-Balah. A girl at her family's tent.</span><span class="ar">دير البلح. طفلةٌ أمام خيمة عائلتها.</span></figcaption>
+      <div class="ph grain" id="slides"><img class="girl on" src="img/girl-tent.webp" alt="A displaced girl stands at the entrance of her family's tent in Deir el-Balah" fetchpriority="high" style="object-position:28% 40%"></div>
+      <figcaption id="slideCap"><span class="en">Deir el-Balah. A girl at her family's tent.</span><span class="ar">دير البلح. طفلةٌ أمام خيمة عائلتها.</span></figcaption>
+      <div class="dots" id="dots" role="group" aria-label="Photos"></div>
     </figure>
   </div>
 </section>
 
 <!-- ═════════ Engraved marquee ═════════ -->
 <style>
-.wall{position:relative;overflow:hidden;background:#0B3829;border-block:1px solid var(--line);padding:26px 0}
+.wall{position:relative;overflow:hidden;background:#072A1F;border-block:1px solid rgba(200,164,86,.35);padding:9px 0}
 .wall::before{content:"";position:absolute;inset:0;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E")}
-.track{display:flex;gap:56px;width:max-content;animation:mq 70s linear infinite;direction:rtl}
+.track{display:flex;gap:34px;width:max-content;animation:mq 70s linear infinite;direction:rtl}
 .wall:hover .track{animation-play-state:paused}
-.track span{font-family:var(--q);font-weight:700;font-size:clamp(26px,3vw,38px);white-space:nowrap;color:#062A1E;text-shadow:0 1px 0 rgba(230,205,143,.38),0 2px 3px rgba(230,205,143,.08),0 -1px 1px rgba(0,0,0,.7)}
-.track i{align-self:center;width:16px;height:16px;color:var(--gold);opacity:.6;flex:none}
+.track span{font-family:var(--q);font-weight:700;font-size:clamp(17px,1.6vw,22px);line-height:1.7;white-space:nowrap;background:linear-gradient(180deg,#F6E3A8 0%,#DDB866 42%,#B08A3A 70%,#E6C982 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.6))}
+.track i{align-self:center;width:9px;height:9px;color:var(--gold);opacity:.8;flex:none}.track i svg{width:9px;height:9px}
 @keyframes mq{to{transform:translateX(50%)}}
 </style>
 <div class="wall" aria-label="Sayings of the Prophet and verses on charity">
@@ -234,6 +237,7 @@ html[lang=ar] .stat b{font-weight:700;font-size:46px}
 .ba .tag{position:absolute;z-index:4;top:16px;padding:6px 12px;border-radius:999px;font-size:var(--s1);font-weight:700;background:rgba(4,26,19,.75);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .ba .tag.l{left:16px}.ba .tag.r{right:16px}
 .ba .tag small{font-weight:400;color:var(--ivory2);margin-left:6px}
+.rebuild{display:grid;grid-template-columns:64px 1fr auto;gap:22px;align-items:center;margin-top:28px;padding:22px 26px;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(90deg,rgba(200,164,86,.08),transparent)}.rebuild svg{width:64px;color:var(--gold)}.rebuild p{margin:0;font-size:var(--s3);color:var(--ivory2);line-height:1.6}.rebuild b{color:var(--gold2)}@media (max-width:760px){.rebuild{grid-template-columns:1fr}}
 .bacap{display:flex;justify-content:space-between;gap:16px;margin-top:14px;font-size:var(--s2);color:var(--ivory2)}
 @media (max-width:640px){.ba{aspect-ratio:4/5}}
 </style>
@@ -242,7 +246,8 @@ html[lang=ar] .stat b{font-weight:700;font-size:46px}
     <div class="head">
       <div data-r>
         <span class="lbl"><svg><use href="#star8"/></svg><span class="en">Then and now</span><span class="ar">قبل وبعد</span></span>
-        <h2 class="t" id="then-h"><span class="en">Drag the line. <b>See what was taken.</b></span><span class="ar">اسحب الخط. <b>وانظر ما الذي أُخذ.</b></span></h2>
+        <h2 class="t" id="then-h"><span class="en">How it was. How it is. <b>How it will be again.</b></span><span class="ar">كيف كانت. كيف هي. <b>وكيف ستعود.</b></span></h2>
+        <p class="lead"><span class="en">Drag the line. On one side, the Gaza we grew up in: Friday prayers in the old mosque, summer evenings by the sea, the noise of the market. On the other, what is left of it this winter.</span><span class="ar">اسحب الخط. على جانبٍ غزة التي كبرنا فيها: صلاة الجمعة في المسجد القديم، وأمسيات الصيف على البحر، وضجيج السوق. وعلى الجانب الآخر ما تبقّى منها هذا الشتاء.</span></p>
       </div>
       <div class="tabs" role="tablist" aria-label="Place" id="baTabs"></div>
     </div>
@@ -253,13 +258,18 @@ html[lang=ar] .stat b{font-weight:700;font-size:46px}
       <input type="range" min="0" max="100" value="50" aria-label="Compare before and after" id="baR">
     </div>
     <div class="bacap"><p id="baCap" style="margin:0"></p></div>
+    <div class="rebuild" data-r>
+      <svg viewBox="0 0 64 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 38h60M6 38V28h16v10M22 38V28h16v10M38 38V28h16v10M14 28V18h16v10M30 28V18h16v10M22 18V8h16v10"/></g></svg>
+      <p><span class="en">The Omari Mosque has been destroyed and rebuilt before. So has this city. It will rise again, <b>brick by brick, insha'Allah.</b> But first, its people have to survive this winter.</span><span class="ar">هُدم المسجد العمري وأُعيد بناؤه من قبل، وكذلك هذه المدينة. وستقوم من جديد، <b>حجرًا فوق حجر، إن شاء الله.</b> لكن قبل ذلك، على أهلها أن ينجوا من هذا الشتاء.</span></p>
+      <a class="btn give" href="#give"><svg><use href="#heart"/></svg><span class="en">Help them through winter</span><span class="ar">أعِنهم على الشتاء</span></a>
+    </div>
   </div>
 </section>
 
 <!-- ═════════ Guilt: Al-Ma'un in a mihrab ═════════ -->
 <style>
 .mihrab{position:relative;overflow:hidden;text-align:center}
-.mihrab .arc{position:relative;max-width:820px;margin:0 auto;padding:clamp(90px,12vw,150px) clamp(24px,6vw,80px) clamp(56px,7vw,80px);}
+.mihrab .arc{position:relative;max-width:820px;margin:0 auto;padding:clamp(80px,10vw,120px) clamp(24px,6vw,80px) clamp(44px,6vw,64px);}
 .mihrab .arc svg.o{position:absolute;inset:0;width:100%;height:100%}
 .mihrab .q.big{font-size:clamp(30px,4.2vw,54px);line-height:1.9;margin:0;background:linear-gradient(180deg,var(--gold2),var(--gold) 70%,#9C7C36);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.45))}
 .mihrab .tr{font-size:var(--s4);color:var(--ivory2);max-width:30em;margin:22px auto 0;line-height:1.55}
@@ -372,6 +382,42 @@ html[lang=ar] .card p{font-size:16px;line-height:1.9}
 
 <!-- ═════════ What it becomes ═════════ -->
 <style>
+.gx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:36px}
+.swap{position:relative;border-radius:24px;border:1px solid var(--line);background:var(--g950);padding:16px}
+.sw-row{border-radius:18px;background:var(--g800);border:1px solid var(--line2);padding:18px 18px 16px;min-height:132px}
+.sw-row .k{display:flex;justify-content:space-between;align-items:center;font-size:var(--s1);color:var(--ivory2);font-weight:500}
+.sw-amt{display:flex;align-items:center;gap:10px;margin-top:10px}
+.sw-amt input{flex:1;width:100%;border:0;background:none;color:var(--ivory);font:100 46px/1 var(--f);letter-spacing:-.02em;outline:none;direction:ltr;text-align:start}
+html[lang=ar] .sw-amt input{font-weight:700;font-size:40px}
+.coin{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 6px;border-radius:999px;border:1px solid var(--line2);background:rgba(242,237,225,.06);font-weight:700;font-size:14px}
+.coin i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;color:#fff}
+.sw-sub{font-size:var(--s1);color:var(--mute);margin-top:6px;direction:ltr;text-align:start}
+.sw-flip{position:absolute;left:50%;top:var(--fy,164px);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:14px;border:4px solid var(--g950);background:var(--gold);color:var(--emInk);display:grid;place-items:center;z-index:2;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.sw-flip svg{width:20px;height:20px}
+.sw-flip.r{transform:rotate(180deg)}
+.sw-row + .sw-flip + .sw-row{margin-top:8px}
+.basket{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bk{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 8px;border-radius:12px;background:rgba(242,237,225,.05);border:1px solid var(--line2);font-size:13.5px}
+.bk svg{width:24px;height:24px;color:var(--gold2)}
+.bk b{color:var(--em2)}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.pk{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:8px;height:46px;padding:0 6px 0 10px;border-radius:12px;background:rgba(242,237,225,.04);border:1px solid var(--line2);font-size:13px}
+.pk svg{width:22px;height:22px;color:var(--gold2)}
+.pk .st{display:flex;align-items:center;gap:4px}
+.pk .st button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line2);background:none;font-size:15px;line-height:1}
+.pk .st b{min-width:18px;text-align:center}
+.toasts{border-radius:24px;border:1px solid var(--line);background:radial-gradient(120% 80% at 50% 0%,var(--g700),var(--g950));padding:26px;display:flex;flex-direction:column;overflow:hidden}
+.tcap{margin:0;font-size:var(--s2);font-weight:700}
+.tnote{margin:auto 0 0;font-size:12px;color:var(--mute)}
+.stack{position:relative;flex:1;min-height:220px;margin:14px 0 10px}
+.toast{position:absolute;inset-inline:0;bottom:22px;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:14px 16px;border-radius:20px;background:var(--paper);color:var(--ink);box-shadow:0 12px 30px -10px rgba(0,0,0,.6);transition:transform .55s cubic-bezier(.34,1.3,.64,1),opacity .4s;transform-origin:50% 100%}
+.toast svg{width:40px;height:40px;color:#7A5C1E}
+.toast b{display:block;font-size:15px;line-height:1.25}
+.toast small{display:block;font-size:12px;color:#5C6A60;margin-top:2px}
+.toast .amt3{font-weight:700;font-size:18px;direction:ltr}
+.toast .sp{transition:opacity .3s;position:absolute;top:-9px;inset-inline-end:16px;font-size:10px;font-weight:700;letter-spacing:.06em;color:#fff;background:var(--g600);padding:3px 8px;border-radius:6px;transform:rotate(3deg)}
+@media (max-width:980px){.gx{grid-template-columns:1fr}}
+@media (max-width:460px){.pick{grid-template-columns:1fr}}
 .items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
 .it{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:14px;padding:18px;border-radius:var(--rs);background:var(--g800);border:1px solid var(--line2);min-height:88px}
 .it svg{width:44px;height:44px;color:var(--gold2)}
@@ -388,6 +434,19 @@ html[lang=ar] .card p{font-size:16px;line-height:1.9}
       <span class="lbl"><svg><use href="#star8"/></svg><span class="en">What your gift becomes</span><span class="ar">ماذا يصير عطاؤك</span></span>
       <h2 class="t" id="buy-h"><span class="en">Small amounts. <b>Whole nights of warmth.</b></span><span class="ar">مبالغ صغيرة. <b>وليالٍ كاملة من الدفء.</b></span></h2>
       <p class="lead"><span class="en">We buy in the local markets and carry it ourselves. Prices change every week, so these are close, not exact.</span><span class="ar">نشتري من الأسواق المحلية ونحمله بأنفسنا. الأسعار تتغير كل أسبوع، فهذه تقريبية لا دقيقة.</span></p>
+    </div>
+    <div class="gx">
+      <div class="swap" data-r>
+        <div class="sw-row" id="swTop"></div>
+        <button type="button" class="sw-flip" id="swFlip" aria-label="Flip direction"><svg viewBox="0 0 24 24"><path d="M7 4v16M7 20l-4-4M7 20l4-4M17 20V4M17 4l-4 4M17 4l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <div class="sw-row" id="swBot"></div>
+        <a class="btn give" href="#give" id="swGo" style="width:100%;margin-top:14px"><svg><use href="#heart"/></svg><span class="en">Send this</span><span class="ar">أرسل هذا</span></a>
+      </div>
+      <div class="toasts" data-r>
+        <p class="tcap"><span class="en">What gifts like yours become</span><span class="ar">ماذا يصير عطاءٌ مثل عطائك</span></p>
+        <div class="stack" id="stack" aria-live="off"></div>
+        <p class="tnote"><span class="en">Illustrations at this week's prices, not live donations.</span><span class="ar">أمثلة بأسعار هذا الأسبوع، وليست تبرعات حيّة.</span></p>
+      </div>
     </div>
     <div class="items" id="items"></div>
   </div>
@@ -423,6 +482,7 @@ html[lang=ar] .card p{font-size:16px;line-height:1.9}
 .addr .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .addr .acts .btn{height:40px;padding:0 16px;font-size:13.5px}
 .addr .warn{font-size:12px;color:var(--gold2);margin-top:8px}
+.helpers{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1px dashed rgba(229,140,119,.35);background:rgba(164,67,47,.07)}.helpers span{font-size:12px;color:var(--ivory2);line-height:1.5}.hbtn{flex:none;height:32px;padding:0 12px;border-radius:999px;border:1px solid #C96A55;background:none;color:#F0A08C;font-size:12.5px;font-weight:700}.hbtn[aria-pressed=true]{background:#C96A55;color:#1A0A06}
 .after{font-size:13.5px;color:var(--ivory2);line-height:1.6}
 .after b{color:var(--ivory)}
 .pledge{display:grid;gap:14px;margin-top:30px}
@@ -463,6 +523,14 @@ html[lang=ar] .card p{font-size:16px;line-height:1.9}
 .tk .amt2{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:12px;border-top:1px solid rgba(20,35,28,.15);font-size:13px;color:#6B5E44}
 .tk .amt2 b{font-size:20px;color:var(--ink)}
 .tk .stamp{position:absolute;top:14px;inset-inline-end:14px;font-size:11px;font-weight:700;color:var(--clay);border:1.5px solid var(--clay);padding:3px 8px;border-radius:6px;transform:rotate(-6deg);background:rgba(239,231,214,.85)}
+.letter{position:relative;background:#F4EBD3;color:#1F2B4A;border-radius:6px;padding:34px 30px 26px;transform:rotate(1.4deg);box-shadow:0 30px 50px -20px rgba(0,0,0,.55);background-image:repeating-linear-gradient(transparent 0 33px,rgba(31,43,74,.14) 33px 34px),radial-gradient(circle at 20% 10%,rgba(255,255,255,.5),transparent 60%);background-position:0 12px,0 0}
+.letter .hand{font-family:"Caveat",cursive;font-size:25px;line-height:34px;font-weight:500}
+.letter .hand.ar{font-family:"Aref Ruqaa",serif;font-size:22px;direction:rtl}
+.letter .hand p{margin:0 0 0}
+.letter .hand u{text-decoration-color:rgba(31,43,74,.5);text-underline-offset:6px}
+.letter .sig{margin-top:10px!important;color:#2C4A2E}
+.letter .sprig{position:absolute;width:72px;top:8px;inset-inline-end:10px;opacity:.85}
+.letter .lstamp{position:absolute;top:-12px;inset-inline-start:22px;font:700 11px var(--f);letter-spacing:.06em;color:#F4EBD3;background:var(--clay);padding:5px 10px;border-radius:6px;transform:rotate(-3deg)}
 .tk.ghost{background:rgba(239,231,214,.06);color:var(--ivory);border:1px dashed rgba(242,237,225,.25);-webkit-mask:none;mask:none;display:grid;place-items:center;text-align:center;min-height:360px;padding:28px}
 .tk.ghost p{color:var(--ivory2)}
 @media (max-width:980px){.tix{grid-template-columns:1fr 1fr}}
@@ -479,19 +547,70 @@ html[lang=ar] .card p{font-size:16px;line-height:1.9}
   </div>
 </section>
 
+<!-- ═════════ Gaza right now ═════════ -->
+<style>
+.now{background:var(--g950)}
+.nowg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px;margin-top:36px}
+.pn2{border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(180deg,var(--g800),var(--g900));padding:28px;position:relative;overflow:hidden}
+.moonw{display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:center}
+.moonw svg{width:150px;height:150px;filter:drop-shadow(0 0 30px rgba(230,205,143,.25))}
+.hij b{display:block;font-family:var(--q);font-size:clamp(22px,2.6vw,34px);line-height:1.3;color:var(--gold2);font-weight:700}
+.hij span.h2{display:block;font-size:var(--s3);margin-top:2px}
+.hij small{display:block;font-size:var(--s1);color:var(--ivory2);margin-top:8px}
+.clock{margin-top:22px;padding-top:18px;border-top:1px solid var(--line2);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.clock b{font-size:34px;font-weight:100;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+html[lang=ar] .clock b{font-weight:700}
+.clock span{font-size:var(--s1);color:var(--ivory2)}
+.pt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.pt div{border-radius:14px;border:1px solid var(--line2);padding:14px 10px;text-align:center;background:rgba(242,237,225,.02)}
+.pt small{display:block;font-size:12px;color:var(--ivory2)}
+.pt small i{display:block;font-family:var(--q);font-style:normal;font-size:17px;color:var(--gold2);line-height:1.4}
+.pt b{display:block;font-size:var(--s4);font-weight:500;margin-top:6px;font-variant-numeric:tabular-nums;direction:ltr}
+.pt .nx{border-color:var(--em);background:rgba(45,180,106,.1)}
+.pt .nx small{color:var(--ivory)}
+.nxt{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 0;font-size:var(--s2);color:var(--ivory2)}
+.nxt b{color:var(--em2)}
+.dua{margin-top:18px;padding-top:18px;border-top:1px solid var(--line2)}
+.dua .q{font-size:24px;color:var(--ivory);margin:0;text-align:center}
+.dua p.t2{font-size:var(--s2);color:var(--ivory2);text-align:center;margin:6px 0 0}
+@media (max-width:980px){.nowg{grid-template-columns:1fr}.pt{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:420px){.moonw{grid-template-columns:110px 1fr}.moonw svg{width:110px;height:110px}}
+</style>
+<section class="sec now" id="now" aria-labelledby="now-h">
+  <div class="w">
+    <div data-r>
+      <span class="lbl"><svg><use href="#star8"/></svg><span class="en">Gaza, right now</span><span class="ar">غزة، الآن</span></span>
+      <h2 class="t" id="now-h"><span class="en">When you pray, <b>they are praying too.</b></span><span class="ar">حين تصلّي، <b>هم يصلّون أيضًا.</b></span></h2>
+      <p class="lead"><span class="en">The same moon over Gaza and over you. The same adhan, five times a day. Remember them when you hear it.</span><span class="ar">القمر نفسه فوق غزة وفوقك. والأذان نفسه، خمس مرات في اليوم. اذكرهم حين تسمعه.</span></p>
+    </div>
+    <div class="nowg">
+      <div class="pn2" data-r>
+        <div class="girih" style="opacity:.25"></div>
+        <div class="moonw" style="position:relative"><svg viewBox="0 0 100 100" id="moon" aria-hidden="true"></svg><div class="hij"><b id="hijAr" lang="ar"></b><span class="h2" id="hijEn"></span><small id="moonTxt"></small></div></div>
+        <div class="clock" style="position:relative"><span><span class="en">Time in Gaza</span><span class="ar">الوقت في غزة</span></span><b id="gClock">--:--</b></div>
+      </div>
+      <div class="pn2" data-r>
+        <div class="pt" id="ptimes"></div>
+        <p class="nxt"><span id="nxtTxt"></span><span style="font-size:12px;color:var(--mute)"><span class="en">Gaza · Egyptian method</span><span class="ar">غزة · الهيئة المصرية</span></span></p>
+        <div class="dua"><p class="q" lang="ar">اللَّهُمَّ أَطْعِمْ جَائِعَهُمْ، وَاكْسُ عَارِيَهُمْ، وَآمِنْ رَوْعَتَهُمْ</p><p class="t2 en">“O Allah, feed their hungry, clothe their bare, and calm their fear.” A du'a for Gaza.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ═════════ Days ahead ═════════ -->
 <style>
-.days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:40px}
-.day{position:relative;border-radius:var(--rs);border:1px solid var(--line2);padding:18px 16px;background:var(--g800);display:flex;flex-direction:column;gap:6px;min-height:200px}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px}
+.day{position:relative;border-radius:var(--rs);border:1px solid var(--line2);padding:20px 22px;background:var(--g800);display:flex;flex-direction:column;gap:6px}
 .day svg{width:26px;height:36px;color:var(--gold)}
 .day .d{font-size:var(--s1);color:var(--ivory2);font-weight:500}
 .day b{font-size:var(--s3);line-height:1.25}
-.day p{font-size:13px;color:var(--ivory2);margin:auto 0 0;line-height:1.5}
+.day p{font-size:14px;color:var(--ivory2);margin:4px 0 0;line-height:1.6}html[lang=ar] .day p{font-size:15px;line-height:1.85}.day .we{margin-top:auto;padding-top:12px;border-top:1px solid var(--line2);font-size:13px;font-weight:700;color:var(--em2)}.day b{font-size:var(--s4)}
 .day.next{background:linear-gradient(180deg,var(--g600),var(--g800));border-color:var(--gold)}
 .day .soon{position:absolute;top:12px;inset-inline-end:12px;font-size:11px;font-weight:700;color:var(--emInk);background:var(--em);padding:3px 8px;border-radius:999px}
 .day.past{opacity:.4}
-@media (max-width:1100px){.days{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:560px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:980px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.days{grid-template-columns:1fr}}
 </style>
 <section class="sec" id="days" aria-labelledby="dy-h" style="padding-bottom:clamp(60px,8vw,100px)">
   <div class="w">
@@ -507,7 +626,7 @@ html[lang=ar] .card p{font-size:16px;line-height:1.9}
 <!-- ═════════ Final CTA: palms and dates ═════════ -->
 <style>
 .fin{position:relative;overflow:hidden;text-align:center;background:linear-gradient(180deg,var(--g900),#08301F)}
-.fin .w{position:relative;z-index:2;padding-top:clamp(80px,10vw,120px);padding-bottom:clamp(180px,20vw,260px)}
+.fin .w{position:relative;z-index:2;padding-top:clamp(64px,8vw,96px);padding-bottom:clamp(170px,19vw,240px)}
 .fin .q{font-size:clamp(26px,3.4vw,44px);color:var(--gold2);max-width:20em;margin:0 auto}
 .fin .tr{font-size:var(--s3);color:var(--ivory2);max-width:32em;margin:18px auto 0}
 .fin h2{font-weight:700;font-size:var(--s6);margin:34px 0 0;line-height:1.15}
@@ -599,17 +718,18 @@ const TICKETS = [ // Example notes. Replace with real ones: { date, place:{en,ar
   { example: true, date: '2026-12-04', place: { en: 'Khan Younis', ar: 'خان يونس' }, what: { en: '3 sacks of flour, 2 food parcels', ar: '٣ أكياس طحين وسلتان غذائيتان' }, forWhom: { en: 'A widow and her five children', ar: 'أرملة وأطفالها الخمسة' }, amount: '₪ 540', photo: 'img/mawasi.webp' },
 ];
 const DAYS = [
-  { d: '2026-12-10', icon: 'moon', en: 'Rajab begins', ar: 'دخول رجب', den: 'A sacred month. Good deeds weigh more.', dar: 'شهرٌ حرام. تُعظَّم فيه الحسنات.' },
-  { d: '2027-01-05', icon: 'dome', en: 'Isra and Mi\'raj', ar: 'الإسراء والمعراج', den: 'The night journey to al-Aqsa.', dar: 'ليلة الإسراء إلى الأقصى.' },
-  { d: '2027-01-23', icon: 'moon', en: 'Mid-Sha\'ban', ar: 'النصف من شعبان', den: 'Many give early, before Ramadan.', dar: 'كثيرون يقدّمون صدقاتهم قبل رمضان.' },
-  { d: '2027-02-08', icon: 'lamp', en: 'Ramadan', ar: 'رمضان', den: 'Feed a fasting family, share their reward.', dar: 'من فطّر صائمًا فله مثل أجره.' },
-  { d: '2027-02-28', icon: 'star', en: 'Last ten nights', ar: 'العشر الأواخر', den: 'Laylat al-Qadr: better than 1,000 months.', dar: 'ليلة القدر خيرٌ من ألف شهر.' },
-  { d: '2027-03-09', icon: 'dates', en: 'Eid al-Fitr', ar: 'عيد الفطر', den: 'Zakat al-fitr before the prayer.', dar: 'زكاة الفطر قبل الصلاة.' },
+  { d: '2026-12-10', icon: 'moon', en: 'Rajab begins', ar: 'دخول رجب', den: 'The first sacred month before Ramadan. The early scholars said: Rajab is the month to plant, Sha\'ban to water, and Ramadan to harvest.', dar: 'أول الأشهر الحُرُم قبل رمضان. قال السلف: رجبٌ شهر الزرع، وشعبان شهر السقي، ورمضان شهر الحصاد.', wen: 'We buy: blankets, mattresses, tarps', war: 'نشتري: بطانيات وفرشًا وشوادر' },
+  { d: '2027-01-05', icon: 'dome', en: 'Isra and Mi\'raj', ar: 'الإسراء والمعراج', den: 'The night the Prophet ﷺ was carried from Makkah to al-Aqsa and raised through the heavens, where the five daily prayers were given. Al-Aqsa is the land Allah blessed, and Gaza is its neighbour.', dar: 'ليلة أُسري بالنبي ﷺ من مكة إلى الأقصى وعُرج به إلى السماوات، وفيها فُرضت الصلوات الخمس. الأقصى أرضٌ باركها الله، وغزة جارتها.', wen: 'We buy: food parcels, baby formula', war: 'نشتري: سلالًا غذائية وحليب أطفال' },
+  { d: '2027-01-23', icon: 'moon', en: 'Mid-Sha\'ban', ar: 'النصف من شعبان', den: 'The Prophet ﷺ fasted more in Sha\'ban than in any month but Ramadan, and called it the month when deeds are raised to the Lord of the worlds.', dar: 'كان النبي ﷺ يصوم في شعبان أكثر من غيره، وقال: «شهرٌ تُرفع فيه الأعمال إلى ربّ العالمين».', wen: 'We stock: flour, rice and oil before prices rise', war: 'نخزّن: الطحين والأرز والزيت قبل الغلاء' },
+  { d: '2027-02-08', icon: 'lamp', en: 'Ramadan', ar: 'رمضان', den: 'The month the Quran came down. Whoever gives a fasting person their iftar has the same reward (Tirmidhi). In the camps, iftar is often bread and tea.', dar: 'شهرٌ أُنزل فيه القرآن. «من فطّر صائمًا كان له مثل أجره» (الترمذي). وفي المخيمات، الإفطار غالبًا خبزٌ وشاي.', wen: 'We buy: iftar baskets and hot meals', war: 'نشتري: سلال إفطار ووجبات ساخنة' },
+  { d: '2027-02-28', icon: 'star', en: 'The last ten nights', ar: 'العشر الأواخر', den: 'The Prophet ﷺ strove hardest in these nights. Laylat al-Qadr is among them, better than a thousand months: a gift on that night is like giving for 83 years.', dar: 'كان النبي ﷺ يجتهد فيها ما لا يجتهد في غيرها. وفيها ليلة القدر، خيرٌ من ألف شهر: عطاءٌ فيها كعطاء ثلاثةٍ وثمانين عامًا.', wen: 'We give out every night, and write to you', war: 'نوزّع كل ليلة، ونكتب لك' },
+  { d: '2027-03-09', icon: 'dates', en: 'Eid al-Fitr', ar: 'عيد الفطر', den: 'Zakat al-fitr is due before the Eid prayer, so no one is hungry on the day of joy. And every child should have something new to wear, even in a tent.', dar: 'زكاة الفطر قبل صلاة العيد، حتى لا يجوع أحدٌ في يوم الفرح. ولكل طفلٍ أن يلبس جديدًا، ولو في خيمة.', wen: 'We buy: Eid food and children\'s clothes', war: 'نشتري: طعام العيد وثياب الأطفال' },
 ];
 const WALL = ['مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ', 'أَطْعِمُوا الْجَائِعَ، وَعُودُوا الْمَرِيضَ، وَفُكُّوا الْعَانِيَ', 'وَمَنْ أَحْيَاهَا فَكَأَنَّمَا أَحْيَا النَّاسَ جَمِيعًا', 'مَنْ نَفَّسَ عَنْ مُؤْمِنٍ كُرْبَةً نَفَّسَ اللَّهُ عَنْهُ كُرْبَةً مِنْ كُرَبِ يَوْمِ الْقِيَامَةِ', 'لَن تَنَالُوا الْبِرَّ حَتَّىٰ تُنفِقُوا مِمَّا تُحِبُّونَ', 'الْيَدُ الْعُلْيَا خَيْرٌ مِنَ الْيَدِ السُّفْلَى'];
 const PAIRS = [
   { id: 'omari', en: 'Great Omari Mosque', ar: 'المسجد العمري الكبير', b: 'img/omari-before.webp', a: 'img/omari-after.webp', bd: { en: 'Nov 2022', ar: 'نوفمبر ٢٠٢٢' }, ad: { en: 'after Dec 2023', ar: 'بعد ديسمبر ٢٠٢٣' }, cap: { en: 'Gaza\'s oldest and largest mosque, 1,400 years of prayer. Earthquakes and wars brought it down before, and every time Gaza rebuilt it.', ar: 'أقدم مساجد غزة وأكبرها، ألفٌ وأربعمئة عامٍ من الصلاة. هدمته الزلازل والحروب من قبل، وفي كل مرة أعادت غزة بناءه.' } },
   { id: 'city', en: 'Gaza City', ar: 'مدينة غزة', b: 'img/city-before.webp', a: 'img/beach-camp-w.webp', bd: { en: 'before the war', ar: 'قبل الحرب' }, ad: { en: 'Beach camp, 2024', ar: 'مخيم الشاطئ، ٢٠٢٤' }, cap: { en: 'Homes, schools, bakeries, from above. Then the Beach refugee camp, one of Gaza City\'s oldest neighbourhoods.', ar: 'بيوتٌ ومدارس ومخابز، من الأعلى. ثم مخيم الشاطئ، من أقدم أحياء مدينة غزة.' } },
+  { id: 'shifa', en: 'Al-Shifa', ar: 'الشفاء', b: 'img/shifa-before.webp', a: 'img/shifa-after.webp', bd: { en: 'Gaza City, before', ar: 'مدينة غزة، قبل' }, ad: { en: 'Al-Shifa Hospital, after', ar: 'مستشفى الشفاء، بعد' }, cap: { en: 'A street in Gaza City before the war, flags up for a celebration. Then Al-Shifa, the city\'s largest hospital, where so many of us were born.', ar: 'شارعٌ في مدينة غزة قبل الحرب، والأعلام مرفوعة لمناسبة. ثم الشفاء، أكبر مستشفيات المدينة، حيث وُلد كثيرون منّا.' } },
   { id: 'shore', en: 'The shore', ar: 'الشاطئ', b: 'img/shore-before.webp', a: 'img/mawasi-w.webp', bd: { en: 'summer, before the war', ar: 'صيفٌ قبل الحرب' }, ad: { en: 'al-Mawasi tents', ar: 'خيام المواصي' }, cap: { en: 'Families used to spend summer evenings on this coast. Now the same sand is a city of tents.', ar: 'كانت الأسر تقضي أمسيات الصيف على هذا الساحل. والرمل نفسه اليوم مدينةٌ من الخيام.' } },
 ];
 const CREDITS = [
@@ -625,12 +745,24 @@ const CREDITS = [
   ['Aerial view of destruction in Beach refugee camp', 'Abedallah Alhaj / UNRWA', 'CC BY-SA 3.0 IGO'],
   ['Gaza beach before war 23-25', 'Jaber Jehad Badwan', 'CC BY-SA 4.0'],
   ['Aerial view of al-Mawasi tents', 'Ashraf Amra / UNRWA', 'CC BY-SA 3.0 IGO'],
+  ['Displaced child sits in front of his tent, Deir el-Balah', 'Ashraf Amra / UNRWA', 'CC BY-SA 3.0 IGO'],
+  ['Displaced child stands in front of his tent, Deir el-Balah', 'Ashraf Amra / UNRWA', 'CC BY-SA 3.0 IGO'],
+  ['Shifa Ezz Eldine AlQassam Street in Gaza before war 23-25', 'Jaber Jehad Badwan', 'CC BY-SA 4.0'],
+  ['Al-Shifa Hospital in Gaza after Gaza war 23-25', 'Jaber Jehad Badwan', 'CC BY-SA 4.0'],
+];
+const SLIDES = [
+  { src: 'img/girl-tent.webp', cls: 'girl', pos: '28% 40%', en: 'Deir el-Balah. A girl at her family\'s tent.', ar: 'دير البلح. طفلةٌ أمام خيمة عائلتها.', alt: 'A displaced girl at the entrance of her family\'s tent' },
+  { src: 'img/child-stands.webp', pos: '50% 50%', en: 'Deir el-Balah. Told to leave, again.', ar: 'دير البلح. أُمروا بالرحيل، مرةً أخرى.', alt: 'A small displaced child standing between tents' },
+  { src: 'img/child-sits.webp', pos: '35% 50%', en: 'Everything his family could carry.', ar: 'كل ما استطاعت عائلته أن تحمله.', alt: 'A displaced boy sitting beside his family\'s belongings' },
+  { src: 'img/food-walk.webp', pos: '62% 50%', en: 'Gaza City. Walking alone to find food.', ar: 'مدينة غزة. تمشي وحدها بحثًا عن طعام.', alt: 'A girl walking alone through rubble to find food' },
+  { src: 'img/flood.webp', pos: '40% 50%', en: 'The morning after the rain.', ar: 'صباح ما بعد المطر.', alt: 'Families among flooded tents in the rain' },
 ];
 /* ═══════════════════════════════ */
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const both = (en, ar) => `<span class="en">${esc(en)}</span><span class="ar">${esc(ar)}</span>`;
+const saw = (s) => s.replace(/ﷺ/g, '<span class="saw">ﷺ</span>');
+const both = (en, ar) => `<span class="en">${saw(esc(en))}</span><span class="ar">${saw(esc(ar))}</span>`;
 const arN = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
 let lang = 'en';
 try { lang = localStorage.getItem('joud-lang') || ((navigator.language || '').startsWith('ar') ? 'ar' : 'en'); } catch (e) {}
@@ -667,14 +799,16 @@ const dEn = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', t
 const D = (iso) => new Date(iso + 'T00:00:00Z');
 const rots = ['-1.2deg', '.8deg', '-.4deg'];
 $('#tix').innerHTML = TICKETS.map((t, i) => `<article class="tk" style="--rot:${rots[i % 3]}" data-r>${t.photo ? `<div class="ph"><img src="${esc(t.photo)}" alt="" loading="lazy"></div>` : ''}${t.example ? `<span class="stamp">${both('EXAMPLE', 'مثال')}</span>` : ''}<div class="bd"><div class="top"><span>${both(dEn.format(D(t.date)).toUpperCase(), dAr.format(D(t.date)))}</span><span>${both(t.place.en.toUpperCase(), t.place.ar)}</span></div><h3>${both(t.what.en, t.what.ar)}</h3><p>${both(t.forWhom.en, t.forWhom.ar)}</p><div class="amt2"><span>${both('Paid in cash', 'دُفع نقدًا')}</span><b dir="ltr">${esc(t.amount)}</b></div></div></article>`).join('')
-  + `<div class="tk ghost" data-r><div>${icon('star').replace('<svg', '<svg style="width:40px;height:40px;color:var(--gold);margin:0 auto 14px"')}<h3 style="margin:0">${both('Your note goes here', 'ورقتك ستكون هنا')}</h3><p>${both('Send a gift, message us, and we\'ll write what it became.', 'أرسل عطاءك وراسلنا، ونكتب لك ما صار إليه.')}</p></div></div>`;
+  + `<div class="letter" data-r><span class="lstamp">${both('Your note', 'ورقتك')}</span><svg class="sprig" viewBox="0 0 80 60" aria-hidden="true"><path d="M6 54C26 40 46 26 74 8" fill="none" stroke="#5E6B3A" stroke-width="1.6"/><g fill="#7C8A4A">${[[18,45,-30],[28,38,-40],[38,31,-30],[48,24,-40],[58,18,-30],[66,13,-40]].map(([x,y,r]) => `<ellipse cx="${x}" cy="${y-5}" rx="7" ry="2.6" transform="rotate(${r} ${x} ${y-5})"/><ellipse cx="${x+3}" cy="${y+4}" rx="7" ry="2.6" transform="rotate(${r+60} ${x+3} ${y+4})"/>`).join('')}</g><circle cx="70" cy="14" r="2.6" fill="#3E4A24"/></svg>
+    <div class="hand en"><p>Assalamu alaykum, dear <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>,</p><p>JazakAllahu khayran. Your gift became <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u> for a family in <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>.</p><p>They asked us to tell you they made du'a for you tonight.</p><p class="sig">With love, your brothers and sisters in Gaza</p></div>
+    <div class="hand ar"><p>السلام عليكم يا <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>،</p><p>جزاك الله خيرًا. صار عطاؤك <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u> لأسرةٍ في <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>.</p><p>طلبوا منّا أن نخبرك أنهم دعوا لك الليلة.</p><p class="sig">بمحبة، إخوتك وأخواتك في غزة</p></div></div>`;
 
 /* days */
 const now = new Date(), t0 = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
 const nextI = DAYS.findIndex((x) => D(x.d) >= t0);
 $('#daysList').innerHTML = DAYS.map((x, i) => {
   const diff = Math.round((D(x.d) - t0) / 864e5);
-  return `<div class="day${i === nextI ? ' next' : ''}${diff < 0 ? ' past' : ''}" data-r>${i === nextI ? `<span class="soon">${both(diff === 0 ? 'Today' : `in ${diff} days`, diff === 0 ? 'اليوم' : `بعد ${arN(diff)} يومًا`)}</span>` : ''}${icon(x.icon)}<span class="d">${both(dEn.format(D(x.d)) + ' ' + D(x.d).getUTCFullYear(), dAr.format(D(x.d)))}</span><b>${both(x.en, x.ar)}</b><p>${both(x.den, x.dar)}</p></div>`;
+  return `<div class="day${i === nextI ? ' next' : ''}${diff < 0 ? ' past' : ''}" data-r>${i === nextI ? `<span class="soon">${both(diff === 0 ? 'Today' : `in ${diff} days`, diff === 0 ? 'اليوم' : `بعد ${arN(diff)} يومًا`)}</span>` : ''}${icon(x.icon)}<span class="d">${both(dEn.format(D(x.d)) + ' ' + D(x.d).getUTCFullYear(), dAr.format(D(x.d)))}</span><b>${both(x.en, x.ar)}</b><p>${both(x.den, x.dar)}</p><span class="we">${both(x.wen, x.war)}</span></div>`;
 }).join('');
 
 /* credits + contact */
@@ -700,7 +834,7 @@ $('#palms').innerHTML = `<g fill="currentColor">${palm(110, 240, 1.25, false)}${
 
 /* donation widget (two instances: page + mobile sheet) */
 const INTENTS = [
-  ['sadaqah', 'Sadaqah', 'صدقة'], ['zakat', 'Zakat', 'زكاة'], ['jariyah', 'Jariyah', 'صدقة جارية'], ['fitr', 'Zakat al-Fitr', 'زكاة الفطر'], ['fidya', 'Fidya / Kaffarah', 'فدية / كفّارة'], ['helpers', 'Support the helpers', 'دعم المساعدين'],
+  ['sadaqah', 'Sadaqah', 'صدقة'], ['zakat', 'Zakat', 'زكاة'], ['jariyah', 'Jariyah', 'صدقة جارية'], ['fitr', 'Zakat al-Fitr', 'زكاة الفطر'], ['fidya', 'Fidya / Kaffarah', 'فدية / كفّارة'],
 ];
 const AMTS = [10, 25, 50, 100, 250];
 const state = { intent: 'sadaqah', amount: 25, net: 'evm' };
@@ -718,16 +852,16 @@ function mountWidget(root) {
   <div class="blk"><p class="step"><i>2</i>${both('Amount in USD', 'المبلغ بالدولار')}</p><div class="row" data-g="amount">${AMTS.map((a) => `<button type="button" class="chip" data-v="${a}">$${a}</button>`).join('')}<label class="fld" style="width:120px;height:40px;border-radius:999px"><span>$</span><input type="number" inputmode="decimal" min="1" placeholder="${lang === 'ar' ? 'آخر' : 'Other'}" aria-label="Other amount"></label></div><div class="becomes" aria-live="polite"></div></div>
   <div class="blk"><p class="step"><i>3</i>${both('Network', 'الشبكة')}</p><div class="nets" data-g="net">${NETS.map((n) => `<button type="button" class="net" data-v="${n.id}"><b>${esc(n.name)}</b><small>${esc(n.coins)}</small></button>`).join('')}</div>
     <div class="pay"><div class="qr" aria-hidden="true"></div><div class="addr"></div></div></div>
+  <div class="blk"><div class="helpers"><button type="button" class="hbtn" data-helpers>${both('Help the helpers', 'ساعد المساعدين')}</button><span>${both('Kept apart from your gift. Only if you want to cover our fuel, phone data and transport, so nothing is ever taken from the families.', 'منفصلٌ تمامًا عن عطائك. فقط إن أردت أن تغطّي وقودنا واتصالاتنا وتنقّلنا، حتى لا يُؤخذ شيءٌ من الأسر أبدًا.')}</span></div></div>
   <div class="blk"><p class="after">${both('After sending, message us the amount and your intention (zakat, sadaqah…). If you wish, add the name of someone you are giving on behalf of, and we will make du\'a for them.', 'بعد الإرسال، راسلنا بالمبلغ ونيّتك (زكاة، صدقة…). وإن شئت، أضِف اسم من تتصدّق عنه، وندعو له.')}</p><div class="row" style="margin-top:12px"><a class="btn ghost" data-wa style="height:42px;font-size:14px">WhatsApp</a><a class="btn ghost" data-mail style="height:42px;font-size:14px">Email</a></div></div>`;
   root.addEventListener('click', (e) => {
     const b = e.target.closest('[data-v]'); if (!b) return;
     const g = b.parentElement.dataset.g; if (!g) return;
     state[g] = g === 'amount' ? +b.dataset.v : b.dataset.v;
     if (g === 'amount') $$('input', root).forEach((i) => { if (i.closest('[data-g=amount]')) i.value = ''; });
-    if (g === 'intent' && state.intent === 'helpers') state.net = 'helpers';
-    if (g === 'net' && state.intent === 'helpers') state.intent = 'sadaqah';
     renderAll();
   });
+  $('[data-helpers]', root).addEventListener('click', () => { state.net = state.net === 'helpers' ? 'evm' : 'helpers'; renderAll(); $('.pay', root).scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
   $('[data-g=amount] input', root).addEventListener('input', (e) => { const v = parseFloat(e.target.value); state.amount = v > 0 ? v : 0; renderAll(true); });
   widgets.push(root);
 }
@@ -736,10 +870,11 @@ function renderWidget(root, keepInput) {
   $$('[data-g=amount] .chip', root).forEach((c) => c.setAttribute('aria-pressed', +c.dataset.v === state.amount));
   if (!keepInput) { const inp = $('[data-g=amount] input', root); if (inp && !AMTS.includes(state.amount) && state.amount) inp.value = state.amount; }
   $$('.net', root).forEach((c) => c.setAttribute('aria-pressed', c.dataset.v === state.net));
+  $('[data-helpers]', root).setAttribute('aria-pressed', state.net === 'helpers');
   $('.becomes', root).innerHTML = becomes(state.amount);
   const n = state.net === 'helpers' ? { name: HELPERS.name[lang], chains: HELPERS.chains, coins: '', address: HELPERS.address } : NETS.find((x) => x.id === state.net);
   const addr = $('.addr', root), qr = $('.qr', root);
-  const intentLbl = INTENTS.find((i) => i[0] === state.intent);
+  const intentLbl = state.net === 'helpers' ? ['helpers', 'support for the helpers', ''] : INTENTS.find((i) => i[0] === state.intent);
   const msg = encodeURIComponent(`Assalamu alaykum. I sent ${state.amount ? '$' + state.amount : 'a gift'} as ${intentLbl[1]} via ${n.name}.`);
   $('[data-wa]', root).href = `https://wa.me/${CONTACT.whatsapp}?text=${msg}`;
   $('[data-mail]', root).href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Joud · ' + intentLbl[1])}&body=${msg}`;
@@ -823,6 +958,120 @@ pn.addEventListener('touchmove', (e) => { if (y0 == null) return; const dy = e.t
 pn.addEventListener('touchend', (e) => { if (y0 == null) return; const dy = e.changedTouches[0].clientY - y0; pn.style.transform = ''; y0 = null; if (dy > 110) closeSheet(); });
 /* on mobile, page "Donate" links open the sheet instead of scrolling */
 document.addEventListener('click', (e) => { const a = e.target.closest('a[href="#give"]'); if (a && matchMedia('(max-width:900px)').matches && !onGive) { e.preventDefault(); openSheet(); } });
+
+/* hero slides */
+{
+  const box = $('#slides'), cap = $('#slideCap'), dots = $('#dots');
+  SLIDES.slice(1).forEach((s) => { const im = new Image(); im.alt = s.alt; im.loading = 'lazy'; im.src = s.src; im.style.objectPosition = s.pos; if (s.cls) im.className = s.cls; box.appendChild(im); });
+  const imgs = $$('img', box); let cur = 0, timer;
+  dots.innerHTML = SLIDES.map((s, i) => `<button type="button" aria-label="Photo ${i + 1}" ${i === 0 ? 'aria-current="true"' : ''}></button>`).join('');
+  const show = (i) => { cur = (i + imgs.length) % imgs.length; imgs.forEach((im, k) => im.classList.toggle('on', k === cur)); $$('button', dots).forEach((d, k) => d.setAttribute('aria-current', k === cur)); cap.innerHTML = both(SLIDES[cur].en, SLIDES[cur].ar); };
+  const go = () => { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => show(cur + 1), 5200); };
+  dots.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { show($$('button', dots).indexOf(b)); go(); } });
+  go();
+}
+
+/* Gaza: hijri date, moon, prayer times (Egyptian General Authority: Fajr 19.5°, Isha 17.5°, Asr Shafi'i) */
+{
+  const LAT = 31.5017, LNG = 34.4668, TZ = 'Asia/Gaza';
+  const rad = (d) => d * Math.PI / 180, deg = (r) => r * 180 / Math.PI, fix = (a, b) => { a = a - b * Math.floor(a / b); return a < 0 ? a + b : a; };
+  function sun(jd) {
+    const D = jd - 2451545.0, g = fix(357.529 + 0.98560028 * D, 360), q = fix(280.459 + 0.98564736 * D, 360);
+    const L = fix(q + 1.915 * Math.sin(rad(g)) + 0.020 * Math.sin(rad(2 * g)), 360), e = 23.439 - 0.00000036 * D;
+    const RA = fix(deg(Math.atan2(Math.cos(rad(e)) * Math.sin(rad(L)), Math.cos(rad(L)))) / 15, 24);
+    return { decl: deg(Math.asin(Math.sin(rad(e)) * Math.sin(rad(L)))), eqt: q / 15 - RA };
+  }
+  function times(date) {
+    const y = date.getUTCFullYear(), m = date.getUTCMonth() + 1, d = date.getUTCDate();
+    const jd0 = 367 * y - Math.floor(7 * (y + Math.floor((m + 9) / 12)) / 4) + Math.floor(275 * m / 9) + d + 1721013.5;
+    const { decl, eqt } = sun(jd0 + 0.5);
+    const noon = fix(12 - eqt, 24) - LNG / 15;
+    const T = (a) => deg(Math.acos((-Math.sin(rad(a)) - Math.sin(rad(decl)) * Math.sin(rad(LAT))) / (Math.cos(rad(decl)) * Math.cos(rad(LAT))))) / 15;
+    const asrA = -deg(Math.atan(1 / (1 + Math.tan(rad(Math.abs(LAT - decl))))));
+    const h = { fajr: noon - T(19.5), sunrise: noon - T(0.833), dhuhr: noon + 2 / 60, asr: noon + T(asrA), maghrib: noon + T(0.833), isha: noon + T(17.5) };
+    const base = Date.UTC(y, m - 1, d);
+    return Object.fromEntries(Object.entries(h).map(([k, v]) => [k, new Date(base + v * 3600e3)]));
+  }
+  const NAMES = { fajr: ['Fajr', 'الفجر'], sunrise: ['Sunrise', 'الشروق'], dhuhr: ['Dhuhr', 'الظهر'], asr: ['Asr', 'العصر'], maghrib: ['Maghrib', 'المغرب'], isha: ['Isha', 'العشاء'] };
+  const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: TZ });
+  const gDate = () => { const p = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); return new Date(p + 'T00:00:00Z'); };
+  function paint() {
+    const now = new Date(); let t = times(gDate()), keys = Object.keys(t);
+    let nk = keys.find((k) => k !== 'sunrise' && t[k] > now), nT = nk && t[nk];
+    if (!nk) { const tm = new Date(gDate().getTime() + 864e5); nk = 'fajr'; nT = times(tm).fajr; }
+    $('#ptimes').innerHTML = keys.map((k) => `<div class="${k === nk ? 'nx' : ''}"><small><i>${NAMES[k][1]}</i>${NAMES[k][0]}</small><b>${fmt.format(t[k])}</b></div>`).join('');
+    const mins = Math.max(0, Math.round((nT - now) / 6e4)), hh = Math.floor(mins / 60), mm = mins % 60;
+    $('#nxtTxt').innerHTML = both(`Next in Gaza: ${NAMES[nk][0]} in ${hh ? hh + 'h ' : ''}${mm}m`, `القادم في غزة: ${NAMES[nk][1]} بعد ${hh ? arN(hh) + ' س ' : ''}${arN(mm)} د`).replace(/(Next in Gaza: |القادم في غزة: )/g, '$1<b>').replace(/(<\/span>)/g, '</b>$1');
+    $('#gClock').textContent = fmt.format(now);
+  }
+  function moon() {
+    const now = new Date(), jd = now / 864e5 + 2440587.5, syn = 29.530588853;
+    const age = fix(jd - 2451550.1, syn), ph = age / syn, illum = (1 - Math.cos(2 * Math.PI * ph)) / 2;
+    const r = 44, c = 50, waxing = ph < .5, k = Math.cos(2 * Math.PI * ph);
+    const sweepOuter = waxing ? 1 : 0, rx = Math.abs(k * r), sweepInner = (k > 0) === waxing ? 0 : 1;
+    const lit = `M${c} ${c - r} A${r} ${r} 0 0 ${sweepOuter} ${c} ${c + r} A${rx} ${r} 0 0 ${sweepInner} ${c} ${c - r}Z`;
+    $('#moon').innerHTML = `<defs><radialGradient id="mg" cx="40%" cy="35%"><stop offset="0" stop-color="#FBF1D2"/><stop offset="1" stop-color="#D8B867"/></radialGradient></defs><circle cx="50" cy="50" r="44" fill="#0B3226" stroke="rgba(230,205,143,.25)"/><path d="${lit}" fill="url(#mg)"/>`;
+    const names = [['New moon', 'محاق'], ['Waxing crescent', 'هلال متزايد'], ['First quarter', 'تربيع أول'], ['Waxing gibbous', 'أحدب متزايد'], ['Full moon', 'بدر'], ['Waning gibbous', 'أحدب متناقص'], ['Last quarter', 'تربيع أخير'], ['Waning crescent', 'هلال متناقص']];
+    const n = names[Math.round(ph * 8) % 8];
+    $('#moonTxt').innerHTML = both(`${n[0]} · ${Math.round(illum * 100)}% lit`, `${n[1]} · ${arN(Math.round(illum * 100))}٪ مضاء`);
+    try {
+      $('#hijAr').textContent = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric', timeZone: TZ }).format(now);
+      $('#hijEn').textContent = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric', timeZone: TZ }).format(now);
+    } catch (e) {}
+  }
+  paint(); moon(); setInterval(paint, 30e3);
+}
+
+/* asset swap: what you send ⇄ what families receive */
+{
+  const COINS = [['USDT', '#26A17B', 'tether', 1], ['USDC', '#2775CA', 'usd-coin', 1], ['BTC', '#F7931A', 'bitcoin'], ['ETH', '#627EEA', 'ethereum'], ['SOL', '#9945FF', 'solana'], ['TON', '#0098EA', 'the-open-network']];
+  const px = { USDT: 1, USDC: 1 };
+  fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,the-open-network&vs_currencies=usd').then((r) => r.json()).then((j) => { COINS.forEach((c) => { if (j[c[2]]) px[c[0]] = j[c[2]].usd; }); draw(); }).catch(() => {});
+  let flipped = false, usd = 50, ci = 0; const qty = Object.fromEntries(ITEMS.map((i) => [i.icon, 0])); qty.blanket = 2; qty.box = 1;
+  const basketFor = (a) => { const out = []; let left = a; for (const it of [...ITEMS].sort((x, y) => y.p - x.p)) { const n = Math.floor(left / it.p); if (n > 0 && out.length < 4) { out.push([it, n]); left -= n * it.p; } } return out; };
+  const coinTxt = (a) => { const c = COINS[ci][0]; if (!px[c]) return ''; const v = a / px[c]; return c === 'USDT' || c === 'USDC' ? '' : `≈ ${v < 1 ? v.toPrecision(3) : v.toFixed(2)} ${c}`; };
+  const coinBtn = () => `<button type="button" class="coin" id="coinB"><i style="background:${COINS[ci][1]}">${COINS[ci][0][0]}</i>${COINS[ci][0]} ▾</button>`;
+  function draw() {
+    const top = $('#swTop'), bot = $('#swBot');
+    const sendRow = (editable) => `<div class="k"><span>${both('You send', 'أنت ترسل')}</span>${coinBtn()}</div><div class="sw-amt"><span style="font-size:30px;color:var(--mute)">$</span><input id="swIn" type="number" inputmode="decimal" min="1" value="${usd}" ${editable ? '' : 'readonly'} aria-label="Amount in USD"></div><div class="sw-sub">${coinTxt(usd)}</div>`;
+    const getRow = () => `<div class="k"><span>${both('A family receives', 'تستلم أسرة')}</span></div><div class="basket">${basketFor(usd).map(([it, n]) => `<span class="bk">${icon(it.icon)}<b>${n}×</b>${both(it.en, it.ar)}</span>`).join('') || `<span class="bk">${both('Joins others for a blanket', 'يجتمع مع غيره لبطانية')}</span>`}</div>`;
+    const pickRow = () => `<div class="k"><span>${both('Choose what a family receives', 'اختر ما تستلمه أسرة')}</span></div><div class="pick">${ITEMS.map((it) => `<div class="pk">${icon(it.icon)}<span>${both(it.en, it.ar)}</span><span class="st"><button type="button" data-q="${it.icon}" data-d="-1" aria-label="Less">−</button><b>${qty[it.icon]}</b><button type="button" data-q="${it.icon}" data-d="1" aria-label="More">+</button></span></div>`).join('')}</div>`;
+    if (!flipped) { top.innerHTML = sendRow(true); bot.innerHTML = getRow(); }
+    else { usd = ITEMS.reduce((s, it) => s + it.p * qty[it.icon], 0); top.innerHTML = pickRow(); bot.innerHTML = sendRow(false); }
+    $('#swFlip').style.setProperty('--fy', (top.offsetHeight + 16 + 4) + 'px');
+    $('#swIn').addEventListener('input', (e) => { usd = Math.max(0, parseFloat(e.target.value) || 0); $('#swBot').innerHTML = getRow(); $('.sw-sub', top).textContent = coinTxt(usd); });
+    $('#coinB').addEventListener('click', () => { ci = (ci + 1) % COINS.length; draw(); });
+    $$('[data-q]', top).forEach((b) => b.addEventListener('click', () => { qty[b.dataset.q] = Math.max(0, qty[b.dataset.q] + +b.dataset.d); draw(); }));
+  }
+  $('#swFlip').addEventListener('click', () => { flipped = !flipped; $('#swFlip').classList.toggle('r', flipped); draw(); });
+  $('#swGo').addEventListener('click', () => { state.amount = Math.round(usd); renderAll(); });
+  draw(); addEventListener('resize', () => $('#swFlip').style.setProperty('--fy', ($('#swTop').offsetHeight + 20) + 'px'));
+}
+
+/* toast stack: illustrations of what gifts become */
+{
+  const T = [
+    ['water', 8, 'A week of clean water', 'ماء نظيف لأسبوع', 'For a family of six', 'لأسرة من ستة'],
+    ['blanket', 15, 'A thermal blanket', 'بطانية حرارية', 'Warm for the whole winter', 'دفءٌ طوال الشتاء'],
+    ['box', 40, 'A family food parcel', 'سلة غذائية لأسرة', 'Rice, lentils, oil, tins', 'أرز وعدس وزيت ومعلبات'],
+    ['bottle', 12, 'Baby formula', 'حليب أطفال', 'A week for a newborn', 'أسبوعٌ لرضيع'],
+    ['sack', 30, '25 kg of flour', '٢٥ كغ طحين', 'Bread for two weeks', 'خبزٌ لأسبوعين'],
+    ['tent', 20, 'A tarp for the roof', 'شادر للسقف', 'Keeps the rain out', 'يمنع المطر'],
+    ['coat', 20, 'Winter clothes', 'ملابس شتوية', 'For one child', 'لطفلٍ واحد'],
+  ];
+  const st = $('#stack'); let i = 0, hover = false; const live = [];
+  const layout = () => live.forEach((el, k) => { const d = live.length - 1 - k; el.style.zIndex = 10 + k; el.style.opacity = d > 2 ? 0 : 1; el.querySelector('.sp').style.opacity = d === 0 || hover ? 1 : 0; el.style.transform = hover ? `translateY(${-d * 76}px)` : `translateY(${-d * 14}px) scale(${1 - d * .05})`; });
+  function push() {
+    const t = T[i++ % T.length], el = document.createElement('div'); el.className = 'toast';
+    el.innerHTML = `${icon(t[0])}<div><b>${both(t[2], t[3])}</b><small>${both(t[4], t[5])}</small></div><span class="amt3">$${t[1]}</span><span class="sp">${both('WHAT $' + t[1] + ' BECOMES', 'ما تصيره ' + arN(t[1]) + '$')}</span>`;
+    el.style.transform = 'translateY(60px)'; el.style.opacity = 0; st.appendChild(el); live.push(el);
+    if (live.length > 4) live.shift().remove();
+    requestAnimationFrame(() => requestAnimationFrame(layout));
+  }
+  st.addEventListener('mouseenter', () => { hover = true; layout(); }); st.addEventListener('mouseleave', () => { hover = false; layout(); });
+  push(); push(); push();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (!hover && !document.hidden) push(); }, 2800);
+}
 
 /* language */
 function setLang(l) {
