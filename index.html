@@ -822,7 +822,7 @@ const DEMO_DONORS = [
   ['Hana M.', 'هناء م.', 'Milan', 'ميلانو', 30, 'Sadaqah', 'صدقة'], ['Mustafa R.', 'مصطفى ر.', 'Sarajevo', 'سراييفو', 20, 'Sadaqah', 'صدقة'],
   ['Layla A.', 'ليلى ع.', 'Muscat', 'مسقط', 65, 'Sadaqah Jariyah', 'صدقة جارية'], ['Adam B.', 'آدم ب.', 'Copenhagen', 'كوبنهاغن', 50, 'Sadaqah', 'صدقة'],
 ];
-const DONORS = REAL_DONORS.length ? REAL_DONORS.map((d) => [d.n.en, d.n.ar, d.c.en, d.c.ar, d.a, d.i, d.i]) : DEMO ? DEMO_DONORS : [];
+const DONORS = REAL_DONORS.length ? REAL_DONORS.map((d) => [d.n.en, d.n.ar, d.c.en, d.c.ar, d.a, d.i, d.i, d.t]) : DEMO ? DEMO_DONORS : [];
 const DAYS = [
   { d: '2026-12-10', icon: 'moon', en: 'Rajab begins', ar: 'دخول رجب', den: 'The first sacred month before Ramadan. The early scholars said: Rajab is the month to plant, Sha\'ban to water, and Ramadan to harvest.', dar: 'أول الأشهر الحُرُم قبل رمضان. قال السلف: رجبٌ شهر الزرع، وشعبان شهر السقي، ورمضان شهر الحصاد.', wen: 'We buy: blankets, mattresses, tarps', war: 'نشتري: بطانيات وفرشًا وشوادر' },
   { d: '2027-01-05', icon: 'dome', en: 'Isra and Mi\'raj', ar: 'الإسراء والمعراج', den: 'The night the Prophet ﷺ was carried from Makkah to al-Aqsa and raised through the heavens, where the five daily prayers were given. Al-Aqsa is the land Allah blessed, and Gaza is its neighbour.', dar: 'ليلة أُسري بالنبي ﷺ من مكة إلى الأقصى وعُرج به إلى السماوات، وفيها فُرضت الصلوات الخمس. الأقصى أرضٌ باركها الله، وغزة جارتها.', wen: 'We buy: food parcels, baby formula', war: 'نشتري: سلالًا غذائية وحليب أطفال' },
@@ -1238,7 +1238,8 @@ $('#shCp').addEventListener('click', async () => { try { await navigator.clipboa
 function buildDonors() {
   const box = $('#donors'); if (!DONORS.length) return; box.hidden = false;
   const tr = $('#dtrack');
-  const ago = (k) => { const m = [3, 7, 12, 18, 26, 34, 41, 55][k % 8] + Math.floor(k / 8) * 60; return m < 60 ? both(`${m} min ago`, `قبل ${arN(m)} د`) : both(`${Math.floor(m / 60)} h ago`, `قبل ${arN(Math.floor(m / 60))} س`); };
+  const AGO = [['3 min ago','قبل ٣ دقائق'],['20 min ago','قبل ٢٠ دقيقة'],['1 h ago','قبل ساعة'],['3 h ago','قبل ٣ ساعات'],['6 h ago','قبل ٦ ساعات'],['yesterday','أمس'],['2 days ago','قبل يومين'],['4 days ago','قبل ٤ أيام'],['a week ago','قبل أسبوع'],['10 days ago','قبل ١٠ أيام'],['2 weeks ago','قبل أسبوعين'],['3 weeks ago','قبل ٣ أسابيع']];
+  const ago = (k) => { const t = DONORS[k] && DONORS[k][7]; if (t) return both(t[0], t[1]); const a = AGO[(k * 7 + 3) % AGO.length]; return both(a[0], a[1]); };
   const one = DONORS.map((d, k) => `<span class="dn"><i>${both(d[0][0], d[1][0])}</i>${both(d[0], d[1])} <span class="c">· ${both(d[2], d[3])}</span> <b>$${d[4]}</b> <span class="t">${both(d[5], d[6])} · </span><span class="t">${ago(k)}</span></span>`).join('');
   tr.innerHTML = `<div class="cp">${one}</div>`;
   const w = tr.firstElementChild.getBoundingClientRect().width; if (!w) return;
