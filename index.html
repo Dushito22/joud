@@ -473,6 +473,17 @@ html[lang=ar] .sw-amt input{font-weight:700;font-size:40px}
 .dw .fld{width:120px}
 .becomes{margin-top:12px;font-size:var(--s2);color:var(--ivory2);min-height:24px}
 .becomes b{color:var(--em2)}
+.coins{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.coin{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;text-align:start;min-height:54px;padding:0 10px;border-radius:12px;border:1px solid var(--line2);background:rgba(242,237,225,.03);color:var(--ivory);cursor:pointer;transition:border-color .2s,background .2s}
+.coin i{grid-row:span 2;width:26px;height:26px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;color:#fff}
+.coin b{font-size:13.5px;line-height:1.15}.coin small{font-size:10.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.coin[aria-pressed=true]{border-color:var(--em);background:rgba(45,180,106,.12)}.coin:disabled{opacity:.3;cursor:not-allowed}
+.netpick{margin-top:12px}.netpick label{display:flex;align-items:center;gap:12px}.nl{font-size:12.5px;color:var(--ivory2);font-weight:700;flex:none}
+.nsel{flex:1;height:42px;border-radius:12px;border:1px solid var(--line2);background:#0B2A20 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23E6CD8F' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--ivory);font:inherit;font-size:14px;padding:0 38px 0 14px;-webkit-appearance:none;appearance:none;cursor:pointer}
+html[lang=ar] .nsel{background-position:left 14px center;padding:0 14px 0 38px}
+.nsel:focus{outline:2px solid var(--em);outline-offset:2px}
+.nhelp{margin:6px 0 0;font-size:11.5px;color:var(--mute);line-height:1.5}
+.addr .nm .on{font-weight:400;color:var(--ivory2)}
 .nets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .net{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:58px;padding-block:8px;padding:0 12px;border-radius:12px;border:1px solid var(--line2);background:rgba(242,237,225,.03);text-align:start}
 .net b{font-size:13.5px;font-weight:700;line-height:1.2}
@@ -497,6 +508,7 @@ html[lang=ar] .sw-amt input{font-weight:700;font-size:40px}
 .pledge svg{width:22px;height:22px;color:var(--gold);margin-top:2px}
 .pledge b{color:var(--ivory);display:block;font-size:var(--s3)}
 @media (max-width:980px){.give-s .w{grid-template-columns:1fr}.nets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.coins{grid-template-columns:repeat(3,minmax(0,1fr))}.coin small{display:none}.coin{min-height:46px}.coin i{grid-row:auto;width:22px;height:22px;font-size:11px}}
 @media (max-width:460px){.pay{grid-template-columns:1fr}.qr{width:150px;height:150px}}
 </style>
 <section class="sec give-s" id="give" aria-labelledby="give-h">
@@ -809,13 +821,23 @@ footer li{margin-bottom:4px;break-inside:avoid}
 /* ═══════════ EDIT HERE ═══════════
    Paste each address once the wallets exist. One EVM address works on every EVM chain listed. */
 const CONTACT = { email: 'hello@example.com', telegram: 'joud_gaza' }; // Telegram username, without @
-const NETS = [
-  { id: 'evm',  name: 'EVM chains', chains: { en: 'Ethereum · Base · BNB Chain · Polygon · Arbitrum · Optimism', ar: 'إيثريوم · Base · BNB · Polygon · Arbitrum · Optimism' }, coins: 'USDT · USDC · ETH · BNB', address: '' },
-  { id: 'tron', name: 'TRON', chains: { en: 'TRC-20', ar: 'TRC-20' }, coins: 'USDT · TRX', address: '' },
-  { id: 'sol',  name: 'Solana', chains: { en: 'Solana', ar: 'سولانا' }, coins: 'SOL · USDC · USDT', address: '' },
-  { id: 'btc',  name: 'Bitcoin', chains: { en: 'Bitcoin network', ar: 'شبكة بيتكوين' }, coins: 'BTC', address: '' },
+const WALLETS = { // verified checksums, Dec 2026
+  evm: '0xBa69dd314C9b4fDcEf1B8f0d54c09DD79dfD267F',
+  tron: 'TSfg8hrDmMQoesVbXvxZx88WW8Pn2AwUx9',
+  sol: 'FywvaY6HAryEAuv5y1DHCq22KiQJz1azji81LBi8otCw',
+  btc: 'bc1q2q0ca5upc0hl06us7425uhvm5pf7gt9zwe86rn',
+  helpers: '0x5a82400fE444320ABa4482eA40f2AB3fEAF2D73F', // separate, EVM only
+};
+const NETNAMES = { tron: ['TRON (TRC-20)', 'ترون (TRC-20)'], bsc: ['BNB Smart Chain (BEP-20)', 'BNB Smart Chain (BEP-20)'], eth: ['Ethereum (ERC-20)', 'إيثريوم (ERC-20)'], sol: ['Solana', 'سولانا'], polygon: ['Polygon', 'Polygon'], arb: ['Arbitrum One', 'Arbitrum One'], base: ['Base', 'Base'], op: ['Optimism', 'Optimism'], btc: ['Bitcoin', 'بيتكوين'] };
+const walletFor = (net, helpers) => helpers ? WALLETS.helpers : net === 'tron' ? WALLETS.tron : net === 'sol' ? WALLETS.sol : net === 'btc' ? WALLETS.btc : WALLETS.evm;
+const EVMNETS = ['bsc', 'eth', 'polygon', 'arb', 'base', 'op'];
+const COINS = [
+  { id: 'USDT', c: '#26A17B', en: 'Tether', ar: 'تيثر', nets: ['tron', 'bsc', 'eth', 'sol', 'polygon', 'arb', 'base'] },
+  { id: 'USDC', c: '#2775CA', en: 'USD Coin', ar: 'USD Coin', nets: ['base', 'sol', 'eth', 'polygon', 'arb', 'bsc', 'op'] },
+  { id: 'BTC', c: '#F7931A', en: 'Bitcoin', ar: 'بيتكوين', nets: ['btc'] },
+  { id: 'ETH', c: '#627EEA', en: 'Ether', ar: 'إيثر', nets: ['eth', 'base', 'arb', 'op'] },
+  { id: 'SOL', c: '#9945FF', en: 'Solana', ar: 'سولانا', nets: ['sol'] },
 ];
-const HELPERS = { name: { en: 'Helpers (separate)', ar: 'المساعدون (منفصل)' }, chains: { en: 'USDT or USDC on any EVM chain', ar: 'USDT أو USDC على أي شبكة EVM' }, address: '' };
 const ITEMS = [ // Approximate prices, between our earlier estimates and Gaza market data, Dec 2026 (Shelter Cluster Oct 2026, Good Shepherd Collective / PCBS Nov 2026, UNICEF market monitoring). Update weekly.
   { p: 40, icon: 'blanket', en: 'Thermal blanket', ar: 'بطانية حرارية', den: 'A child warm all winter', dar: 'دفءٌ لطفلٍ طوال الشتاء' },
   { p: 40, icon: 'tent', en: 'Tarpaulin', ar: 'شادر', den: 'A roof that keeps the rain out', dar: 'سقفٌ يمنع المطر' },
@@ -989,7 +1011,7 @@ const INTENTS = [
   ['sadaqah', 'Sadaqah', 'صدقة'], ['zakat', 'Zakat', 'زكاة'], ['jariyah', 'Jariyah', 'صدقة جارية'], ['fitr', 'Zakat al-Fitr', 'زكاة الفطر'], ['fidya', 'Fidya / Kaffarah', 'فدية / كفّارة'],
 ];
 const AMTS = [10, 25, 50, 100, 250];
-const state = { intent: 'sadaqah', amount: 25, net: 'evm' };
+const state = { intent: 'sadaqah', amount: 25, coin: 'USDT', net: 'tron', helpers: false };
 const widgets = [];
 function becomes(a) {
   if (!a) return both('Any amount helps. Even half a date.', 'أي مبلغ يُعين. ولو بشقّ تمرة.');
@@ -998,11 +1020,17 @@ function becomes(a) {
   const n = Math.floor(a / fit.p);
   return `<span class="en">$${a} ≈ <b>${n > 1 ? n + ' × ' : ''}${esc(fit.en.toLowerCase())}</b>. ${esc(fit.den)}.</span><span class="ar">${arN(a)}$ ≈ <b>${n > 1 ? arN(n) + ' × ' : ''}${esc(fit.ar)}</b>. ${esc(fit.dar)}.</span>`;
 }
+function fixNet() {
+  if (state.helpers && !['USDT', 'USDC'].includes(state.coin)) state.coin = 'USDT';
+  const nets = COINS.find((k) => k.id === state.coin).nets.filter((x) => !state.helpers || EVMNETS.includes(x));
+  if (!nets.includes(state.net)) state.net = nets[0];
+}
 function mountWidget(root) {
   root.innerHTML = `
   <div class="blk"><p class="step"><i>1</i>${both('Your intention', 'نيّتك')}</p><div class="row" data-g="intent">${INTENTS.map(([k, en, ar]) => `<button type="button" class="chip" data-v="${k}">${both(en, ar)}</button>`).join('')}</div></div>
   <div class="blk"><p class="step"><i>2</i>${both('Amount in USD', 'المبلغ بالدولار')}</p><div class="row" data-g="amount">${AMTS.map((a) => `<button type="button" class="chip" data-v="${a}">$${a}</button>`).join('')}<label class="fld" style="width:120px;height:40px;border-radius:999px"><span>$</span><input type="number" inputmode="decimal" min="1" placeholder="${lang === 'ar' ? 'آخر' : 'Other'}" aria-label="Other amount"></label></div><div class="becomes" aria-live="polite"></div></div>
-  <div class="blk"><p class="step"><i>3</i>${both('Network', 'الشبكة')}</p><div class="nets" data-g="net">${NETS.map((n) => `<button type="button" class="net" data-v="${n.id}"><b>${esc(n.name)}</b><small>${esc(n.coins)}</small></button>`).join('')}</div>
+  <div class="blk"><p class="step"><i>3</i>${both('What are you sending?', 'ماذا سترسل؟')}</p><div class="coins" data-g="coin">${COINS.map((k) => `<button type="button" class="coin" data-v="${k.id}"><i style="--c:${k.c}">${k.id[0]}</i><b>${k.id}</b><small>${both(k.en, k.ar)}</small></button>`).join('')}</div>
+    <div class="netpick"><label><span class="nl">${both('Network', 'الشبكة')}</span><select class="nsel" aria-label="Network"></select></label><p class="nhelp">${both('Pick the same network your wallet or exchange shows on its send or withdraw screen.', 'اختر الشبكة نفسها التي تظهر في محفظتك أو منصّتك عند الإرسال أو السحب.')}</p></div>
     <div class="pay"><div class="qr" aria-hidden="true"></div><div class="addr"></div></div></div>
   <div class="blk"><div class="helpers"><button type="button" class="hbtn" data-helpers>${both('Help the helpers', 'ساعد المساعدين')}</button><span>${both('Kept apart from your gift. Only if you want to cover our fuel, phone data and transport, so nothing is ever taken from the families.', 'منفصلٌ تمامًا عن عطائك. فقط إن أردت أن تغطّي وقودنا واتصالاتنا وتنقّلنا، حتى لا يُؤخذ شيءٌ من الأسر أبدًا.')}</span></div></div>
   <div class="blk"><p class="after">${both('After sending, message us the amount and your intention (zakat, sadaqah…). If you wish, add the name of someone you are giving on behalf of, and we will make du\'a for them.', 'بعد الإرسال، راسلنا بالمبلغ ونيّتك (زكاة، صدقة…). وإن شئت، أضِف اسم من تتصدّق عنه، وندعو له.')}</p><div class="row" style="margin-top:12px"><button type="button" class="btn gold" data-sent style="height:42px;font-size:14px">${both('I\'ve sent it', 'أرسلتُه')}</button><a class="btn ghost" data-tg target="_blank" rel="noopener" style="height:42px;font-size:14px">Telegram</a><a class="btn ghost" data-mail style="height:42px;font-size:14px">Email</a></div></div>`;
@@ -1010,10 +1038,12 @@ function mountWidget(root) {
     const b = e.target.closest('[data-v]'); if (!b) return;
     const g = b.parentElement.dataset.g; if (!g) return;
     state[g] = g === 'amount' ? +b.dataset.v : b.dataset.v;
+    if (g === 'coin') { state.net = COINS.find((k) => k.id === state.coin).nets.filter((x) => !state.helpers || EVMNETS.includes(x))[0]; fixNet(); }
     if (g === 'amount') $$('input', root).forEach((i) => { if (i.closest('[data-g=amount]')) i.value = ''; });
     renderAll();
   });
-  $('[data-helpers]', root).addEventListener('click', () => { state.net = state.net === 'helpers' ? 'evm' : 'helpers'; renderAll(); $('.pay', root).scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+  $('[data-helpers]', root).addEventListener('click', () => { state.helpers = !state.helpers; fixNet(); renderAll(); $('.pay', root).scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+  $('.nsel', root).addEventListener('change', (e) => { state.net = e.target.value; renderAll(); });
   $('[data-g=amount] input', root).addEventListener('input', (e) => { const v = parseFloat(e.target.value); state.amount = v > 0 ? v : 0; renderAll(true); });
   widgets.push(root);
 }
@@ -1021,27 +1051,26 @@ function renderWidget(root, keepInput) {
   $$('[data-g=intent] .chip', root).forEach((c) => c.setAttribute('aria-pressed', c.dataset.v === state.intent));
   $$('[data-g=amount] .chip', root).forEach((c) => c.setAttribute('aria-pressed', +c.dataset.v === state.amount));
   if (!keepInput) { const inp = $('[data-g=amount] input', root); if (inp && !AMTS.includes(state.amount) && state.amount) inp.value = state.amount; }
-  $$('.net', root).forEach((c) => c.setAttribute('aria-pressed', c.dataset.v === state.net));
-  $('[data-helpers]', root).setAttribute('aria-pressed', state.net === 'helpers');
+  const coin = COINS.find((k) => k.id === state.coin), H = state.helpers;
+  $$('.coin', root).forEach((c) => { c.setAttribute('aria-pressed', c.dataset.v === state.coin); c.disabled = H && !['USDT', 'USDC'].includes(c.dataset.v); });
+  $('[data-helpers]', root).setAttribute('aria-pressed', H);
   $('.becomes', root).innerHTML = becomes(state.amount);
-  const n = state.net === 'helpers' ? { name: HELPERS.name[lang], chains: HELPERS.chains, coins: '', address: HELPERS.address } : NETS.find((x) => x.id === state.net);
+  const nets = coin.nets.filter((x) => !H || EVMNETS.includes(x));
+  const sel = $('.nsel', root); sel.innerHTML = nets.map((x) => `<option value="${x}"${x === state.net ? ' selected' : ''}>${NETNAMES[x][lang === 'ar' ? 1 : 0]}${x === 'tron' ? (lang === 'ar' ? ' · الأقل رسومًا' : ' · lowest fees') : ''}</option>`).join('');
+  $('.netpick', root).hidden = nets.length < 2;
+  const address = walletFor(state.net, H), netName = NETNAMES[state.net];
   const addr = $('.addr', root), qr = $('.qr', root);
-  const intentLbl = state.net === 'helpers' ? ['helpers', 'support for the helpers', ''] : INTENTS.find((i) => i[0] === state.intent);
-  const msg = encodeURIComponent(`Assalamu alaykum. I sent ${state.amount ? '$' + state.amount : 'a gift'} as ${intentLbl[1]} via ${n.name}.`);
+  const intentLbl = H ? ['helpers', 'support for the helpers', ''] : INTENTS.find((i) => i[0] === state.intent);
+  const msg = encodeURIComponent(`Assalamu alaykum. I sent ${state.amount ? '$' + state.amount : 'a gift'} as ${intentLbl[1]} in ${coin.id} on ${netName[0]}.`);
   const tg = $('[data-tg]', root); tg.href = `https://t.me/${CONTACT.telegram}`; tg.onclick = () => { try { navigator.clipboard.writeText(decodeURIComponent(msg)); } catch (e) {} };
   $('[data-mail]', root).href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Joud · ' + intentLbl[1])}&body=${msg}`;
-  let h = `<div class="nm">${esc(n.name)}</div><div class="cs">${both(n.chains.en, n.chains.ar)}${n.coins ? ' · ' + esc(n.coins) : ''}</div>`;
-  if (!n.address) {
-    h += `<div class="empty">${both('This address is being set up. Please choose another network for now.', 'يجري تجهيز هذا العنوان. اختر شبكة أخرى حاليًا.')}</div>`;
-    qr.innerHTML = '<svg viewBox="0 0 10 10"><rect width="10" height="10" fill="#E3DDCF"/></svg>';
-  } else {
-    h += `<code>${esc(n.address)}</code>${n.memo ? `<div class="warn">${both('Memo / tag: ', 'المذكرة: ')}${esc(n.memo)}</div>` : ''}<div class="acts"><button type="button" class="btn give cp">${both('Copy address', 'نسخ العنوان')}</button><button type="button" class="btn gold" data-sent>${both('I\'ve sent it', 'أرسلتُه')}</button></div><div class="warn">${both('Send only on the network named above.', 'أرسل فقط على الشبكة المذكورة أعلاه.')}</div>`;
-    if (window.qrcode) { const q = qrcode(0, 'M'); q.addData(n.address); q.make(); qr.innerHTML = q.createSvgTag({ cellSize: 3, margin: 0, scalable: true }); }
-  }
+  let h = `<div class="nm">${H ? both('Help the helpers · ', 'ساعد المساعدين · ') : ''}${coin.id} <span class="on">${both('on', 'على')}</span> ${both(netName[0], netName[1])}</div>`;
+  h += `<code>${esc(address)}</code><div class="acts"><button type="button" class="btn give cp">${both('Copy address', 'نسخ العنوان')}</button><button type="button" class="btn gold" data-sent>${both('I\'ve sent it', 'أرسلتُه')}</button></div><div class="warn">${both(`Send only ${coin.id} on ${netName[0]} to this address.`, `أرسل ${coin.id} فقط على شبكة ${netName[1]} إلى هذا العنوان.`)}</div>`;
+  if (window.qrcode) { const q = qrcode(0, 'M'); q.addData(address); q.make(); qr.innerHTML = q.createSvgTag({ cellSize: 3, margin: 0, scalable: true }); }
   addr.innerHTML = h;
   const cp = $('.cp', addr);
   if (cp) cp.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(n.address); } catch (e) { const r = document.createRange(); r.selectNodeContents($('code', addr)); getSelection().removeAllRanges(); getSelection().addRange(r); }
+    try { await navigator.clipboard.writeText(address); } catch (e) { const r = document.createRange(); r.selectNodeContents($('code', addr)); getSelection().removeAllRanges(); getSelection().addRange(r); }
     cp.innerHTML = both('Copied. JazakAllah khayran', 'نُسخ. جزاك الله خيرًا'); setTimeout(() => { cp.innerHTML = both('Copy address', 'نسخ العنوان'); }, 2200);
   });
 }
