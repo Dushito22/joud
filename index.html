@@ -822,9 +822,9 @@ footer li{margin-bottom:4px;break-inside:avoid}
     <p><span class="en">Tonight your gift becomes warmth for a family in Gaza. Leave us a few words if you like, and we will write back to tell you what it became, insha'Allah.</span><span class="ar">الليلة يصير عطاؤك دفئًا لأسرةٍ في غزة. اترك لنا كلماتٍ إن شئت، وسنكتب لك بما صار إليه عطاؤك، إن شاء الله.</span></p>
     <form class="note" id="noteForm" novalidate>
       <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-      <div class="nrow"><input name="name" maxlength="60" autocomplete="name" data-ph-en="Your name (optional)" data-ph-ar="اسمك (اختياري)"><input name="email" type="email" maxlength="120" autocomplete="email" data-ph-en="Email, for a thank-you note" data-ph-ar="بريدك، لنرسل لك رسالة شكر"></div>
+      <div class="nrow"><input name="name" maxlength="60" autocomplete="name" data-ph-en="Your name (optional)" data-ph-ar="اسمك (اختياري)"><input name="email" type="email" maxlength="120" autocomplete="email" data-ph-en="Your email (optional)" data-ph-ar="بريدك (اختياري)"></div>
       <textarea name="message" rows="3" maxlength="600" data-ph-en="A few words, a du'a, or a name you are giving on behalf of" data-ph-ar="كلمات، دعاء، أو اسم من تتصدّق عنه"></textarea>
-      <button type="submit" class="btn give"><span class="en">Send</span><span class="ar">أرسل</span></button>
+      <button type="submit" class="btn give"><span class="en">Send by email</span><span class="ar">أرسل بالبريد</span></button>
       <p class="nmsg" aria-live="polite"></p>
     </form>
     <p class="vq" lang="ar">وَمَا تُنفِقُوا مِنْ خَيْرٍ فَلِأَنفُسِكُمْ</p>
@@ -839,7 +839,7 @@ footer li{margin-bottom:4px;break-inside:avoid}
 /* ═══════════ EDIT HERE ═══════════
    Paste each address once the wallets exist. One EVM address works on every EVM chain listed. */
 const CONTACT = { email: 'joudgaza@proton.me' };
-const GAS_URL = ''; // Google Apps Script web app URL (apps-script/Code.gs). Empty = notes open the donor's email app instead.
+const GAS_URL = ''; // no backend: notes open the donor's own email app, addressed to CONTACT.email
 const WALLETS = { // verified checksums, Dec 2026
   evm: '0xBa69dd314C9b4fDcEf1B8f0d54c09DD79dfD267F',
   tron: 'TSfg8hrDmMQoesVbXvxZx88WW8Pn2AwUx9',
