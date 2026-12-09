@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#06251C">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A3326'/%3E%3Cg fill='none' stroke='%23C8A456' stroke-width='3'%3E%3Crect x='17' y='17' width='30' height='30'/%3E%3Crect x='17' y='17' width='30' height='30' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Reenie+Beanie&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
 <link rel="preload" href="fonts/nma-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/amiri-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -540,16 +540,17 @@ html[lang=ar] .sw-amt input{font-weight:700;font-size:40px}
 .letter .lstamp{position:absolute;top:-12px;inset-inline-start:22px;font:700 11px var(--f);letter-spacing:.06em;color:#F4EBD3;background:var(--clay);padding:5px 10px;border-radius:6px;transform:rotate(-3deg)}
 .tk.ghost{background:rgba(239,231,214,.06);color:var(--ivory);border:1px dashed rgba(242,237,225,.25);-webkit-mask:none;mask:none;display:grid;place-items:center;text-align:center;min-height:360px;padding:28px}
 .tk.ghost p{color:var(--ivory2)}
-.nhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(30px,5vw,70px);align-items:center}
-.pswap{position:relative;height:470px;perspective:1400px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.pol{position:absolute;left:50%;top:50%;width:min(360px,82vw);margin-left:calc(min(360px,82vw)/-2);margin-top:-215px;background:#F6F1E6;padding:14px 14px 0;border-radius:3px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 28px 50px -18px rgba(0,0,0,.65),0 6px 14px rgba(0,0,0,.25);transition:transform .9s cubic-bezier(.22,.9,.24,1),opacity .6s,filter .6s;will-change:transform}
+.nhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(24px,4vw,56px);align-items:center}
+.notes{padding-block:clamp(48px,5.5vw,76px)}.notes .nhead .t{font-size:clamp(30px,3.4vw,46px)}.notes .nhead .lead{font-size:clamp(15px,1.15vw,17px);max-width:520px}.notes .tix{margin-top:26px}
+.pswap{position:relative;height:330px;perspective:1400px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pol{position:absolute;left:50%;top:50%;width:min(270px,70vw);margin-left:calc(min(270px,70vw)/-2);margin-top:-150px;background:#F6F1E6;padding:10px 10px 0;border-radius:3px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 28px 50px -18px rgba(0,0,0,.65),0 6px 14px rgba(0,0,0,.25);transition:transform .9s cubic-bezier(.22,.9,.24,1),opacity .6s,filter .6s;will-change:transform}
 .pol::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E")}
 .pol img{display:block;width:100%;aspect-ratio:6/5;object-fit:cover;background:#222;filter:contrast(1.02)}
-.pol figcaption{font-family:"Caveat",cursive;font-size:24px;line-height:1.1;color:#2A2F3A;text-align:center;padding:12px 6px 18px;min-height:64px;display:grid;place-items:center}
-html[lang=ar] .pol figcaption{font-family:"Aref Ruqaa",serif;font-size:20px}
-.pol .tape{position:absolute;top:-12px;left:50%;width:96px;height:26px;margin-left:-48px;background:rgba(230,215,170,.55);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.15)}
-.pswap-hint{text-align:center;font-size:12px;color:var(--mute);margin-top:8px}
-@media (max-width:900px){.nhead{grid-template-columns:1fr}.pswap{height:440px;margin-top:10px}.pol{width:min(300px,78vw);margin-left:calc(min(300px,78vw)/-2);margin-top:-190px}.pol figcaption{font-size:21px;min-height:56px}}
+.pol figcaption{font-family:"Reenie Beanie",cursive;font-size:27px;line-height:.95;color:#1E2A4A;text-align:start;padding:8px 8px 12px;min-height:50px;display:flex;align-items:center;transform:rotate(-1.2deg);opacity:.88;letter-spacing:.01em}
+html[lang=ar] .pol figcaption{font-family:"Aref Ruqaa",serif;font-size:18px;transform:rotate(1deg)}
+.pol .tape{position:absolute;top:-10px;left:50%;width:74px;height:20px;margin-left:-37px;background:rgba(230,215,170,.55);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.pswap-hint{text-align:center;font-size:11.5px;color:var(--mute);margin-top:2px}
+@media (max-width:900px){.nhead{grid-template-columns:1fr}.pswap{height:330px;margin-top:4px}.pol{width:min(240px,66vw);margin-left:calc(min(240px,66vw)/-2);margin-top:-145px}.pol figcaption{font-size:24px;min-height:44px}}
 @media (max-width:980px){.tix{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.tix{grid-template-columns:1fr}}
 </style>
@@ -563,7 +564,7 @@ html[lang=ar] .pol figcaption{font-family:"Aref Ruqaa",serif;font-size:20px}
     </div>
       <div data-r>
         <div class="pswap" id="pswap" role="region" aria-label="Photos from the team"></div>
-        <div class="pswap-hint"><span class="en">Illustrative photos · tap for the next one</span><span class="ar">صور توضيحية · اضغط للصورة التالية</span></div>
+        <div class="pswap-hint"><span class="en">Tap for the next one</span><span class="ar">اضغط للصورة التالية</span></div>
       </div>
     </div>
     <div class="tix" id="tix"></div>
@@ -1299,11 +1300,11 @@ setLang(lang);
 
 // polaroid card swap
 const POLS = [
-  ['img/pol-team.webp', 'The team, Gaza City', 'الفريق، مدينة غزة'],
-  ['img/pol-blanket.webp', 'Blankets going out before the rain', 'بطانيات قبل المطر'],
-  ['img/pol-food.webp', 'Food parcels, hand to hand', 'سلال غذائية، من يدٍ إلى يد'],
-  ['img/pol-rubble.webp', 'On the way to the next family', 'في الطريق إلى الأسرة التالية'],
-  ['img/pol-flag.webp', 'Still here. Still standing.', 'ما زلنا هنا، صامدين'],
+  ['img/pol-team.webp', 'the boys, gaza city', 'الشباب، مدينة غزة'],
+  ['img/pol-blanket.webp', 'blankets, before the rain', 'بطانيات قبل المطر'],
+  ['img/pol-food.webp', 'food run, mawasi', 'توزيع طعام، المواصي'],
+  ['img/pol-rubble.webp', 'next house on the list', 'البيت التالي على القائمة'],
+  ['img/pol-flag.webp', 'still here', 'باقون'],
 ];
 (function () {
   const box = $('#pswap'); if (!box) return;
