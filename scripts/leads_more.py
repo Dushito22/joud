@@ -1,5 +1,5 @@
 """More sources. 1) MuslimsInBritain UK mosque file. 2) Google Places (only if GOOGLE_MAPS_KEY secret is set; hard cap below the free monthly tier)."""
-import csv, io, json, os, re, time, urllib.request, pathlib
+import csv, io, json, os, re, time, urllib.request, urllib.parse, pathlib
 OUT = pathlib.Path('leads'); OUT.mkdir(exist_ok=True)
 UA = {'User-Agent': 'Mozilla/5.0 (JoudOutreach)'}
 COLS = ['ask','type','country','city','name','email','phone','whatsapp','website','facebook','instagram','telegram','address','source','osm']
@@ -63,7 +63,60 @@ def google():
         save()
     log('google requests used', used)
 
-for fn in [mib, google]:
+
+GULF = ['Dubai','Abu Dhabi','Sharjah','Ajman','Al Ain','Doha','Kuwait City','Manama','Muscat','Riyadh','Jeddah','Dammam']
+def kind(term):
+    t = term.lower()
+    if 'hajj' in t or 'umrah' in t: return 'give', 'Hajj/Umrah travel agency'
+    if 'butcher' in t: return 'give', 'Halal butcher'
+    if 'school' in t: return 'share', 'Islamic school'
+    if 'charity' in t: return 'give', 'Islamic organisation'
+    return 'share', 'Mosque' if 'mosque' in t else 'Islamic organisation'
+
+def serpapi():
+    key = os.environ.get('SERPAPI_KEY')
+    if not key: log('serpapi: no key, skipped'); return
+    cap = int(os.environ.get('SERPAPI_CAP', '95')); used = 0
+    terms = ['mosque', 'islamic center', 'hajj umrah travel agency', 'islamic charity', 'halal butcher']
+    for city in GULF + ['London', 'Birmingham', 'Manchester', 'Berlin', 'Paris', 'Brussels', 'Amsterdam']:
+        for term in terms:
+            if used >= cap: log('serpapi cap', used); return
+            url = 'https://serpapi.com/search.json?' + urllib.parse.urlencode({'engine': 'google_maps', 'type': 'search', 'q': f'{term} in {city}', 'hl': 'en', 'api_key': key})
+            try: d = json.loads(urllib.request.urlopen(url, timeout=90).read())
+            except Exception as e: log('serpapi err', city, term, getattr(e, 'read', lambda: b'')()[:300]); return
+            used += 1
+            if d.get('error'): log('serpapi error', d['error']); return
+            for p in d.get('local_results', []):
+                a, t = kind(term)
+                add(ask=a, type=t, city=city, name=p.get('title', ''), phone=p.get('phone', ''), website=p.get('website', ''), address=p.get('address', ''),
+                    source='Google Maps (via SerpApi)', osm=f"https://www.google.com/maps/place/?q=place_id:{p.get('place_id','')}")
+            save()
+    log('serpapi searches used', used)
+
+def apify():
+    tok = os.environ.get('APIFY_TOKEN')
+    if not tok: log('apify: no token, skipped'); return
+    terms = ['mosque', 'islamic center', 'hajj umrah agency', 'halal butcher', 'islamic charity']
+    per = int(os.environ.get('APIFY_PER_SEARCH', '18')); total = 0
+    for city in GULF:
+        body = {'searchStringsArray': terms, 'locationQuery': city, 'maxCrawledPlacesPerSearch': per, 'language': 'en', 'skipClosedPlaces': True}
+        url = f'https://api.apify.com/v2/acts/compass~crawler-google-places/run-sync-get-dataset-items?token={tok}&timeout=290'
+        try:
+            items = json.loads(urllib.request.urlopen(urllib.request.Request(url, data=json.dumps(body).encode(), headers={'Content-Type': 'application/json'}), timeout=320).read())
+        except Exception as e:
+            msg = getattr(e, 'read', lambda: b'')()[:300]; log('apify err', city, e, msg)
+            if b'limit' in msg.lower() or b'credit' in msg.lower() or b'usage' in msg.lower(): return
+            continue
+        for p in items if isinstance(items, list) else []:
+            st = (p.get('searchString') or '').lower(); a, t = kind(st)
+            add(ask=a, type=t, country=p.get('countryCode', ''), city=p.get('city') or city, name=p.get('title', ''), phone=p.get('phone', ''),
+                website=p.get('website', ''), email=(p.get('emails') or [''])[0] if isinstance(p.get('emails'), list) else '', address=p.get('address', ''),
+                facebook=next((x for x in (p.get('facebooks') or []) if x), ''), instagram=next((x for x in (p.get('instagrams') or []) if x), ''),
+                source='Google Maps (via Apify)', osm=p.get('url', ''))
+        total += len(items) if isinstance(items, list) else 0; log('apify', city, len(items) if isinstance(items, list) else items); save()
+    log('apify places', total)
+
+for fn in [mib, serpapi, apify, google]:
     try: fn()
     except Exception as e: log(fn.__name__, 'FAILED', repr(e))
     save()

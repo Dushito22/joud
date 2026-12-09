@@ -9,7 +9,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: python scripts/leads_more.py
-        env: { GOOGLE_MAPS_KEY: "${{ secrets.GOOGLE_MAPS_KEY }}" }
+        env: { GOOGLE_MAPS_KEY: "${{ secrets.GOOGLE_MAPS_KEY }}", SERPAPI_KEY: "${{ secrets.SERPAPI_KEY }}", APIFY_TOKEN: "${{ secrets.APIFY_TOKEN }}" }
         continue-on-error: true
       - uses: actions/upload-artifact@v4
         if: always()
