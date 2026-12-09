@@ -473,13 +473,13 @@ html[lang=ar] .sw-amt input{font-weight:700;font-size:40px}
 .dw .fld{width:120px}
 .becomes{margin-top:12px;font-size:var(--s2);color:var(--ivory2);min-height:24px}
 .becomes b{color:var(--em2)}
-.coins{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.coin{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;text-align:start;min-height:54px;padding:0 10px;border-radius:12px;border:1px solid var(--line2);background:rgba(242,237,225,.03);color:var(--ivory);cursor:pointer;transition:border-color .2s,background .2s}
-.coin i{grid-row:span 2;width:26px;height:26px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;color:#fff}
-.coin b{font-size:13.5px;line-height:1.15}.coin small{font-size:10.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.coins{display:flex;flex-wrap:wrap;gap:6px}
+.coin{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px 0 6px;border-radius:999px;border:1px solid var(--line2);background:rgba(242,237,225,.03);color:var(--ivory);cursor:pointer;transition:border-color .2s,background .2s}
+.coin i{width:24px;height:24px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;color:#fff}
+.coin b{font-size:13.5px;line-height:1}.coin small{display:none}
 .coin[aria-pressed=true]{border-color:var(--em);background:rgba(45,180,106,.12)}.coin:disabled{opacity:.3;cursor:not-allowed}
 .netpick{margin-top:12px}.netpick label{display:flex;align-items:center;gap:12px}.nl{font-size:12.5px;color:var(--ivory2);font-weight:700;flex:none}
-.nsel{flex:1;height:42px;border-radius:12px;border:1px solid var(--line2);background:#0B2A20 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23E6CD8F' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--ivory);font:inherit;font-size:14px;padding:0 38px 0 14px;-webkit-appearance:none;appearance:none;cursor:pointer}
+.nsel{flex:1;height:38px;border-radius:12px;border:1px solid var(--line2);background:#0B2A20 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23E6CD8F' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--ivory);font:inherit;font-size:14px;padding:0 38px 0 14px;-webkit-appearance:none;appearance:none;cursor:pointer}
 html[lang=ar] .nsel{background-position:left 14px center;padding:0 14px 0 38px}
 .nsel:focus{outline:2px solid var(--em);outline-offset:2px}
 .nhelp{margin:6px 0 0;font-size:11.5px;color:var(--mute);line-height:1.5}
@@ -508,7 +508,7 @@ html[lang=ar] .nsel{background-position:left 14px center;padding:0 14px 0 38px}
 .pledge svg{width:22px;height:22px;color:var(--gold);margin-top:2px}
 .pledge b{color:var(--ivory);display:block;font-size:var(--s3)}
 @media (max-width:980px){.give-s .w{grid-template-columns:1fr}.nets{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.coins{grid-template-columns:repeat(3,minmax(0,1fr))}.coin small{display:none}.coin{min-height:46px}.coin i{grid-row:auto;width:22px;height:22px;font-size:11px}}
+@media (max-width:560px){.coin{height:32px;padding:0 11px 0 5px;gap:6px}.coin b{font-size:12.5px}.coin i{width:21px;height:21px;font-size:10.5px}}
 @media (max-width:460px){.pay{grid-template-columns:1fr}.qr{width:150px;height:150px}}
 </style>
 <section class="sec give-s" id="give" aria-labelledby="give-h">
