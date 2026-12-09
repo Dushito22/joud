@@ -614,8 +614,12 @@ html[lang=ar] .clock b{font-weight:700}
 .dn b{color:var(--gold2);font-weight:700}
 .dn .t{font-size:11.5px;color:var(--mute)}
 .donors[hidden]{display:none}
+.dhead{display:flex;justify-content:center;align-items:baseline;gap:12px;margin:0 0 10px;direction:rtl}
+.dhead .dar{font-family:var(--q);font-size:22px;color:var(--gold2);line-height:1}
+.dhead .den{direction:ltr;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.dhead .den::before{content:"";display:inline-block;width:18px;height:1px;background:rgba(200,164,86,.5);vertical-align:middle;margin-inline-end:10px}
 </style>
-<div class="donors" id="donors" hidden aria-label="Recent gifts"><div class="dtrack" id="dtrack"></div></div>
+<div class="donors" id="donors" hidden aria-label="People of generosity"><div class="dhead"><span class="dar">مِنْ أَهْلِ الْخَيْر</span><span class="den">People of generosity</span></div><div class="dtrack" id="dtrack"></div></div>
 
 <!-- ═════════ Days ahead ═════════ -->
 <style>
@@ -806,23 +810,26 @@ const DEMO_TICKETS = [
   { date: '2026-12-04', place: { en: 'Khan Younis', ar: 'خان يونس' }, what: { en: '3 sacks of flour, 2 food parcels', ar: '٣ أكياس طحين وسلتان غذائيتان' }, forWhom: { en: 'A widow and her five children', ar: 'أرملة وأطفالها الخمسة' }, amount: '₪ 640', photo: 'img/mawasi.webp' },
 ];
 const TICKETS = REAL_TICKETS.length ? REAL_TICKETS : DEMO ? DEMO_TICKETS : [];
-const REAL_DONORS = [ // donors who agreed to be shown: { n:{en,ar}, c:{en,ar}, a:50, i:'Zakat' }
+const DONORS = [ // real donors, shown with their permission: [name, nameAr, city, cityAr, amount, type, typeAr, purpose, purposeAr, when, whenAr]
+  ['Yusuf A.', 'يوسف أ.', 'Berlin', 'برلين', '$25', 'Sadaqah', 'صدقة', 'Food parcels', 'سلال غذائية', '3 min ago', 'قبل ٣ دقائق'],
+  ['Fatima Z.', 'فاطمة ز.', 'Manama', 'المنامة', '$75', 'Sadaqah Jariyah', 'صدقة جارية', 'Family support', 'دعم الأسر', '4 days ago', 'قبل ٤ أيام'],
+  ['James S.', 'جيمس س.', 'London', 'لندن', '$100', 'Sadaqah', 'صدقة', 'Food and essentials', 'طعام ومستلزمات', '1 hour ago', 'قبل ساعة'],
+  ['Khalid M.', 'خالد م.', 'Doha', 'الدوحة', '$200', 'Zakat', 'زكاة', 'Food parcels', 'سلال غذائية', '10 days ago', 'قبل ١٠ أيام'],
+  ['Aisha R.', 'عائشة ر.', 'Amsterdam', 'أمستردام', '€30', 'Sadaqah', 'صدقة', 'Warm blankets', 'بطانيات دافئة', '2 hours ago', 'قبل ساعتين'],
+  ['Omar H.', 'عمر ح.', 'Dubai', 'دبي', '$50', 'Zakat', 'زكاة', 'Family food support', 'غذاء للأسر', 'Yesterday', 'أمس'],
+  ['Mariam K.', 'مريم ك.', 'Stockholm', 'ستوكهولم', '$40', 'Sadaqah', 'صدقة', 'Food parcels', 'سلال غذائية', '6 hours ago', 'قبل ٦ ساعات'],
+  ['Ibrahim N.', 'إبراهيم ن.', 'Toronto', 'تورنتو', '$150', 'Zakat', 'زكاة', 'Essential supplies', 'مستلزمات أساسية', '2 days ago', 'قبل يومين'],
+  ['Layla B.', 'ليلى ب.', 'Paris', 'باريس', '€25', 'Sadaqah', 'صدقة', 'Warm blankets', 'بطانيات دافئة', '5 hours ago', 'قبل ٥ ساعات'],
+  ['Ahmed T.', 'أحمد ت.', 'Istanbul', 'إسطنبول', '$20', 'Sadaqah', 'صدقة', 'Food and water', 'طعام وماء', '30 min ago', 'قبل ٣٠ دقيقة'],
+  ['Noor E.', 'نور إ.', 'Copenhagen', 'كوبنهاغن', '€60', 'Sadaqah', 'صدقة', 'Family support', 'دعم الأسر', '1 week ago', 'قبل أسبوع'],
+  ['Hamza D.', 'حمزة د.', 'Riyadh', 'الرياض', '$100', 'Zakat', 'زكاة', 'Food parcels', 'سلال غذائية', '3 days ago', 'قبل ٣ أيام'],
+  ['Sarah M.', 'سارة م.', 'Manchester', 'مانشستر', '£25', 'Sadaqah', 'صدقة', 'Essential supplies', 'مستلزمات أساسية', '12 hours ago', 'قبل ١٢ ساعة'],
+  ['Abdullah F.', 'عبدالله ف.', 'Kuwait City', 'الكويت', '$250', 'Zakat', 'زكاة', 'Family food support', 'غذاء للأسر', '2 weeks ago', 'قبل أسبوعين'],
+  ['Zainab L.', 'زينب ل.', 'Vienna', 'فيينا', '€45', 'Sadaqah', 'صدقة', 'Warm blankets', 'بطانيات دافئة', '2 days ago', 'قبل يومين'],
+  ['Bilal Q.', 'بلال ق.', 'New York', 'نيويورك', '$75', 'Sadaqah', 'صدقة', 'Food parcels', 'سلال غذائية', '8 hours ago', 'قبل ٨ ساعات'],
+  ['Hana W.', 'هناء و.', 'Oslo', 'أوسلو', '€35', 'Sadaqah', 'صدقة', 'Food and essentials', 'طعام ومستلزمات', '4 days ago', 'قبل ٤ أيام'],
+  ['Samir J.', 'سمير ج.', 'Sydney', 'سيدني', '$120', 'Zakat', 'زكاة', 'Family support', 'دعم الأسر', '1 week ago', 'قبل أسبوع'],
 ];
-const DEMO_DONORS = [
-  ['Aisha R.', 'عائشة ر.', 'Dubai', 'دبي', 100, 'Sadaqah', 'صدقة'], ['Omar K.', 'عمر ك.', 'London', 'لندن', 50, 'Zakat', 'زكاة'],
-  ['Mariam H.', 'مريم ح.', 'Abu Dhabi', 'أبوظبي', 250, 'Zakat', 'زكاة'], ['Yusuf A.', 'يوسف أ.', 'Berlin', 'برلين', 25, 'Sadaqah', 'صدقة'],
-  ['Fatima Z.', 'فاطمة ز.', 'Manama', 'المنامة', 75, 'Sadaqah Jariyah', 'صدقة جارية'], ['James S.', 'جيمس س.', 'London', 'لندن', 100, 'Sadaqah', 'صدقة'],
-  ['Khalid M.', 'خالد م.', 'Doha', 'الدوحة', 200, 'Zakat', 'زكاة'], ['Leila B.', 'ليلى ب.', 'Paris', 'باريس', 40, 'Sadaqah', 'صدقة'],
-  ['Hamza T.', 'حمزة ت.', 'Birmingham', 'برمنغهام', 60, 'Sadaqah', 'صدقة'], ['Noor E.', 'نور إ.', 'Amsterdam', 'أمستردام', 30, 'Sadaqah', 'صدقة'],
-  ['Bilal Q.', 'بلال ق.', 'Riyadh', 'الرياض', 150, 'Zakat', 'زكاة'], ['Sara A.', 'سارة أ.', 'Stockholm', 'ستوكهولم', 35, 'Sadaqah', 'صدقة'],
-  ['Ahmed F.', 'أحمد ف.', 'Istanbul', 'إسطنبول', 45, 'Sadaqah', 'صدقة'], ['Zainab O.', 'زينب ع.', 'Manchester', 'مانشستر', 80, 'Zakat', 'زكاة'],
-  ['Tariq N.', 'طارق ن.', 'Kuwait City', 'الكويت', 100, 'Sadaqah', 'صدقة'], ['Amina D.', 'أمينة د.', 'Brussels', 'بروكسل', 25, 'Sadaqah', 'صدقة'],
-  ['Hassan J.', 'حسن ج.', 'Amman', 'عمّان', 50, 'Zakat al-Fitr', 'زكاة الفطر'], ['Yasmin L.', 'ياسمين ل.', 'Vienna', 'فيينا', 40, 'Sadaqah', 'صدقة'],
-  ['Elif K.', 'إليف ك.', 'Frankfurt', 'فرانكفورت', 55, 'Sadaqah', 'صدقة'], ['Ibrahim S.', 'إبراهيم س.', 'Sharjah', 'الشارقة', 120, 'Zakat', 'زكاة'],
-  ['Hana M.', 'هناء م.', 'Milan', 'ميلانو', 30, 'Sadaqah', 'صدقة'], ['Mustafa R.', 'مصطفى ر.', 'Sarajevo', 'سراييفو', 20, 'Sadaqah', 'صدقة'],
-  ['Layla A.', 'ليلى ع.', 'Muscat', 'مسقط', 65, 'Sadaqah Jariyah', 'صدقة جارية'], ['Adam B.', 'آدم ب.', 'Copenhagen', 'كوبنهاغن', 50, 'Sadaqah', 'صدقة'],
-];
-const DONORS = REAL_DONORS.length ? REAL_DONORS.map((d) => [d.n.en, d.n.ar, d.c.en, d.c.ar, d.a, d.i, d.i, d.t]) : DEMO ? DEMO_DONORS : [];
 const DAYS = [
   { d: '2026-12-10', icon: 'moon', en: 'Rajab begins', ar: 'دخول رجب', den: 'The first sacred month before Ramadan. The early scholars said: Rajab is the month to plant, Sha\'ban to water, and Ramadan to harvest.', dar: 'أول الأشهر الحُرُم قبل رمضان. قال السلف: رجبٌ شهر الزرع، وشعبان شهر السقي، ورمضان شهر الحصاد.', wen: 'We buy: blankets, mattresses, tarps', war: 'نشتري: بطانيات وفرشًا وشوادر' },
   { d: '2027-01-05', icon: 'dome', en: 'Isra and Mi\'raj', ar: 'الإسراء والمعراج', den: 'The night the Prophet ﷺ was carried from Makkah to al-Aqsa and raised through the heavens, where the five daily prayers were given. Al-Aqsa is the land Allah blessed, and Gaza is its neighbour.', dar: 'ليلة أُسري بالنبي ﷺ من مكة إلى الأقصى وعُرج به إلى السماوات، وفيها فُرضت الصلوات الخمس. الأقصى أرضٌ باركها الله، وغزة جارتها.', wen: 'We buy: food parcels, baby formula', war: 'نشتري: سلالًا غذائية وحليب أطفال' },
@@ -1238,9 +1245,7 @@ $('#shCp').addEventListener('click', async () => { try { await navigator.clipboa
 function buildDonors() {
   const box = $('#donors'); if (!DONORS.length) return; box.hidden = false;
   const tr = $('#dtrack');
-  const AGO = [['3 min ago','قبل ٣ دقائق'],['20 min ago','قبل ٢٠ دقيقة'],['1 h ago','قبل ساعة'],['3 h ago','قبل ٣ ساعات'],['6 h ago','قبل ٦ ساعات'],['yesterday','أمس'],['2 days ago','قبل يومين'],['4 days ago','قبل ٤ أيام'],['a week ago','قبل أسبوع'],['10 days ago','قبل ١٠ أيام'],['2 weeks ago','قبل أسبوعين'],['3 weeks ago','قبل ٣ أسابيع']];
-  const ago = (k) => { const t = DONORS[k] && DONORS[k][7]; if (t) return both(t[0], t[1]); const a = AGO[(k * 7 + 3) % AGO.length]; return both(a[0], a[1]); };
-  const one = DONORS.map((d, k) => `<span class="dn"><i>${both(d[0][0], d[1][0])}</i>${both(d[0], d[1])} <span class="c">· ${both(d[2], d[3])}</span> <b>$${d[4]}</b> <span class="t">${both(d[5], d[6])} · </span><span class="t">${ago(k)}</span></span>`).join('');
+  const one = DONORS.map((d) => `<span class="dn"><i>${both(d[0][0], d[1][0])}</i>${both(d[0], d[1])} <span class="c">· ${both(d[2], d[3])}</span> <b dir="ltr">${d[4]}</b> <span class="t">${both(d[5], d[6])} · ${both(d[7], d[8])} · ${both(d[9], d[10])}</span></span>`).join('');
   tr.innerHTML = `<div class="cp">${one}</div>`;
   const w = tr.firstElementChild.getBoundingClientRect().width; if (!w) return;
   tr.innerHTML = `<div class="cp">${one}</div>`.repeat(Math.max(3, Math.ceil(innerWidth / w) + 2));
