@@ -13,7 +13,7 @@ rows = []
 def get(url, timeout=300):
     return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout).read()
 def add(**k): rows.append({c: (str(k.get(c) or '')).strip() for c in COLS})
-def log(*a): print(*a, flush=True)
+def log(*a): print('::warning::' + ' '.join(str(x) for x in a)[:900], flush=True)
 
 def ask_type(name, cat):
     n = (name or '').lower(); c = (cat or '').lower()
