@@ -742,7 +742,7 @@ footer li{margin-bottom:4px;break-inside:avoid}
     <a class="logo" href="#top"><svg><use href="#star8"/></svg><b>جود</b></a>
     <span><span class="en">Gazans helping Gaza. Not a registered charity.</span><span class="ar">من غزة إلى غزة. لسنا جمعيةً مسجّلة.</span></span>
     <a href="mailto:hello@example.com" id="fEmail" dir="ltr">hello@example.com</a>
-    <a href="https://wa.me/970590000000" id="fWa" dir="ltr">WhatsApp</a>
+    <a href="https://t.me/joud_gaza" id="fTg" dir="ltr" target="_blank" rel="noopener">Telegram</a>
     <details><summary><span class="en">Photo credits</span><span class="ar">مصادر الصور</span></summary><ul id="credits"></ul></details>
   </div>
 </footer>
@@ -799,7 +799,7 @@ footer li{margin-bottom:4px;break-inside:avoid}
     <p><span class="en">Tonight your gift becomes warmth in a tent in Gaza. Send us the amount and your intention, and we'll write you a note of what it became, insha'Allah.</span><span class="ar">الليلة يصير عطاؤك دفئًا في خيمةٍ في غزة. أرسل لنا المبلغ ونيّتك، ونكتب لك ورقةً بما صار إليه، إن شاء الله.</span></p>
     <p class="vq" lang="ar">وَمَا تُنفِقُوا مِنْ خَيْرٍ فَلِأَنفُسِكُمْ</p>
     <p class="vs"><span class="en">“Whatever good you give is for your own souls.” · Al-Baqarah 2:272</span><span class="ar">البقرة ٢٧٢</span></p>
-    <div class="acts"><a class="btn give" id="tyWa" target="_blank" rel="noopener"><span class="en">Tell us on WhatsApp</span><span class="ar">أخبرنا على واتساب</span></a><button type="button" class="btn ghost" id="tyShare"><span class="en">Share with a friend</span><span class="ar">شاركها مع صديق</span></button></div>
+    <div class="acts"><a class="btn give" id="tyTg" target="_blank" rel="noopener"><span class="en">Tell us on Telegram</span><span class="ar">أخبرنا على تيليجرام</span></a><button type="button" class="btn ghost" id="tyShare"><span class="en">Share with a friend</span><span class="ar">شاركها مع صديق</span></button></div>
   </div>
 </div>
 
@@ -808,7 +808,7 @@ footer li{margin-bottom:4px;break-inside:avoid}
 {
 /* ═══════════ EDIT HERE ═══════════
    Paste each address once the wallets exist. One EVM address works on every EVM chain listed. */
-const CONTACT = { email: 'hello@example.com', whatsapp: '970590000000' };
+const CONTACT = { email: 'hello@example.com', telegram: 'joud_gaza' }; // Telegram username, without @
 const NETS = [
   { id: 'evm',  name: 'EVM chains', chains: { en: 'Ethereum · Base · BNB Chain · Polygon · Arbitrum · Optimism', ar: 'إيثريوم · Base · BNB · Polygon · Arbitrum · Optimism' }, coins: 'USDT · USDC · ETH · BNB', address: '' },
   { id: 'tron', name: 'TRON', chains: { en: 'TRC-20', ar: 'TRC-20' }, coins: 'USDT · TRX', address: '' },
@@ -969,7 +969,7 @@ $('#daysList').innerHTML = DAYS.map((x, i) => {
 
 /* credits + contact */
 $('#credits').innerHTML = CREDITS.map((c) => `<li>${esc(c[0])} · ${esc(c[1])} · ${esc(c[2])}</li>`).join('') + '<li>Wikimedia Commons</li>';
-$('#fEmail').href = 'mailto:' + CONTACT.email; $('#fEmail').textContent = CONTACT.email; $('#fWa').href = 'https://wa.me/' + CONTACT.whatsapp;
+$('#fEmail').href = 'mailto:' + CONTACT.email; $('#fEmail').textContent = CONTACT.email; $('#fTg').href = 'https://t.me/' + CONTACT.telegram; $('#tyTg').href = 'https://t.me/' + CONTACT.telegram;
 
 /* palms */
 function palm(x, h, s, flip) {
@@ -1009,7 +1009,7 @@ function mountWidget(root) {
   <div class="blk"><p class="step"><i>3</i>${both('Network', 'الشبكة')}</p><div class="nets" data-g="net">${NETS.map((n) => `<button type="button" class="net" data-v="${n.id}"><b>${esc(n.name)}</b><small>${esc(n.coins)}</small></button>`).join('')}</div>
     <div class="pay"><div class="qr" aria-hidden="true"></div><div class="addr"></div></div></div>
   <div class="blk"><div class="helpers"><button type="button" class="hbtn" data-helpers>${both('Help the helpers', 'ساعد المساعدين')}</button><span>${both('Kept apart from your gift. Only if you want to cover our fuel, phone data and transport, so nothing is ever taken from the families.', 'منفصلٌ تمامًا عن عطائك. فقط إن أردت أن تغطّي وقودنا واتصالاتنا وتنقّلنا، حتى لا يُؤخذ شيءٌ من الأسر أبدًا.')}</span></div></div>
-  <div class="blk"><p class="after">${both('After sending, message us the amount and your intention (zakat, sadaqah…). If you wish, add the name of someone you are giving on behalf of, and we will make du\'a for them.', 'بعد الإرسال، راسلنا بالمبلغ ونيّتك (زكاة، صدقة…). وإن شئت، أضِف اسم من تتصدّق عنه، وندعو له.')}</p><div class="row" style="margin-top:12px"><button type="button" class="btn gold" data-sent style="height:42px;font-size:14px">${both('I\'ve sent it', 'أرسلتُه')}</button><a class="btn ghost" data-wa style="height:42px;font-size:14px">WhatsApp</a><a class="btn ghost" data-mail style="height:42px;font-size:14px">Email</a></div></div>`;
+  <div class="blk"><p class="after">${both('After sending, message us the amount and your intention (zakat, sadaqah…). If you wish, add the name of someone you are giving on behalf of, and we will make du\'a for them.', 'بعد الإرسال، راسلنا بالمبلغ ونيّتك (زكاة، صدقة…). وإن شئت، أضِف اسم من تتصدّق عنه، وندعو له.')}</p><div class="row" style="margin-top:12px"><button type="button" class="btn gold" data-sent style="height:42px;font-size:14px">${both('I\'ve sent it', 'أرسلتُه')}</button><a class="btn ghost" data-tg target="_blank" rel="noopener" style="height:42px;font-size:14px">Telegram</a><a class="btn ghost" data-mail style="height:42px;font-size:14px">Email</a></div></div>`;
   root.addEventListener('click', (e) => {
     const b = e.target.closest('[data-v]'); if (!b) return;
     const g = b.parentElement.dataset.g; if (!g) return;
@@ -1032,7 +1032,7 @@ function renderWidget(root, keepInput) {
   const addr = $('.addr', root), qr = $('.qr', root);
   const intentLbl = state.net === 'helpers' ? ['helpers', 'support for the helpers', ''] : INTENTS.find((i) => i[0] === state.intent);
   const msg = encodeURIComponent(`Assalamu alaykum. I sent ${state.amount ? '$' + state.amount : 'a gift'} as ${intentLbl[1]} via ${n.name}.`);
-  $('[data-wa]', root).href = `https://wa.me/${CONTACT.whatsapp}?text=${msg}`;
+  const tg = $('[data-tg]', root); tg.href = `https://t.me/${CONTACT.telegram}`; tg.onclick = () => { try { navigator.clipboard.writeText(decodeURIComponent(msg)); } catch (e) {} };
   $('[data-mail]', root).href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Joud · ' + intentLbl[1])}&body=${msg}`;
   let h = `<div class="nm">${esc(n.name)}</div><div class="cs">${both(n.chains.en, n.chains.ar)}${n.coins ? ' · ' + esc(n.coins) : ''}</div>`;
   if (!n.address) {
