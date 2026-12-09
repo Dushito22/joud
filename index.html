@@ -814,10 +814,6 @@ const NETS = [
   { id: 'tron', name: 'TRON', chains: { en: 'TRC-20', ar: 'TRC-20' }, coins: 'USDT · TRX', address: '' },
   { id: 'sol',  name: 'Solana', chains: { en: 'Solana', ar: 'سولانا' }, coins: 'SOL · USDC · USDT', address: '' },
   { id: 'btc',  name: 'Bitcoin', chains: { en: 'Bitcoin network', ar: 'شبكة بيتكوين' }, coins: 'BTC', address: '' },
-  { id: 'ton',  name: 'TON', chains: { en: 'The Open Network', ar: 'شبكة TON' }, coins: 'TON · USDT', address: '' },
-  { id: 'ltc',  name: 'Litecoin', chains: { en: 'Litecoin network', ar: 'شبكة لايتكوين' }, coins: 'LTC', address: '' },
-  { id: 'xrp',  name: 'XRP', chains: { en: 'XRP Ledger', ar: 'XRP Ledger' }, coins: 'XRP', address: '', memo: '' },
-  { id: 'doge', name: 'Dogecoin', chains: { en: 'Dogecoin network', ar: 'شبكة دوجكوين' }, coins: 'DOGE', address: '' },
 ];
 const HELPERS = { name: { en: 'Helpers (separate)', ar: 'المساعدون (منفصل)' }, chains: { en: 'USDT or USDC on any EVM chain', ar: 'USDT أو USDC على أي شبكة EVM' }, address: '' };
 const ITEMS = [ // Approximate prices, between our earlier estimates and Gaza market data, Dec 2026 (Shelter Cluster Oct 2026, Good Shepherd Collective / PCBS Nov 2026, UNICEF market monitoring). Update weekly.
@@ -1197,7 +1193,7 @@ fetch('https://api.open-meteo.com/v1/forecast?latitude=31.5&longitude=34.47&hour
 
 /* asset swap: what you send ⇄ what families receive */
 {
-  const COINS = [['USDT', '#26A17B', 'tether', 1], ['USDC', '#2775CA', 'usd-coin', 1], ['BTC', '#F7931A', 'bitcoin'], ['ETH', '#627EEA', 'ethereum'], ['SOL', '#9945FF', 'solana'], ['TON', '#0098EA', 'the-open-network']];
+  const COINS = [['USDT', '#26A17B', 'tether', 1], ['USDC', '#2775CA', 'usd-coin', 1], ['BTC', '#F7931A', 'bitcoin'], ['ETH', '#627EEA', 'ethereum'], ['SOL', '#9945FF', 'solana'], ['TRX', '#EB0029', 'tron']];
   const px = { USDT: 1, USDC: 1 };
   fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,the-open-network&vs_currencies=usd').then((r) => r.json()).then((j) => { COINS.forEach((c) => { if (j[c[2]]) px[c[0]] = j[c[2]].usd; }); draw(); }).catch(() => {});
   let flipped = false, usd = 50, ci = 0; const qty = Object.fromEntries(ITEMS.map((i) => [i.icon, 0])); qty.blanket = 2; qty.box = 1;
