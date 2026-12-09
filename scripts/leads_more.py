@@ -73,6 +73,7 @@ def kind(term):
     if 'charity' in t: return 'give', 'Islamic organisation'
     return 'share', 'Mosque' if 'mosque' in t else 'Islamic organisation'
 
+LL = {'Dubai':'25.2048,55.2708','Abu Dhabi':'24.4539,54.3773','Sharjah':'25.3463,55.4209','Ajman':'25.4052,55.5136','Al Ain':'24.2075,55.7447','Doha':'25.2854,51.5310','Kuwait City':'29.3759,47.9774','Manama':'26.2235,50.5876','Muscat':'23.5880,58.3829','Riyadh':'24.7136,46.6753','Jeddah':'21.4858,39.1925','Dammam':'26.4207,50.0888','London':'51.5072,-0.1276','Birmingham':'52.4862,-1.8904','Manchester':'53.4808,-2.2426','Berlin':'52.5200,13.4050','Paris':'48.8566,2.3522','Brussels':'50.8503,4.3517','Amsterdam':'52.3676,4.9041'}
 def serpapi():
     key = os.environ.get('SERPAPI_KEY')
     if not key: log('serpapi: no key, skipped'); return
@@ -81,7 +82,7 @@ def serpapi():
     for city in GULF + ['London', 'Birmingham', 'Manchester', 'Berlin', 'Paris', 'Brussels', 'Amsterdam']:
         for term in terms:
             if used >= cap: log('serpapi cap', used); return
-            url = 'https://serpapi.com/search.json?' + urllib.parse.urlencode({'engine': 'google_maps', 'type': 'search', 'q': f'{term} in {city}', 'hl': 'en', 'api_key': key})
+            url = 'https://serpapi.com/search.json?' + urllib.parse.urlencode({'engine': 'google_maps', 'type': 'search', 'q': term, 'll': f'@{LL[city]},12z', 'hl': 'en', 'api_key': key})
             try: d = json.loads(urllib.request.urlopen(url, timeout=90).read())
             except Exception as e: log('serpapi err', city, term, getattr(e, 'read', lambda: b'')()[:300]); return
             used += 1
@@ -96,6 +97,17 @@ def serpapi():
 def apify():
     tok = os.environ.get('APIFY_TOKEN')
     if not tok: log('apify: no token, skipped'); return
+    if os.environ.get('APIFY_REUSE'):
+        runs = json.loads(urllib.request.urlopen(f'https://api.apify.com/v2/acts/compass~crawler-google-places/runs?token={tok}&desc=1&limit=30', timeout=60).read())['data']['items']
+        n = 0
+        for rn in runs:
+            if rn.get('status') not in ('SUCCEEDED', 'TIMED-OUT', 'ABORTED'): continue
+            items = json.loads(urllib.request.urlopen(f"https://api.apify.com/v2/datasets/{rn['defaultDatasetId']}/items?token={tok}&clean=1&format=json", timeout=120).read())
+            for p in items:
+                st = (p.get('searchString') or '').lower(); a, t = kind(st)
+                add(ask=a, type=t, country=p.get('countryCode', ''), city=p.get('city') or '', name=p.get('title', ''), phone=p.get('phone', ''),
+                    website=p.get('website', ''), address=p.get('address', ''), source='Google Maps (via Apify)', osm=p.get('url', '')); n += 1
+        log('apify reused places', n, 'from runs', len(runs)); save(); return
     terms = ['mosque', 'islamic center', 'hajj umrah agency', 'halal butcher', 'islamic charity']
     per = int(os.environ.get('APIFY_PER_SEARCH', '18')); total = 0
     for city in GULF:
