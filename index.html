@@ -540,15 +540,31 @@ html[lang=ar] .sw-amt input{font-weight:700;font-size:40px}
 .letter .lstamp{position:absolute;top:-12px;inset-inline-start:22px;font:700 11px var(--f);letter-spacing:.06em;color:#F4EBD3;background:var(--clay);padding:5px 10px;border-radius:6px;transform:rotate(-3deg)}
 .tk.ghost{background:rgba(239,231,214,.06);color:var(--ivory);border:1px dashed rgba(242,237,225,.25);-webkit-mask:none;mask:none;display:grid;place-items:center;text-align:center;min-height:360px;padding:28px}
 .tk.ghost p{color:var(--ivory2)}
+.nhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(30px,5vw,70px);align-items:center}
+.pswap{position:relative;height:470px;perspective:1400px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pol{position:absolute;left:50%;top:50%;width:min(360px,82vw);margin-left:calc(min(360px,82vw)/-2);margin-top:-215px;background:#F6F1E6;padding:14px 14px 0;border-radius:3px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 28px 50px -18px rgba(0,0,0,.65),0 6px 14px rgba(0,0,0,.25);transition:transform .9s cubic-bezier(.22,.9,.24,1),opacity .6s,filter .6s;will-change:transform}
+.pol::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E")}
+.pol img{display:block;width:100%;aspect-ratio:6/5;object-fit:cover;background:#222;filter:contrast(1.02)}
+.pol figcaption{font-family:"Caveat",cursive;font-size:24px;line-height:1.1;color:#2A2F3A;text-align:center;padding:12px 6px 18px;min-height:64px;display:grid;place-items:center}
+html[lang=ar] .pol figcaption{font-family:"Aref Ruqaa",serif;font-size:20px}
+.pol .tape{position:absolute;top:-12px;left:50%;width:96px;height:26px;margin-left:-48px;background:rgba(230,215,170,.55);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.pswap-hint{text-align:center;font-size:12px;color:var(--mute);margin-top:8px}
+@media (max-width:900px){.nhead{grid-template-columns:1fr}.pswap{height:440px;margin-top:10px}.pol{width:min(300px,78vw);margin-left:calc(min(300px,78vw)/-2);margin-top:-190px}.pol figcaption{font-size:21px;min-height:56px}}
 @media (max-width:980px){.tix{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.tix{grid-template-columns:1fr}}
 </style>
 <section class="sec notes" id="notes" aria-labelledby="nt-h">
   <div class="w">
-    <div data-r>
+    <div class="nhead">
+      <div data-r>
       <span class="lbl"><svg><use href="#star8"/></svg><span class="en">Notes from the ground</span><span class="ar">أوراقٌ من الميدان</span></span>
       <h2 class="t" id="nt-h"><span class="en">Where it went, <b>as we carry it.</b></span><span class="ar">إلى أين ذهب، <b>ونحن نحمله.</b></span></h2>
       <p class="lead"><span class="en">Markets here run on cash, so there are rarely printed bills. Instead we write a short note for each delivery, with a photo when it is safe to take one.</span><span class="ar">الأسواق هنا تعمل بالنقد، فنادرًا ما توجد فواتير مطبوعة. لذلك نكتب ورقةً قصيرة لكل توزيعة، مع صورةٍ حين يكون التصوير آمنًا.</span></p>
+    </div>
+      <div data-r>
+        <div class="pswap" id="pswap" role="region" aria-label="Photos from the team"></div>
+        <div class="pswap-hint"><span class="en">Illustrative photos · tap for the next one</span><span class="ar">صور توضيحية · اضغط للصورة التالية</span></div>
+      </div>
     </div>
     <div class="tix" id="tix"></div>
   </div>
@@ -1280,6 +1296,39 @@ function setLang(l) {
 }
 $$('[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
 setLang(lang);
+
+// polaroid card swap
+const POLS = [
+  ['img/pol-team.webp', 'The team, Gaza City', 'الفريق، مدينة غزة'],
+  ['img/pol-blanket.webp', 'Blankets going out before the rain', 'بطانيات قبل المطر'],
+  ['img/pol-food.webp', 'Food parcels, hand to hand', 'سلال غذائية، من يدٍ إلى يد'],
+  ['img/pol-rubble.webp', 'On the way to the next family', 'في الطريق إلى الأسرة التالية'],
+  ['img/pol-flag.webp', 'Still here. Still standing.', 'ما زلنا هنا، صامدين'],
+];
+(function () {
+  const box = $('#pswap'); if (!box) return;
+  box.innerHTML = POLS.map((p, i) => `<figure class="pol"><span class="tape"></span><img src="${p[0]}" alt="" loading="lazy" decoding="async"><figcaption>${both(p[1], p[2])}</figcaption></figure>`).join('');
+  const cards = [...box.children]; let order = cards.map((_, i) => i), timer;
+  const rot = [-3, 4, -6, 2, -1];
+  const place = () => order.forEach((ci, pos) => {
+    const c = cards[ci];
+    c.style.zIndex = cards.length - pos;
+    c.style.transform = `translate(${pos * 14}px, ${pos * -12}px) rotate(${rot[ci] + pos * 1.5}deg) scale(${1 - pos * 0.045})`;
+    c.style.filter = pos ? `brightness(${1 - pos * 0.08})` : 'none';
+    c.style.opacity = pos > 3 ? 0 : 1;
+  });
+  const next = () => {
+    const front = cards[order[0]];
+    front.style.transform = `translate(0, 140px) rotate(${rot[order[0]] - 8}deg) scale(.96)`; front.style.opacity = .0;
+    setTimeout(() => { order.push(order.shift()); place(); }, 380);
+  };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const start = () => { clearInterval(timer); if (!reduce) timer = setInterval(next, 4200); };
+  box.addEventListener('click', () => { next(); start(); });
+  box.addEventListener('mouseenter', () => clearInterval(timer)); box.addEventListener('mouseleave', start);
+  place(); start();
+})();
+
 }
 </script>
 </body>
