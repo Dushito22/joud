@@ -165,11 +165,11 @@ html[lang=ar] .hero h1 b{color:var(--gold2)}
 
 <!-- ═════════ Engraved marquee ═════════ -->
 <style>
-.wall{direction:ltr;position:relative;overflow:hidden;background:#072A1F;border-block:1px solid rgba(200,164,86,.35);padding:9px 0}
+.wall{direction:ltr;position:relative;overflow:hidden;background:#072A1F;border-block:1px solid rgba(200,164,86,.35);padding:3px 0}
 .wall::before{content:"";position:absolute;inset:0;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E")}
-.track{display:flex;gap:34px;width:max-content;direction:rtl;will-change:transform;backface-visibility:hidden}
+.track{display:flex;gap:26px;width:max-content;direction:rtl;will-change:transform;backface-visibility:hidden}
 
-.track span{font-family:var(--q);font-weight:700;font-size:clamp(17px,1.6vw,22px);line-height:1.7;white-space:nowrap;color:#E2C27A;background:linear-gradient(180deg,#F6E3A8 10%,#DDB866 50%,#B8913F 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.track span{font-family:var(--q);font-weight:700;font-size:clamp(14px,1.15vw,17px);line-height:1.6;white-space:nowrap;color:#E2C27A;background:linear-gradient(180deg,#F6E3A8 10%,#DDB866 50%,#B8913F 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .track i{align-self:center;width:9px;height:9px;color:var(--gold);opacity:.8;flex:none}.track i svg{width:9px;height:9px}
 
 </style>
@@ -223,6 +223,8 @@ html[lang=ar] .stat b{font-weight:700;font-size:46px}
     </div>
   </div>
 </section>
+
+<div class="donors" data-off="6" hidden aria-label="مِنْ أَهْلِ الْخَيْر"><div class="dhead">مِنْ أَهْلِ الْخَيْر</div><div class="dtrack"></div></div>
 
 <!-- ═════════ Then and now ═════════ -->
 <style>
@@ -382,6 +384,8 @@ html[lang=ar] .card p{font-size:16px;line-height:1.9}
   </div>
 </section>
 <div class="kilim" aria-hidden="true"></div>
+
+<div class="donors" data-off="12" hidden aria-label="مِنْ أَهْلِ الْخَيْر"><div class="dhead">مِنْ أَهْلِ الْخَيْر</div><div class="dtrack"></div></div>
 
 <!-- ═════════ What it becomes ═════════ -->
 <style>
@@ -603,23 +607,28 @@ html[lang=ar] .clock b{font-weight:700}
 
 <!-- ═════════ Donor line ═════════ -->
 <style>
-.donors{direction:ltr;position:relative;overflow:hidden;background:#062219;border-block:1px solid rgba(200,164,86,.28);padding:12px 0}
-.donors::before,.donors::after{content:"";position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}
+.donors{direction:ltr;position:relative;overflow:hidden;background:#062219;border-block:1px solid rgba(200,164,86,.28);padding:5px 0 6px}
+.donors::before,.donors::after{content:"";position:absolute;top:0;bottom:0;width:70px;z-index:2;pointer-events:none}
 .donors::before{left:0;background:linear-gradient(90deg,#062219,transparent)}.donors::after{right:0;background:linear-gradient(-90deg,#062219,transparent)}
+.dhead{text-align:center;margin:0 0 4px;font-family:var(--q);font-size:15px;line-height:1.2;color:var(--gold2)}
 .dtrack{display:flex;width:max-content;will-change:transform}
-.dtrack .cp{display:flex;gap:12px;padding-inline-end:12px;flex:none}
-.dn{display:inline-flex;align-items:center;gap:10px;height:36px;padding:0 14px 0 6px;border-radius:999px;background:rgba(242,237,225,.05);border:1px solid rgba(242,237,225,.08);white-space:nowrap;font-size:13.5px;color:var(--ivory)}
-.dn i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;color:var(--emInk);background:var(--em)}
-.dn .c{color:var(--ivory2)}html[lang=ar] .dn{direction:rtl;font-size:14.5px}
+.dtrack .cp{display:flex;gap:10px;padding-inline-end:10px;flex:none}
+.dn{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px 0 4px;border-radius:999px;background:rgba(242,237,225,.05);border:1px solid rgba(242,237,225,.08);white-space:nowrap;font-size:12.5px;color:var(--ivory)}
+.dn i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;color:var(--emInk);background:var(--em)}
+.dn .c{color:var(--ivory2)}html[lang=ar] .dn{direction:rtl;font-size:13.5px}
 .dn b{color:var(--gold2);font-weight:700}
-.dn .t{font-size:11.5px;color:var(--mute)}
+.dn .t{font-size:11px;color:var(--mute)}
 .donors[hidden]{display:none}
-.dhead{display:flex;justify-content:center;align-items:baseline;gap:12px;margin:0 0 10px;direction:rtl}
-.dhead .dar{font-family:var(--q);font-size:22px;color:var(--gold2);line-height:1}
-.dhead .den{direction:ltr;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.dhead .den::before{content:"";display:inline-block;width:18px;height:1px;background:rgba(200,164,86,.5);vertical-align:middle;margin-inline-end:10px}
+@media (max-width:640px){
+  .donors{padding:4px 0 5px}.dhead{font-size:13px;margin-bottom:3px}
+  .donors::before,.donors::after{width:28px}
+  .dtrack .cp{gap:7px;padding-inline-end:7px}
+  .dn{height:25px;gap:6px;padding:0 9px 0 3px;font-size:11px}html[lang=ar] .dn{font-size:12px}
+  .dn i{width:18px;height:18px;font-size:9.5px}
+  .dn .t{font-size:9.5px}.dn .t .pp{display:none}
+}
 </style>
-<div class="donors" id="donors" hidden aria-label="People of generosity"><div class="dhead"><span class="dar">مِنْ أَهْلِ الْخَيْر</span><span class="den">People of generosity</span></div><div class="dtrack" id="dtrack"></div></div>
+<div class="donors" data-off="0" hidden aria-label="مِنْ أَهْلِ الْخَيْر"><div class="dhead">مِنْ أَهْلِ الْخَيْر</div><div class="dtrack"></div></div>
 
 <!-- ═════════ Days ahead ═════════ -->
 <style>
@@ -903,7 +912,7 @@ const star = '<i><svg viewBox="0 0 24 24" width="16" height="16"><use href="#sta
 const wallHtml = WALL.map((t) => `<span lang="ar">${esc(t)}</span>`).join(star) + star;
 {
   /* seamless ticker: enough copies to cover the screen twice, moves one copy-width, never shows a gap */
-  const tr = $('#track'); tr.innerHTML = `<div class="cp" style="display:flex;gap:34px;flex:none;padding-inline-end:34px">${wallHtml}</div>`;
+  const tr = $('#track'); tr.innerHTML = `<div class="cp" style="display:flex;gap:26px;flex:none;padding-inline-end:26px">${wallHtml}</div>`;
   let anim;
   const build = () => {
     const one = tr.firstElementChild, w = one.getBoundingClientRect().width; if (!w) return;
@@ -1243,16 +1252,21 @@ $('#shCp').addEventListener('click', async () => { try { await navigator.clipboa
 
 /* donor line */
 function buildDonors() {
-  const box = $('#donors'); if (!DONORS.length) return; box.hidden = false;
-  const tr = $('#dtrack');
-  const one = DONORS.map((d) => `<span class="dn"><i>${both(d[0][0], d[1][0])}</i>${both(d[0], d[1])} <span class="c">· ${both(d[2], d[3])}</span> <b dir="ltr">${d[4]}</b> <span class="t">${both(d[5], d[6])} · ${both(d[7], d[8])} · ${both(d[9], d[10])}</span></span>`).join('');
-  tr.innerHTML = `<div class="cp">${one}</div>`;
-  const w = tr.firstElementChild.getBoundingClientRect().width; if (!w) return;
-  tr.innerHTML = `<div class="cp">${one}</div>`.repeat(Math.max(3, Math.ceil(innerWidth / w) + 2));
-  tr._a?.cancel();
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  tr._a = tr.animate([{ transform: 'translate3d(0,0,0)' }, { transform: `translate3d(${-w}px,0,0)` }], { duration: (w / 45) * 1000, iterations: Infinity });
-  box.onmouseenter = () => tr._a.pause(); box.onmouseleave = () => tr._a.play();
+  if (!DONORS.length) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $$('.donors').forEach((box) => {
+    box.hidden = false;
+    const tr = box.querySelector('.dtrack'), off = +box.dataset.off % DONORS.length;
+    const list = DONORS.slice(off).concat(DONORS.slice(0, off));
+    const one = list.map((d) => `<span class="dn"><i>${both(d[0][0], d[1][0])}</i>${both(d[0], d[1])} <span class="c">· ${both(d[2], d[3])}</span> <b dir="ltr">${d[4]}</b> <span class="t">${both(d[5], d[6])}<span class="pp"> · ${both(d[7], d[8])}</span> · ${both(d[9], d[10])}</span></span>`).join('');
+    tr.innerHTML = `<div class="cp">${one}</div>`;
+    const w = tr.firstElementChild.getBoundingClientRect().width; if (!w) return;
+    tr.innerHTML = `<div class="cp">${one}</div>`.repeat(Math.max(3, Math.ceil(innerWidth / w) + 2));
+    tr._a?.cancel();
+    if (reduce) return;
+    tr._a = tr.animate([{ transform: 'translate3d(0,0,0)' }, { transform: `translate3d(${-w}px,0,0)` }], { duration: (w / 40) * 1000, iterations: Infinity });
+    box.onmouseenter = () => tr._a.pause(); box.onmouseleave = () => tr._a.play();
+  });
 }
 (document.fonts?.ready || Promise.resolve()).then(buildDonors);
 
