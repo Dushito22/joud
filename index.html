@@ -836,8 +836,8 @@ const COINS = [
   { id: 'USDC', c: '#2775CA', en: 'USD Coin', ar: 'USD Coin', nets: ['base', 'sol', 'eth', 'polygon', 'arb', 'bsc', 'op'] },
   { id: 'BTC', c: '#F7931A', en: 'Bitcoin', ar: 'بيتكوين', nets: ['btc'] },
   { id: 'ETH', c: '#627EEA', en: 'Ether', ar: 'إيثر', nets: ['eth', 'base', 'arb', 'op'] },
-  { id: 'SOL', c: '#9945FF', en: 'Solana', ar: 'سولانا', nets: ['sol'] },
-  { id: 'TRX', c: '#EB0029', en: 'TRON', ar: 'ترون', nets: ['tron'] },
+  { id: 'SOL', c: '#9945FF', en: 'Solana', ar: 'سولانا', nets: ['sol'], tokens: ['SOL', 'USDT', 'USDC'] },
+  { id: 'TRX', c: '#EB0029', en: 'TRON', ar: 'ترون', nets: ['tron'], tokens: ['TRX', 'USDT'] },
 ];
 const ITEMS = [ // Approximate prices, between our earlier estimates and Gaza market data, Dec 2026 (Shelter Cluster Oct 2026, Good Shepherd Collective / PCBS Nov 2026, UNICEF market monitoring). Update weekly.
   { p: 40, icon: 'blanket', en: 'Thermal blanket', ar: 'بطانية حرارية', den: 'A child warm all winter', dar: 'دفءٌ لطفلٍ طوال الشتاء' },
@@ -1012,7 +1012,7 @@ const INTENTS = [
   ['sadaqah', 'Sadaqah', 'صدقة'], ['zakat', 'Zakat', 'زكاة'], ['jariyah', 'Jariyah', 'صدقة جارية'], ['fitr', 'Zakat al-Fitr', 'زكاة الفطر'], ['fidya', 'Fidya / Kaffarah', 'فدية / كفّارة'],
 ];
 const AMTS = [10, 25, 50, 100, 250];
-const state = { intent: 'sadaqah', amount: 25, coin: 'USDT', net: 'tron', helpers: false };
+const state = { intent: 'sadaqah', amount: 25, coin: 'USDT', token: 'USDT', net: 'tron', helpers: false };
 const widgets = [];
 function becomes(a) {
   if (!a) return both('Any amount helps. Even half a date.', 'أي مبلغ يُعين. ولو بشقّ تمرة.');
@@ -1031,7 +1031,7 @@ function mountWidget(root) {
   <div class="blk"><p class="step"><i>1</i>${both('Your intention', 'نيّتك')}</p><div class="row" data-g="intent">${INTENTS.map(([k, en, ar]) => `<button type="button" class="chip" data-v="${k}">${both(en, ar)}</button>`).join('')}</div></div>
   <div class="blk"><p class="step"><i>2</i>${both('Amount in USD', 'المبلغ بالدولار')}</p><div class="row" data-g="amount">${AMTS.map((a) => `<button type="button" class="chip" data-v="${a}">$${a}</button>`).join('')}<label class="fld" style="width:120px;height:40px;border-radius:999px"><span>$</span><input type="number" inputmode="decimal" min="1" placeholder="${lang === 'ar' ? 'آخر' : 'Other'}" aria-label="Other amount"></label></div><div class="becomes" aria-live="polite"></div></div>
   <div class="blk"><p class="step"><i>3</i>${both('What are you sending?', 'ماذا سترسل؟')}</p><div class="coins" data-g="coin">${COINS.map((k) => `<button type="button" class="coin" data-v="${k.id}"><i style="--c:${k.c}">${k.id[0]}</i><b>${k.id}</b><small>${both(k.en, k.ar)}</small></button>`).join('')}</div>
-    <div class="netpick"><label><span class="nl">${both('Network', 'الشبكة')}</span><select class="nsel" aria-label="Network"></select></label><p class="nhelp">${both('Pick the same network your wallet or exchange shows on its send or withdraw screen.', 'اختر الشبكة نفسها التي تظهر في محفظتك أو منصّتك عند الإرسال أو السحب.')}</p></div>
+    <div class="netpick"><label><span class="nl"></span><select class="nsel" aria-label="Network"></select></label><p class="nhelp"></p></div>
     <div class="pay"><div class="qr" aria-hidden="true"></div><div class="addr"></div></div></div>
   <div class="blk"><div class="helpers"><button type="button" class="hbtn" data-helpers>${both('Help the helpers', 'ساعد المساعدين')}</button><span>${both('Kept apart from your gift. Only if you want to cover our fuel, phone data and transport, so nothing is ever taken from the families.', 'منفصلٌ تمامًا عن عطائك. فقط إن أردت أن تغطّي وقودنا واتصالاتنا وتنقّلنا، حتى لا يُؤخذ شيءٌ من الأسر أبدًا.')}</span></div></div>
   <div class="blk"><p class="after">${both('After sending, message us the amount and your intention (zakat, sadaqah…). If you wish, add the name of someone you are giving on behalf of, and we will make du\'a for them.', 'بعد الإرسال، راسلنا بالمبلغ ونيّتك (زكاة، صدقة…). وإن شئت، أضِف اسم من تتصدّق عنه، وندعو له.')}</p><div class="row" style="margin-top:12px"><button type="button" class="btn gold" data-sent style="height:42px;font-size:14px">${both('I\'ve sent it', 'أرسلتُه')}</button><a class="btn ghost" data-tg target="_blank" rel="noopener" style="height:42px;font-size:14px">Telegram</a><a class="btn ghost" data-mail style="height:42px;font-size:14px">Email</a></div></div>`;
@@ -1039,12 +1039,12 @@ function mountWidget(root) {
     const b = e.target.closest('[data-v]'); if (!b) return;
     const g = b.parentElement.dataset.g; if (!g) return;
     state[g] = g === 'amount' ? +b.dataset.v : b.dataset.v;
-    if (g === 'coin') { state.net = COINS.find((k) => k.id === state.coin).nets.filter((x) => !state.helpers || EVMNETS.includes(x))[0]; fixNet(); }
+    if (g === 'coin') { state.token = state.coin; state.net = COINS.find((k) => k.id === state.coin).nets.filter((x) => !state.helpers || EVMNETS.includes(x))[0]; fixNet(); }
     if (g === 'amount') $$('input', root).forEach((i) => { if (i.closest('[data-g=amount]')) i.value = ''; });
     renderAll();
   });
   $('[data-helpers]', root).addEventListener('click', () => { state.helpers = !state.helpers; fixNet(); renderAll(); $('.pay', root).scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
-  $('.nsel', root).addEventListener('change', (e) => { state.net = e.target.value; renderAll(); });
+  $('.nsel', root).addEventListener('change', (e) => { if (COINS.find((k) => k.id === state.coin).tokens) state.token = e.target.value; else state.net = e.target.value; renderAll(); });
   $('[data-g=amount] input', root).addEventListener('input', (e) => { const v = parseFloat(e.target.value); state.amount = v > 0 ? v : 0; renderAll(true); });
   widgets.push(root);
 }
@@ -1057,16 +1057,29 @@ function renderWidget(root, keepInput) {
   $('[data-helpers]', root).setAttribute('aria-pressed', H);
   $('.becomes', root).innerHTML = becomes(state.amount);
   const nets = coin.nets.filter((x) => !H || EVMNETS.includes(x));
-  const sel = $('.nsel', root); sel.innerHTML = nets.map((x) => `<option value="${x}"${x === state.net ? ' selected' : ''}>${NETNAMES[x][lang === 'ar' ? 1 : 0]}${x === 'tron' ? (lang === 'ar' ? ' · الأقل رسومًا' : ' · lowest fees') : ''}</option>`).join('');
-  $('.netpick', root).hidden = nets.length < 2;
+  const sel = $('.nsel', root);
+  if (coin.tokens && !H) {
+    if (!coin.tokens.includes(state.token)) state.token = coin.id;
+    sel.innerHTML = coin.tokens.map((t) => `<option value="${t}"${t === state.token ? ' selected' : ''}>${t} ${lang === 'ar' ? 'على' : 'on'} ${NETNAMES[state.net][lang === 'ar' ? 1 : 0]}</option>`).join('');
+    $('.nl', root).innerHTML = both('Coin', 'العملة');
+    $('.nhelp', root).innerHTML = both(`Same address for ${coin.tokens.join(', ')} on ${NETNAMES[state.net][0]}. Just make sure you pick ${NETNAMES[state.net][0]} when you send.`, `العنوان نفسه لـ ${coin.tokens.join('، ')} على ${NETNAMES[state.net][1]}. فقط تأكّد من اختيار شبكة ${NETNAMES[state.net][1]} عند الإرسال.`);
+    $('.netpick', root).hidden = false;
+  } else {
+    if (!coin.tokens) state.token = coin.id;
+    sel.innerHTML = nets.map((x) => `<option value="${x}"${x === state.net ? ' selected' : ''}>${NETNAMES[x][lang === 'ar' ? 1 : 0]}${x === 'tron' ? (lang === 'ar' ? ' · الأقل رسومًا' : ' · lowest fees') : ''}</option>`).join('');
+    $('.nl', root).innerHTML = both('Network', 'الشبكة');
+    $('.nhelp', root).innerHTML = both('Pick the same network your wallet or exchange shows on its send or withdraw screen.', 'اختر الشبكة نفسها التي تظهر في محفظتك أو منصّتك عند الإرسال أو السحب.');
+    $('.netpick', root).hidden = nets.length < 2;
+  }
+  const tok = state.token;
   const address = walletFor(state.net, H), netName = NETNAMES[state.net];
   const addr = $('.addr', root), qr = $('.qr', root);
   const intentLbl = H ? ['helpers', 'support for the helpers', ''] : INTENTS.find((i) => i[0] === state.intent);
-  const msg = encodeURIComponent(`Assalamu alaykum. I sent ${state.amount ? '$' + state.amount : 'a gift'} as ${intentLbl[1]} in ${coin.id} on ${netName[0]}.`);
+  const msg = encodeURIComponent(`Assalamu alaykum. I sent ${state.amount ? '$' + state.amount : 'a gift'} as ${intentLbl[1]} in ${tok} on ${netName[0]}.`);
   const tg = $('[data-tg]', root); tg.href = `https://t.me/${CONTACT.telegram}`; tg.onclick = () => { try { navigator.clipboard.writeText(decodeURIComponent(msg)); } catch (e) {} };
   $('[data-mail]', root).href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Joud · ' + intentLbl[1])}&body=${msg}`;
-  let h = `<div class="nm">${H ? both('Help the helpers · ', 'ساعد المساعدين · ') : ''}${coin.id} <span class="on">${both('on', 'على')}</span> ${both(netName[0], netName[1])}</div>`;
-  h += `<code>${esc(address)}</code><div class="acts"><button type="button" class="btn give cp">${both('Copy address', 'نسخ العنوان')}</button><button type="button" class="btn gold" data-sent>${both('I\'ve sent it', 'أرسلتُه')}</button></div><div class="warn">${both(`Send only ${coin.id} on ${netName[0]} to this address.`, `أرسل ${coin.id} فقط على شبكة ${netName[1]} إلى هذا العنوان.`)}</div>`;
+  let h = `<div class="nm">${H ? both('Help the helpers · ', 'ساعد المساعدين · ') : ''}${tok} <span class="on">${both('on', 'على')}</span> ${both(netName[0], netName[1])}</div>`;
+  h += `<code>${esc(address)}</code><div class="acts"><button type="button" class="btn give cp">${both('Copy address', 'نسخ العنوان')}</button><button type="button" class="btn gold" data-sent>${both('I\'ve sent it', 'أرسلتُه')}</button></div><div class="warn">${both(`Send only ${tok} on ${netName[0]} to this address.`, `أرسل ${tok} فقط على شبكة ${netName[1]} إلى هذا العنوان.`)}</div>`;
   if (window.qrcode) { const q = qrcode(0, 'M'); q.addData(address); q.make(); qr.innerHTML = q.createSvgTag({ cellSize: 3, margin: 0, scalable: true }); }
   addr.innerHTML = h;
   const cp = $('.cp', addr);
