@@ -22,9 +22,11 @@ def mib():
             ph = re.search(r'(\+?44[\d\s]{9,13}|0\d{2,4}[\s-]?\d{3,4}[\s-]?\d{3,4})', txt)
             web = re.search(r'(https?://\S+|www\.\S+)', txt)
             em = re.search(r'[\w.+-]+@[\w-]+\.[\w.]+', txt)
-            name = re.sub(r'\s*[\[(].*$', '', r[2]).strip(' *?"')
+            body = re.sub(r'^[*?]?\[[^\]]*\]', '', r[2]).strip()
+            name = body.split('. ')[0].strip(' *?"')
+            town = (r[3].split(',')[-2] if len(r) > 3 and r[3].count(',') >= 1 else '').strip()
             if not name: continue
-            add(ask='share', type='Mosque', country='GB', name=name, phone=ph.group(1) if ph else '', website=web.group(1) if web else '', email=em.group(0) if em else '',
+            add(ask='share', type='Mosque', country='GB', city=town, name=name, phone=ph.group(1) if ph else '', website=web.group(1) if web else '', email=em.group(0) if em else '',
                 address=txt[:200], source='MuslimsInBritain directory', osm=f'https://www.google.com/maps?q={r[1]},{r[0]}')
             n += 1
         log('mib rows', n)
