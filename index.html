@@ -753,7 +753,7 @@ footer li{margin-bottom:4px;break-inside:avoid}
   <div class="w">
     <a class="logo" href="#top"><svg><use href="#star8"/></svg><b>جود</b></a>
     <span><span class="en">Gazans helping Gaza. Not a registered charity.</span><span class="ar">من غزة إلى غزة. لسنا جمعيةً مسجّلة.</span></span>
-    <a href="mailto:hello@example.com" id="fEmail" dir="ltr">hello@example.com</a>
+    <a href="mailto:joudgaza@proton.me" id="fEmail" dir="ltr">joudgaza@proton.me</a>
     <details><summary><span class="en">Photo credits</span><span class="ar">مصادر الصور</span></summary><ul id="credits"></ul></details>
   </div>
 </footer>
@@ -797,6 +797,18 @@ footer li{margin-bottom:4px;break-inside:avoid}
 .ty .x{position:absolute;top:14px;inset-inline-end:10px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);background:rgba(4,26,19,.6);display:grid;place-items:center;color:var(--ivory)}
 .spark{position:absolute;top:-10px;width:8px;height:8px;color:var(--gold2);pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:0}}
+.ty{overflow-y:auto}
+.ty .note{margin:16px auto 0;max-width:360px;display:grid;gap:8px;text-align:start}
+.ty .note .nrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ty .note input,.ty .note textarea{width:100%;box-sizing:border-box;border-radius:12px;border:1px solid var(--line2);background:rgba(2,18,13,.55);color:var(--ivory);font:inherit;font-size:13.5px;padding:10px 12px;resize:vertical}
+.ty .note input{height:40px}.ty .note textarea{min-height:70px;line-height:1.5}
+.ty .note input::placeholder,.ty .note textarea::placeholder{color:var(--mute)}
+.ty .note input:focus,.ty .note textarea:focus{outline:none;border-color:var(--em)}
+.ty .note .btn{height:42px;font-size:14px;justify-self:center;min-width:140px}
+.ty .note .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.ty .note .nmsg{margin:0;text-align:center;font-size:13px;color:var(--gold2);min-height:1px}
+@media (max-width:460px){.ty .note .nrow{grid-template-columns:1fr}.ty .card2{padding-top:54px}}
+
 </style>
 <div class="ty" id="ty" aria-hidden="true">
   <div class="bg" data-tyclose></div>
@@ -807,10 +819,17 @@ footer li{margin-bottom:4px;break-inside:avoid}
     <p class="jz" lang="ar">جَزَاكَ اللَّهُ خَيْرًا</p>
     <p class="tq" lang="ar">تَقَبَّلَ اللَّهُ مِنْكَ</p>
     <h3 id="ty-h"><span class="en">May Allah accept it from you, and multiply it seven hundred times.</span><span class="ar">تقبّل الله منك، وضاعفه لك سبعمئة ضعف.</span></h3>
-    <p><span class="en">Tonight your gift becomes warmth in a tent in Gaza. Send us the amount and your intention, and we'll write you a note of what it became, insha'Allah.</span><span class="ar">الليلة يصير عطاؤك دفئًا في خيمةٍ في غزة. أرسل لنا المبلغ ونيّتك، ونكتب لك ورقةً بما صار إليه، إن شاء الله.</span></p>
+    <p><span class="en">Tonight your gift becomes warmth for a family in Gaza. Leave us a few words if you like, and we will write back to tell you what it became, insha'Allah.</span><span class="ar">الليلة يصير عطاؤك دفئًا لأسرةٍ في غزة. اترك لنا كلماتٍ إن شئت، وسنكتب لك بما صار إليه عطاؤك، إن شاء الله.</span></p>
+    <form class="note" id="noteForm" novalidate>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+      <div class="nrow"><input name="name" maxlength="60" autocomplete="name" data-ph-en="Your name (optional)" data-ph-ar="اسمك (اختياري)"><input name="email" type="email" maxlength="120" autocomplete="email" data-ph-en="Email, for a thank-you note" data-ph-ar="بريدك، لنرسل لك رسالة شكر"></div>
+      <textarea name="message" rows="3" maxlength="600" data-ph-en="A few words, a du'a, or a name you are giving on behalf of" data-ph-ar="كلمات، دعاء، أو اسم من تتصدّق عنه"></textarea>
+      <button type="submit" class="btn give"><span class="en">Send</span><span class="ar">أرسل</span></button>
+      <p class="nmsg" aria-live="polite"></p>
+    </form>
     <p class="vq" lang="ar">وَمَا تُنفِقُوا مِنْ خَيْرٍ فَلِأَنفُسِكُمْ</p>
     <p class="vs"><span class="en">“Whatever good you give is for your own souls.” · Al-Baqarah 2:272</span><span class="ar">البقرة ٢٧٢</span></p>
-    <div class="acts"><a class="btn give" id="tyMail"><span class="en">Email us</span><span class="ar">راسلنا بالبريد</span></a><button type="button" class="btn ghost" id="tyShare"><span class="en">Share with a friend</span><span class="ar">شاركها مع صديق</span></button></div>
+    <div class="acts"><button type="button" class="btn ghost" id="tyShare"><span class="en">Share with a friend</span><span class="ar">شاركها مع صديق</span></button></div>
   </div>
 </div>
 
@@ -819,7 +838,8 @@ footer li{margin-bottom:4px;break-inside:avoid}
 {
 /* ═══════════ EDIT HERE ═══════════
    Paste each address once the wallets exist. One EVM address works on every EVM chain listed. */
-const CONTACT = { email: 'hello@example.com' };
+const CONTACT = { email: 'joudgaza@proton.me' };
+const GAS_URL = ''; // Google Apps Script web app URL (apps-script/Code.gs). Empty = notes open the donor's email app instead.
 const WALLETS = { // verified checksums, Dec 2026
   evm: '0xBa69dd314C9b4fDcEf1B8f0d54c09DD79dfD267F',
   tron: 'TSfg8hrDmMQoesVbXvxZx88WW8Pn2AwUx9',
@@ -987,7 +1007,7 @@ $('#daysList').innerHTML = DAYS.map((x, i) => {
 
 /* credits + contact */
 $('#credits').innerHTML = CREDITS.map((c) => `<li>${esc(c[0])} · ${esc(c[1])} · ${esc(c[2])}</li>`).join('') + '<li>Wikimedia Commons</li>';
-$('#fEmail').href = 'mailto:' + CONTACT.email; $('#fEmail').textContent = CONTACT.email; $('#tyMail').href = 'mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('Joud · I sent a gift');
+$('#fEmail').href = 'mailto:' + CONTACT.email; $('#fEmail').textContent = CONTACT.email;
 
 /* palms */
 function palm(x, h, s, flip) {
@@ -1336,6 +1356,56 @@ function setLang(l) {
 }
 $$('[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
 setLang(lang);
+
+/* thank-you */
+{
+  const ty = $('#ty');
+  const sparks = () => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; for (let i = 0; i < 26; i++) { const s = document.createElement('i'); s.className = 'spark'; s.innerHTML = '<svg viewBox="0 0 24 24" width="100%" height="100%"><use href="#star8"/></svg>'; s.style.left = Math.random() * 100 + 'vw'; s.style.animationDuration = 2.6 + Math.random() * 2.6 + 's'; s.style.animationDelay = Math.random() * .8 + 's'; const z = 6 + Math.random() * 10; s.style.width = s.style.height = z + 'px'; ty.appendChild(s); setTimeout(() => s.remove(), 6500); } };
+  let prev = null;
+  window.openThanks = () => {
+    prev = document.activeElement; try { closeSheet(); } catch (e) {}
+    const intent = INTENTS.find((i) => i[0] === state.intent)?.[1] || 'sadaqah';
+    ty.classList.add('open'); ty.setAttribute('aria-hidden', 'false'); sparks(); setTimeout(() => $('.x', ty).focus(), 80);
+  };
+  const close = () => { ty.classList.remove('open'); ty.setAttribute('aria-hidden', 'true'); if (location.hash === '#thanks') history.replaceState(null, '', location.pathname + location.search); prev?.focus?.(); };
+  $$('[data-tyclose]', ty).forEach((b) => b.addEventListener('click', close));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && ty.classList.contains('open')) close(); });
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-sent]')) openThanks(); });
+  $('#tyShare').addEventListener('click', async () => { const url = location.origin + location.pathname; try { if (navigator.share) await navigator.share({ title: 'Joud · Gaza', url }); else { await navigator.clipboard.writeText(url); $('#tyShare').innerHTML = both('Link copied', 'نُسخ الرابط'); } } catch (e) {} });
+  if (location.hash === '#thanks') setTimeout(openThanks, 600);
+  addEventListener('hashchange', () => { if (location.hash === '#thanks') openThanks(); });
+}
+
+
+// donor note form (thank-you pop-up)
+(function () {
+  const f = $('#noteForm'); if (!f) return;
+  const ph = () => $$('[data-ph-en]', f).forEach((el) => { el.placeholder = el.dataset[lang === 'ar' ? 'phAr' : 'phEn']; });
+  ph(); $$('[data-lang]').forEach((b) => b.addEventListener('click', ph));
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(f), msgEl = $('.nmsg', f), btn = $('button', f);
+    const email = (fd.get('email') || '').trim();
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msgEl.innerHTML = both('Please check the email address.', 'يرجى التحقّق من البريد الإلكتروني.'); return; }
+    if (!fd.get('name') && !email && !fd.get('message')) { msgEl.innerHTML = both('Write a few words first, or just close this.', 'اكتب كلماتٍ أولًا، أو أغلق النافذة.'); return; }
+    const intent = state.helpers ? 'support for the helpers' : (INTENTS.find((i) => i[0] === state.intent) || [, ''])[1];
+    const data = { name: fd.get('name') || '', email, message: fd.get('message') || '', website: fd.get('website') || '', intent, amount: state.amount || '', coin: state.token || state.coin, network: (NETNAMES[state.net] || [''])[0], lang };
+    if (!GAS_URL) {
+      const body = `${data.message}\n\n${data.name}\n${intent} · $${data.amount} · ${data.coin} on ${data.network}`;
+      location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Joud · ' + intent)}&body=${encodeURIComponent(body)}`;
+      return;
+    }
+    btn.disabled = true; msgEl.innerHTML = both('Sending…', 'جارٍ الإرسال…');
+    try {
+      await fetch(GAS_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data) });
+      f.querySelectorAll('input,textarea').forEach((el) => { if (el.name !== 'website') el.value = ''; });
+      msgEl.innerHTML = email ? both('Received. Check your inbox for a note from us.', 'وصلتنا. تفقّد بريدك، أرسلنا لك رسالة.') : both('Received. JazakAllahu khayran.', 'وصلتنا. جزاك الله خيرًا.');
+    } catch (err) {
+      msgEl.innerHTML = both('Could not send. Please email us at ', 'تعذّر الإرسال. راسلنا على ') + `<a href="mailto:${CONTACT.email}" style="color:inherit">${CONTACT.email}</a>`;
+    }
+    btn.disabled = false;
+  });
+})();
 
 // polaroid card swap
 const POLS = [
