@@ -39,13 +39,15 @@ def overture():
     rel = sorted(p['Prefix'] for p in pre)[-1]
     log('overture release', rel)
     con = duckdb.connect(); con.execute("INSTALL httpfs; LOAD httpfs; SET s3_region='us-west-2'; SET threads=8;")
+    cols = [r[0] for r in con.execute(f"DESCRIBE SELECT * FROM read_parquet('s3://overturemaps-us-west-2/{rel}theme=places/type=place/*', hive_partitioning=1) LIMIT 1").fetchall()]
+    log('overture cols', cols)
     cc = ",".join(f"'{c}'" for c in TARGET)
     q = f"""
-    SELECT names['primary'] AS name, categories['primary'] AS cat, confidence,
+    SELECT names['primary'] AS name, basic_category AS cat, confidence,
            websites, socials, emails, phones, addresses[1]['country'] AS country, addresses[1]['locality'] AS city, addresses[1]['freeform'] AS addr
     FROM read_parquet('s3://overturemaps-us-west-2/{rel}theme=places/type=place/*', hive_partitioning=1)
     WHERE addresses[1]['country'] IN ({cc})
-      AND (categories['primary'] ILIKE '%mosque%' OR categories['primary'] ILIKE '%islam%' OR categories['primary'] ILIKE '%halal%'
+      AND (basic_category ILIKE '%mosque%' OR basic_category ILIKE '%islam%' OR basic_category ILIKE '%halal%'
            OR regexp_matches(lower(names['primary']), '(masjid|mosque|moschee|mosqu|moskee|moské|islam|muslim|halal|hajj|umrah|umra|madrasa|quran|jamia|مسجد|جامع|حلال|عمرة)'))
       AND confidence >= 0.5
     """
