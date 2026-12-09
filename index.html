@@ -806,10 +806,10 @@ const DEMO = new URLSearchParams(location.search).has('demo'); // sample notes +
 const REAL_TICKETS = [ // real notes: { date, place:{en,ar}, what:{en,ar}, forWhom:{en,ar}, amount:'₪ 420', photo:'img/xxx.webp' }
 ];
 const DEMO_TICKETS = [
-  { date: '2026-12-06', place: { en: 'Deir el-Balah', ar: 'دير البلح' }, what: { en: '6 thermal blankets', ar: '٦ بطانيات حرارية' }, forWhom: { en: 'Three families in the camp by the sea', ar: 'ثلاث أسر في المخيم قرب البحر' }, amount: '₪ 870', photo: 'img/flood.webp' },
-  { date: '2026-12-04', place: { en: 'Khan Younis', ar: 'خان يونس' }, what: { en: '3 sacks of flour, 2 food parcels', ar: '٣ أكياس طحين وسلتان غذائيتان' }, forWhom: { en: 'A widow and her five children', ar: 'أرملة وأطفالها الخمسة' }, amount: '₪ 640', photo: 'img/mawasi.webp' },
+  { date: '2026-12-06', place: { en: 'Deir el-Balah', ar: 'دير البلح' }, what: { en: '6 thermal blankets', ar: '٦ بطانيات حرارية' }, forWhom: { en: 'Three families in the camp by the sea', ar: 'ثلاث أسر في المخيم قرب البحر' }, amount: '₪ 870', photo: 'img/flood.webp', example: true },
+  { date: '2026-12-04', place: { en: 'Khan Younis', ar: 'خان يونس' }, what: { en: '3 sacks of flour, 2 food parcels', ar: '٣ أكياس طحين وسلتان غذائيتان' }, forWhom: { en: 'A widow and her five children', ar: 'أرملة وأطفالها الخمسة' }, amount: '₪ 640', photo: 'img/mawasi.webp', example: true },
 ];
-const TICKETS = REAL_TICKETS.length ? REAL_TICKETS : DEMO ? DEMO_TICKETS : [];
+const TICKETS = REAL_TICKETS.length ? REAL_TICKETS : DEMO_TICKETS; // examples carry an EXAMPLE stamp until real notes are added
 const DONORS = [ // real donors, shown with their permission: [name, nameAr, city, cityAr, amount, type, typeAr, purpose, purposeAr, when, whenAr]
   ['Yusuf A.', 'يوسف أ.', 'Berlin', 'برلين', '$25', 'Sadaqah', 'صدقة', 'Food parcels', 'سلال غذائية', '3 min ago', 'قبل ٣ دقائق'],
   ['Fatima Z.', 'فاطمة ز.', 'Manama', 'المنامة', '$75', 'Sadaqah Jariyah', 'صدقة جارية', 'Family support', 'دعم الأسر', '4 days ago', 'قبل ٤ أيام'],
