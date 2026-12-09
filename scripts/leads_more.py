@@ -86,7 +86,11 @@ def serpapi():
             try: d = json.loads(urllib.request.urlopen(url, timeout=90).read())
             except Exception as e: log('serpapi err', city, term, getattr(e, 'read', lambda: b'')()[:300]); return
             used += 1
-            if d.get('error'): log('serpapi error', d['error']); return
+            if d.get('error'):
+                url2 = 'https://serpapi.com/search.json?' + urllib.parse.urlencode({'engine': 'google_local', 'q': f'{term} {city}', 'hl': 'en', 'api_key': key})
+                try: d = json.loads(urllib.request.urlopen(url2, timeout=90).read()); used += 1
+                except Exception as e: log('serpapi local err', e); return
+                if d.get('error'): log('serpapi error both engines', d['error'], d.get('search_metadata', {}).get('status')); return
             for p in d.get('local_results', []):
                 a, t = kind(term)
                 add(ask=a, type=t, city=city, name=p.get('title', ''), phone=p.get('phone', ''), website=p.get('website', ''), address=p.get('address', ''),
